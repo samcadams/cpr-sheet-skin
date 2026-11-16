@@ -188,7 +188,7 @@
 
 /* Lifestyle & Housing (Life tab), Downtime and Workshop (their own tabs):
    restyled to read like the rest of the sheet. */
-.app.cprlab .cprlab-hq:is([data-lab-hq="housing"], [data-lab-hq="downtime"], [data-lab-hq="workshop"]) {
+.app.cprlab .cprlab-hq:is([data-lab-hq="housing"], [data-lab-hq="downtime"], [data-lab-pclife="workshop"]) {
   /* Status colours: the sheet's, which keep AA contrast in light themes too
      (cpr-hq's are tuned for its dark window). */
   --hq-yellow: var(--sk-warn);
@@ -198,7 +198,7 @@
   font-size: inherit;
 }
 /* The bank's warning, which would otherwise take the accent colour. */
-.app.cprlab .cprlab-hq[data-lab-hq="workshop"] .ws-bank-expiry { color: var(--sk-warn); }
+.app.cprlab .cprlab-hq[data-lab-pclife="workshop"] .ws-bank-expiry { color: var(--sk-warn); }
 .app.cprlab .cprlab-hq.cprlab-hq-housing {
   margin-bottom: 0.8rem;
 }

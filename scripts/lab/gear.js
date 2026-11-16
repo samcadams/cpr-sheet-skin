@@ -40,8 +40,8 @@ const configLabel = (obj, key) => (key ? L(helper("cprFindConfigValue", obj, key
 /** The system shows "+" only when players may create items; a GM always may. */
 const canCreateItems = () => game.user.isGM || !!game.settings.get(SYS, "playersCreateInventory");
 
-/** cpr-hq's gear upkeep (Breaking Your Stuff maintenance), when that module is active. */
-const upkeepApi = () => (game.modules.get("cpr-hq")?.active ? game.modules.get("cpr-hq").api?.upkeep ?? null : null);
+/** cpr-sam-pclife's gear upkeep (Breaking Your Stuff maintenance; moved from cpr-hq in 1.3.0), when that module is active. */
+const upkeepApi = () => (game.modules.get("cpr-sam-pclife")?.active ? game.modules.get("cpr-sam-pclife").api?.upkeep ?? null : null);
 /** Upkeep states that want the player's attention. */
 const needsAttention = s => !!s && (["due", "neglected", "pending"].includes(s.state) || !!s.condition || !!s.malfunction);
 
@@ -539,7 +539,7 @@ export async function setEquipState(actor, item, state) {
 /* ============================================================== Upkeep */
 
 /**
- * One item's maintenance (cpr-hq upkeep): its status, any running malfunction, and what this user may do about it.
+ * One item's maintenance (cpr-sam-pclife upkeep): its status, any running malfunction, and what this user may do about it.
  * The owner rolls the check once time is booked (Downtime "Gear Maintenance"), can check it for damage and clear a
  * malfunction; the GM can also set its condition (and hide it from players), roll a malfunction, book time, count it
  * as maintained or exempt it.

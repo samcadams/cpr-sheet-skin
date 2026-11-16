@@ -55,7 +55,7 @@
         {{> "modules/cpr-sheet-skin/templates/lab/cyber.hbs"}}
       </div>
       <div class="tab" data-group="primary" data-tab="lifepath">
-        {{> "modules/cpr-sheet-skin/templates/lab/reputation.hbs" lab.rep}}
+        {{#if lab.rep}}<div data-lab-pclife="reputation">{{> (lookup lab.rep "partial") lab.rep.context}}</div>{{/if}}
         {{#if lab.hq.housing}}
           <div class="application cpr-hq cprlab-hq cprlab-hq-housing" data-lab-hq="housing">
             <div class="window-content"><div class="downtime-app">{{> (lookup lab.hq.housing "partial") lab.hq.housing.context}}</div></div>
@@ -70,10 +70,10 @@
           </div>
         </div>
       {{/if}}
-      {{#if lab.hq.workshop}}
+      {{#if lab.workshop}}
         <div class="tab" data-group="primary" data-tab="workshop">
-          <div class="application cpr-hq cprlab-hq" data-lab-hq="workshop">
-            <div class="window-content"><div class="ws-app">{{> (lookup lab.hq.workshop "partial") lab.hq.workshop.context}}</div></div>
+          <div class="application cpr-hq cprlab-hq" data-lab-pclife="workshop">
+            <div class="window-content"><div class="ws-app">{{> (lookup lab.workshop "partial") lab.workshop.context}}</div></div>
           </div>
         </div>
       {{/if}}

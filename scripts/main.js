@@ -9,7 +9,6 @@
 
 import { registerMenus, settingsGroups } from "./settings.js";
 import { isSheetRoll, themeRollDialog } from "./roll-dialog.js";
-import { registerReputationSetting } from "./lab/reputation.js";
 
 const MODULE_ID = "cpr-sheet-skin";
 const SETTING = "prefs";
@@ -141,8 +140,7 @@ Hooks.once("init", async () => {
   world("humanityLabels", Object, {});
   world("execTeam", Boolean, true);
   world("hiddenEffects", String, "Agent, Flashlight");
-  // People and factions on the Life tab (GM-edited; every sheet redraws when it changes).
-  registerReputationSetting(applyToOpenSheets);
+  world("reputationNotice", Boolean, false, false);
   registerMenus();
 
   game.modules.get(MODULE_ID).api = { getPrefs, setPref, choices, getUI, setUI };
@@ -160,11 +158,26 @@ Hooks.once("init", async () => {
       label: "CPRSKIN.lab.sheetLabel",
       makeDefault: false,
     });
-    await loadTemplates(["header", "skills", "role", "fight", "lifepath", "reputation", "dock", "gear", "cyber", "cyber-body", "effects"]
+    await loadTemplates(["header", "skills", "role", "fight", "lifepath", "dock", "gear", "cyber", "cyber-body", "effects"]
       .map((name) => `modules/${MODULE_ID}/templates/lab/${name}.hbs`));
   } catch (err) {
     console.error(`${MODULE_ID} | sheet unavailable`, err);
   }
+});
+
+/**
+ * Reputation moved to cpr-sam-pclife (0.4.0), which copies this module's old
+ * `reputation` setting once and leaves it as a rollback copy. Tell the GM
+ * once if that data is here but pclife is off.
+ */
+Hooks.once("ready", async () => {
+  if (!game.users.activeGM?.isSelf || game.modules.get("cpr-sam-pclife")?.active) return;
+  if (game.settings.get(MODULE_ID, "reputationNotice")) return;
+  const stored = game.settings.storage.get("world").getSetting(`${MODULE_ID}.reputation`);
+  const entities = stored ? JSON.parse(stored._source.value)?.entities : null;
+  if (!entities || !Object.keys(entities).length) return;
+  ui.notifications.warn(game.i18n.localize("CPRSKIN.notice.reputationMoved"), { permanent: true });
+  await game.settings.set(MODULE_ID, "reputationNotice", true);
 });
 
 /**

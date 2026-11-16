@@ -136,6 +136,10 @@
 .app.cprlab .cprlab-chip a:hover {
   color: var(--sk-accent);
 }
+/* REP chip: with cpr-sam-pclife's Reputation it opens that block on the Life tab. */
+.app.cprlab .cprlab-rep-chip { cursor: pointer; }
+.app.cprlab .cprlab-rep-chip:hover,
+.app.cprlab .cprlab-rep-chip:focus-visible { border-color: var(--sk-accent); outline: none; }
 /* Theme switch right of the Eurobucks chip: hidden until it or the chip is hovered or focused. */
 .app.cprlab .cprlab-theme-switch {
   align-self: center;

@@ -50,8 +50,11 @@ In **Configure Settings → CPR Sheet Skin** there are two buttons:
 
 Everything below is checked at runtime; the sheet works without any of them.
 
-- **CPR HQ** (`cpr-hq`): Downtime and Workshop tabs, Lifestyle & Housing on the Life tab, gear upkeep
-  status in Gear rows, and HQ healing benefits in the natural-healing button.
+- **Sam's CPR PC Lifestyle Mechanics** (`cpr-sam-pclife`): Reputation (people and factions) on the Life tab;
+  the header's REP chip opens it. Moved there from this module in 0.4.0: the old data is copied over once
+  when pclife is enabled, and the GM gets a one-time notice if it is stored here but pclife is off. Gear
+  upkeep status in Gear rows (moved to pclife from CPR HQ 1.3.0).
+- **CPR HQ** (`cpr-hq`): Downtime and Workshop tabs, Lifestyle & Housing on the Life tab, and HQ healing benefits in the natural-healing button.
 - **Better Grenades** (`mmutons-cyberpunk-red-upgraded-grenades`): Throw and Fire buttons on grenade
   ammo, launchers and Fight cards.
 - **Tokenizer** (`vtta-tokenizer`): click the portrait to open it (shift-click opens the file picker).

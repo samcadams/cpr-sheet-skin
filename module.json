@@ -2,7 +2,7 @@
   "id": "cpr-sheet-skin",
   "title": "CPR Sheet Skin",
   "description": "An opt-in Cyberpunk RED character sheet (one tab bar, a bold header with big numbers, cpr-hq panels) with per-user themes and view options. Extends the system sheet; no system code is changed.",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "license": "LICENSE",
   "authors": [{ "name": "samsamsamsam" }],
   "url": "https://github.com/samcadams/cpr-sheet-skin",
@@ -14,8 +14,11 @@
     "systems": [{ "id": "cyberpunk-red-core", "type": "system", "compatibility": { "minimum": "v0.92.4", "verified": "v0.92.4" } }],
     "recommends": [{
       "id": "cpr-hq", "type": "module",
-      "reason": "Workshop and Downtime/Lifestyle panels on the sheet, gear upkeep tags, and the HQ healing bonus.",
+      "reason": "The HQ healing bonus on the sheet.",
       "compatibility": { "minimum": "1.0.0" }
+    }, {
+      "id": "cpr-sam-pclife", "type": "module",
+      "reason": "Reputation (people and factions) on the Life tab, gear upkeep tags, the Workshop tab, and the Downtime and Lifestyle & Housing panels (all moved from cpr-hq or this module)."
     }]
   },
   "esmodules": ["scripts/main.js"],

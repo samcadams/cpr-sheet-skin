@@ -15,7 +15,6 @@ import { fightContext, activateFight } from "./fight.js";
 import { activateGrenades } from "./grenades.js";
 import { cyberBodyContext, activateCyberBody } from "./cyber-body/view.js";
 import { execTeamContext, activateExecTeam } from "./exec-team.js";
-import { reputationContext, activateReputation } from "./reputation.js";
 import { fromSheet } from "../roll-dialog.js";
 
 const MODULE_ID = "cpr-sheet-skin";
@@ -63,12 +62,16 @@ const LIFEPATH_GROUPS = {
   history: ["familyBackground", "childhoodEnvironment", "familyCrisis", "friends", "enemies", "lovers"]
 };
 
+/** The sheet's Downtime / Housing slots and the cpr-sam-pclife panel each shows. */
+const HQ_PANELS = { downtime: "downtime", housing: "lifestyle" };
+
 export default class CPRLabSheet extends CPRCharacterActorSheet {
   /** Collapsed skill groups, by group key. Kept for the life of the window. */
   _labCollapsed = new Set();
 
-  /** cpr-hq panel UI state (selected day, hours, ...), one per panel, kept across renders. */
+  /** Downtime / Housing panel UI state (selected day, hours, ...), one per panel, kept across renders. */
   _hqUI = {};
+  _pclifeUI = {};
 
   static get defaultOptions() {
     const options = super.defaultOptions;
@@ -84,7 +87,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
 
   /**
    * Foundry re-renders a window by filling `element.find(".window-content")`.
-   * The embedded cpr-hq panels contain their own .window-content (cpr-hq's CSS
+   * The embedded Downtime/Housing panels contain their own .window-content (their CSS
    * needs it), so that would match them too: jQuery then puts a copy of the new
    * sheet in each match, the copy in the real window has no listeners, and the
    * tabs come up blank. Fill only the window's own content element.
@@ -112,6 +115,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
     const data = await super.getData();
     const prefs = this.labPrefs;
     const hq = this._hqPanels();
+    const workshop = this._pclifePanel("workshop");
     const skillRows = this._labSkillRows();
     const skills = this._labSkills(prefs, skillRows);
     data.lab = {
@@ -130,9 +134,10 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
       injuries: this._labInjuries(),
       effects: prefs.effectsBar === "on" ? this._labEffects() : [],
       lifepath: this._labLifepath(data),
-      rep: reputationContext(this),
+      rep: this._pclifePanel("reputation"),
       hq,
-      tabs: this._labTabs(hq)
+      workshop,
+      tabs: this._labTabs(hq, workshop)
     };
     data.lab.gear = gearContext(this, data);
     data.lab.fight = fightContext(this, data);
@@ -626,16 +631,19 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
     return Object.fromEntries(Object.entries(LIFEPATH_GROUPS).map(([group, keys]) => [group, keys.map(k => byKey[k])]));
   }
 
-  /* ------------------------------------------------------------- cpr-hq */
+  /* ------------------------------------------- Downtime and Housing */
 
-  /** cpr-hq's Workshop, Downtime and Lifestyle & Housing panels, when cpr-hq is active and they apply to this character. */
+  /**
+   * cpr-sam-pclife's Downtime and Lifestyle & Housing panels (moved from cpr-hq), when pclife is active and they apply
+   * to this character. They are the two halves of pclife's "life" panel: Downtime gets its own tab, housing tops the
+   * Life tab. Keyed "downtime" / "housing" here (the template's data-lab-hq).
+   */
   _hqPanels() {
-    const panels = game.modules.get("cpr-hq")?.active ? game.modules.get("cpr-hq").api?.panels : null;
+    const panels = game.modules.get("cpr-sam-pclife")?.active ? game.modules.get("cpr-sam-pclife").api?.panels : null;
     if (!panels) return {};
     const out = {};
-    // "downtime" and "housing" are the two halves of cpr-hq's combined "lifestyle" panel: Downtime gets its own tab, housing tops the Life tab.
-    for (const key of ["downtime", "housing", "workshop"]) {
-      const panel = panels[key];
+    for (const key of ["downtime", "housing"]) {
+      const panel = panels[HQ_PANELS[key]];
       if (!panel) continue;
       try {
         if (!panel.available(this.actor)) continue;
@@ -645,18 +653,36 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
         }
         out[key] = { partial: panel.partial, context: panel.context(this.actor, this._hqUI[key]) };
       } catch (err) {
-        console.error(`${MODULE_ID} | cpr-hq ${key} panel failed`, err);
+        console.error(`${MODULE_ID} | cpr-sam-pclife ${key} panel failed`, err);
       }
     }
     return out;
   }
 
-  /** cpr-hq's Lifestyle and Workshop header buttons open what this sheet already shows in its tabs. */
-  _getHeaderButtons() {
-    return super._getHeaderButtons().filter(b => !["cpr-hq-lifestyle-button", "cpr-hq-workshop-button"].includes(b.class));
+  /* ---------------------------------------------------- cpr-sam-pclife */
+
+  /** One of cpr-sam-pclife's panels ({ partial, context }), when pclife is active and it applies to this character. */
+  _pclifePanel(key) {
+    const panel = game.modules.get("cpr-sam-pclife")?.active ? game.modules.get("cpr-sam-pclife").api?.panels?.[key] : null;
+    if (!panel) return null;
+    try {
+      if (!panel.available(this.actor)) return null;
+      this._pclifeUI[key] ??= panel.newUI(this.actor);
+      return { partial: panel.partial, context: panel.context(this.actor, this._pclifeUI[key]) };
+    } catch (err) {
+      console.error(`${MODULE_ID} | cpr-sam-pclife ${key} panel failed`, err);
+      return null;
+    }
   }
 
-  _labTabs(hq) {
+  /** cpr-hq's and cpr-sam-pclife's header buttons open what this sheet already shows in its tabs. */
+  _getHeaderButtons() {
+    const shown = ["cpr-hq-lifestyle-button", "cpr-hq-workshop-button", "cpr-sam-pclife-workshop-button", "cpr-sam-pclife-reputation-button",
+      "cpr-sam-pclife-upkeep-button"];
+    return super._getHeaderButtons().filter(b => !shown.includes(b.class));
+  }
+
+  _labTabs(hq, workshop) {
     const tabs = [
       { id: "skills", icon: "fa-solid fa-dice-d20", label: "CPR.characterSheet.rightPane.skills.title" },
       { id: "role", icon: "fa-solid fa-star", label: "CPR.global.role.role" },
@@ -666,7 +692,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
       { id: "lifepath", icon: "fa-solid fa-route", label: "CPRSKIN.lab.tabs.life" }
     ];
     if (hq.downtime) tabs.push({ id: "downtime", icon: "fa-solid fa-hourglass-half", label: "CPRSKIN.lab.tabs.downtime" });
-    if (hq.workshop) tabs.push({ id: "workshop", icon: "fa-solid fa-screwdriver-wrench", label: "CPRSKIN.lab.tabs.workshop" });
+    if (workshop) tabs.push({ id: "workshop", icon: "fa-solid fa-screwdriver-wrench", label: "CPRSKIN.lab.tabs.workshop" });
     tabs.push({ id: "effects", icon: "fa-solid fa-bolt", label: "CPR.characterSheet.rightPane.effects.title" });
     return tabs;
   }
@@ -777,7 +803,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
     }
     root.querySelector("[data-lab-therapy]")?.addEventListener("click", event => this._labTherapy(event));
     // REP chip: opens the Reputation block on the Life tab (its Facedown button still rolls).
-    const repChip = root.querySelector("[data-lab-rep-chip]");
+    const repChip = root.querySelector(".cprlab-rep") ? root.querySelector("[data-lab-rep-chip]") : null;
     const openRep = event => {
       if (event.target.closest(".rollable")) return;
       event.preventDefault();
@@ -792,17 +818,29 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
     activateGrenades(this, root);
     activateCyberBody(this, root);
     activateExecTeam(this, root);
-    activateReputation(this, root);
 
-    // cpr-hq panels.
-    const panels = game.modules.get("cpr-hq")?.api?.panels;
+    // cpr-sam-pclife's Downtime and Housing panels.
+    const panels = game.modules.get("cpr-sam-pclife")?.api?.panels;
     if (panels) {
       for (const element of root.querySelectorAll("[data-lab-hq]")) {
         const key = element.dataset.labHq;
         try {
-          panels[key]?.activate(element, this._hqUI[key], () => this.render(false));
+          panels[HQ_PANELS[key]]?.activate(element, this._hqUI[key], () => this.render(false));
         } catch (err) {
-          console.error(`${MODULE_ID} | cpr-hq ${key} panel listeners failed`, err);
+          console.error(`${MODULE_ID} | cpr-sam-pclife ${key} panel listeners failed`, err);
+        }
+      }
+    }
+
+    // cpr-sam-pclife panels.
+    const pclife = game.modules.get("cpr-sam-pclife")?.api?.panels;
+    if (pclife) {
+      for (const element of root.querySelectorAll("[data-lab-pclife]")) {
+        const key = element.dataset.labPclife;
+        try {
+          pclife[key]?.activate(element, this._pclifeUI[key], () => this.render(false));
+        } catch (err) {
+          console.error(`${MODULE_ID} | cpr-sam-pclife ${key} panel listeners failed`, err);
         }
       }
     }
@@ -835,8 +873,8 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
 }
 
 /**
- * cpr-hq's Downtime and Housing panels count days from the calendar date, so redraw open sheets
- * showing them when Simple Calendar moves (debounced like cpr-hq's own Downtime window).
+ * The Downtime and Housing panels count days from the calendar date, so redraw open sheets
+ * showing them when Simple Calendar moves (debounced like pclife's own Downtime window).
  */
 const refreshHqDates = foundry.utils.debounce(() => {
   for (const app of Object.values(ui.windows)) {
