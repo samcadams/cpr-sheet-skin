@@ -101,6 +101,37 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
     if (title) title.textContent = this.title;
   }
 
+  /**
+   * Search box. The system re-renders the whole sheet on every keyup (arrows and Shift too; 150-250 ms here),
+   * then refocuses the first filter box in the document with the caret at the end. Re-render once typing
+   * pauses and only when the text changed, and keep focus and caret in this sheet's box.
+   * @override
+   */
+  _applyContentFilter() {
+    clearTimeout(this._labFilterTimer);
+    this._labFilterTimer = setTimeout(() => this._labRunFilter(), 200);
+  }
+
+  async _labRunFilter() {
+    const input = this.element.find("input.filter-contents")[0];
+    if (!input || input.value === (this.options.cprContentFilter ?? "")) return;
+    const { value, selectionStart } = input;
+    const focused = document.activeElement === input;
+    this.options.cprContentFilter = value;
+    await this._render();
+    const next = this.element.find("input.filter-contents")[0];
+    if (!next || next === input) return;
+    // Keys typed while the render ran went to the old box: carry them over and filter again.
+    const typed = input.value !== value;
+    if (typed) next.value = input.value;
+    if (focused) {
+      next.focus();
+      const caret = typed ? input.selectionStart : selectionStart;
+      next.setSelectionRange(caret, caret);
+    }
+    if (typed) this._applyContentFilter();
+  }
+
   /** The skin module's per-user options (set from the Skin dialog). */
   get labPrefs() {
     return game.modules.get(MODULE_ID).api.getPrefs();
@@ -882,3 +913,15 @@ const refreshHqDates = foundry.utils.debounce(() => {
   }
 }, 1000);
 Hooks.on("simple-calendar-date-time-change", () => refreshHqDates());
+
+/**
+ * The round, missions, settling and HQ tenancy live in world settings and journal entries, not on the actor, so
+ * opening downtime or settling doesn't redraw the sheet by itself: pclife announces those changes with these hooks.
+ */
+const refreshHqPanels = foundry.utils.debounce(() => {
+  for (const app of Object.values(ui.windows)) {
+    if ((app instanceof CPRLabSheet) && app.rendered && (app._hqUI.downtime || app._hqUI.housing)) app.render(false);
+  }
+}, 150);
+Hooks.on("cpr-sam-pclife.downtimeChanged", () => refreshHqPanels());
+Hooks.on("cpr-sam-pclife.lifestyleChanged", () => refreshHqPanels());
