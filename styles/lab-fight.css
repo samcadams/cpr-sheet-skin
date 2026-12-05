@@ -238,6 +238,77 @@
   color: var(--sk-accent);
 }
 
+/* Magazine in shots (T383): a group of ticks per shot; next shot in the accent, a short shot in the alert colour. */
+.app.cprlab .cprlab-fmag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.2rem;
+  color: var(--sk-muted);
+  font-size: 0.78rem;
+}
+.app.cprlab .cprlab-fmag-shots {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+}
+.app.cprlab .cprlab-fmag-shot {
+  display: flex;
+  gap: 1px;
+}
+.app.cprlab .cprlab-fmag-shot i {
+  width: 3px;
+  height: 11px;
+  background: var(--sk-line);
+}
+.app.cprlab .cprlab-fmag-shot i.full { background: var(--sk-fg); }
+.app.cprlab .cprlab-fmag-shot.next i.full { background: var(--sk-accent); }
+.app.cprlab .cprlab-fmag-shot.part i.full { background: var(--sk-alert); }
+.app.cprlab .cprlab-fmag-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.app.cprlab .cprlab-fmag-count b { color: var(--sk-fg); }
+
+/* Range picker (T383): eight bands, each with its DV. Resets Foundry's button look. */
+.app.cprlab .cprlab-frange {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--sk-line);
+  border: 1px solid var(--sk-line);
+  border-radius: var(--sk-radius);
+  overflow: hidden;
+}
+.app.cprlab .cprlab-frange button {
+  display: grid;
+  justify-items: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 0.15rem 0 0.2rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--sk-panel-2);
+  color: var(--sk-fg);
+  font: inherit;
+  line-height: 1.1;
+  box-shadow: none;
+  cursor: pointer;
+}
+.app.cprlab .cprlab-frange button:hover:not([disabled]) { background: var(--sk-panel); }
+.app.cprlab .cprlab-frange small {
+  color: var(--sk-muted);
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+.app.cprlab .cprlab-frange b {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.app.cprlab .cprlab-frange button[aria-pressed="true"] { background: var(--sk-fg); color: var(--sk-bg); }
+.app.cprlab .cprlab-frange button[aria-pressed="true"] small { color: inherit; }
+.app.cprlab .cprlab-frange button[disabled] { opacity: 0.4; cursor: default; }
+
 /* Fire modes: the system's fire-checkbox toggles, as small radio-like labels. */
 .app.cprlab .cprlab-fmodes {
   display: flex;

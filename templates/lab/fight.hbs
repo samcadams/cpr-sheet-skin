@@ -105,8 +105,7 @@
                     <span class="cprlab-fcard-sub">
                       {{#if weapon.system.isRanged}}
                         {{#if weapon.system.hasAmmoLoaded}}
-                          {{#with weapon.system.loadedAmmo as |ammo|}}{{localize (cprFindConfigValue "ammoTypes" ammo.system.type)}}:{{/with}}
-                          <b>{{weapon.system.magazine.value}}</b>/{{cprApplyUpgrade weapon weapon.system.magazine.max "magazine"}}
+                          {{#with weapon.system.loadedAmmo as |ammo|}}{{localize (cprFindConfigValue "ammoTypes" ammo.system.type)}}{{/with}}
                         {{else}}
                           <em>{{localize "CPR.mookSheet.items.unloaded"}}</em>
                         {{/if}}
@@ -124,6 +123,16 @@
                   </div>
                 {{/with}}
                 {{#if c.desc}}<p class="cprlab-fcard-desc" data-tooltip="{{c.desc}}">{{c.desc}}</p>{{/if}}
+
+                {{!-- Magazine in shots: one group of ticks per shot, the next shot first. --}}
+                {{#if c.mag}}
+                  <div class="cprlab-fmag" {{#if c.mag.tip}}data-tooltip="{{c.mag.tip}}"{{/if}}>
+                    <span class="cprlab-fmag-shots" aria-hidden="true">
+                      {{#each c.mag.groups as |g|}}<span class="cprlab-fmag-shot {{#if g.next}}next{{/if}} {{#if g.part}}part{{/if}}">{{#each g.ticks as |full|}}<i {{#if full}}class="full"{{/if}}></i>{{/each}}</span>{{/each}}
+                    </span>
+                    <span class="cprlab-fmag-count"><b>{{c.mag.loaded}}</b>/{{c.mag.max}}</span>
+                  </div>
+                {{/if}}
 
                 <div class="cprlab-fcard-stats">
                   <span class="text-pill">{{localize "CPR.itemSheet.weapon.rof"}} {{cprApplyUpgrade weapon weapon.system.rof "rof"}}</span>
@@ -147,6 +156,7 @@
                   {{#if (cprApplyUpgrade weapon weapon.system.handsReq "handsReq")}}
                     <span class="text-pill">{{localize "CPR.actorSheets.fireModes.handsRequiredShort"}} {{cprApplyUpgrade weapon weapon.system.handsReq "handsReq"}}</span>
                   {{/if}}
+                  {{#if c.mag.perShot}}<span class="text-pill">{{c.mag.perShot}}</span>{{/if}}
                   {{#if weapon.system.isRanged}}
                     <span class="cprlab-fcard-glyphs">
                       {{> "systems/cyberpunk-red-core/templates/actor/mixin/actions/cpr-dv-glyph.hbs" weapon weapon=weapon isTokenSheet=@root.isTokenSheet}}
@@ -155,6 +165,16 @@
                     </span>
                   {{/if}}
                 </div>
+
+                {{!-- Range picker: the DV of each range band; the picked band is remembered per user. --}}
+                {{#if c.range}}
+                  <div class="cprlab-frange" role="group" aria-label="{{localize 'CPRSKIN.lab.fight.range'}}">
+                    {{#each c.range as |r|}}
+                      <button type="button" data-lab-range="{{r.band}}" aria-pressed="{{#if r.picked}}true{{else}}false{{/if}}"
+                              data-tooltip="{{r.tip}}" {{#if r.off}}disabled{{/if}}><small>{{r.label}}</small><b>{{r.dv}}</b></button>
+                    {{/each}}
+                  </div>
+                {{/if}}
 
                 {{!-- Fire modes: the system's fire-checkbox toggles. --}}
                 <ul class="cprlab-fmodes">

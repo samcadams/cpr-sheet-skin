@@ -14,8 +14,12 @@
 import { setEquipState } from "./gear.js";
 import { grenadeMode } from "./grenades.js";
 import { is2077 } from "../ruleset.js";
+import { BANDS, bandDvs, magazineShots } from "./weapon-card.js";
 
 const SYS = "cyberpunk-red-core";
+const MODULE_ID = "cpr-sheet-skin";
+/** cpr-2070s (T376) keeps a 2070s gun's rounds per shot in flags["cpr-2070s"].gun. */
+const GUNS = "cpr-2070s";
 
 /** This file's strings, from lang/en.json (CPRSKIN.lab.fight.*). */
 const STRINGS = new Proxy({}, { get: (_t, key) => game.i18n.localize(`CPRSKIN.lab.fight.${String(key)}`) });
@@ -45,10 +49,26 @@ const canCreateItems = () => game.user.isGM || !!game.settings.get(SYS, "players
 
 const byName = (a, b) => a.name.localeCompare(b.name, game.i18n.lang);
 
+/** The system's DV tables as table name -> DV per range band, read from its compendium once per session. */
+let dvTables = null;
+function loadDvTables() {
+  dvTables ??= (async () => {
+    const pack = game.packs.get(game.settings.get(SYS, "dvRollTableCompendium"));
+    const docs = pack ? await pack.getDocuments() : [];
+    return new Map(docs.map(t => [t.name, bandDvs([...t.results])]));
+  })().catch(err => {
+    console.warn(`${MODULE_ID} | DV tables not loaded`, err);
+    return new Map();
+  });
+  return dvTables;
+}
+
 /** @param {ActorSheet} sheet  @param {object} data  the sheet's getData() result */
-export function fightContext(sheet, data) {
+export async function fightContext(sheet, data) {
   const actor = sheet.actor;
   const weapons = actor.system.weapons;
+  const tables = await loadDvTables();
+  const ranges = data.lab?.ui?.ranges ?? {};
 
   // Equipped: everything the system can attack with (incl. installed cyberweapons and upgrade weapons), once each.
   const seen = new Set();
@@ -57,7 +77,7 @@ export function fightContext(sheet, data) {
   const phantoms = [...weapons.carried, ...weapons.owned].filter(w => w.type === "weapon" && !seen.has(w.id));
 
   const weaponSection = (key, label, ranged) => {
-    const cards = equipped.filter(w => !!w.system.isRanged === ranged).sort(byName).map(w => weaponCard(w));
+    const cards = equipped.filter(w => !!w.system.isRanged === ranged).sort(byName).map(w => weaponCard(w, actor, tables, ranges));
     const ghosts = phantoms.filter(w => !!w.system.isRanged === ranged).sort(phantomOrder).map(w => weaponPhantom(w));
     return { key, label, cards, phantoms: ghosts, count: cards.length, total: cards.length + ghosts.length };
   };
@@ -125,13 +145,52 @@ function common(item) {
   };
 }
 
-function weaponCard(weapon) {
+function weaponCard(weapon, actor, tables, ranges) {
   const card = common(weapon);
   // Cyberweapons and upgrade weapons say where they come from instead of a carry control.
   if (weapon.type !== "weapon") card.source = L(`TYPES.Item.${weapon.type}`);
   // Better Grenades launchers: a Fire button next to Attack/Damage.
   if (grenadeMode(weapon) === "fire") card.grenadeTip = game.i18n.format("CPRSKIN.lab.grenade.fire", { name: weapon.name });
+  if (weapon.system.isRanged) {
+    const mode = foundry.utils.getProperty(actor, `flags.${SYS}.firetype-${weapon.id}`);
+    card.range = rangeStrip(weapon, mode, tables, ranges[weapon.id]);
+    card.mag = magazine(weapon, mode);
+  }
   return card;
+}
+
+/** Range picker: each band's DV from the weapon's DV table (its Autofire table while Autofire is on). */
+function rangeStrip(weapon, mode, tables, picked) {
+  const name = weapon.system.dvTable;
+  const dvs = (mode === "autofire" && tables.get(`${name} (Autofire)`)) || tables.get(name);
+  if (!dvs?.some(dv => dv !== null)) return null;
+  return BANDS.map(([from, to], band) => ({
+    band,
+    label: band ? String(to) : `${to} m`,
+    dv: dvs[band] ?? "–",
+    off: dvs[band] === null,
+    picked: picked === band && dvs[band] !== null,
+    tip: game.i18n.format("CPRSKIN.lab.fight.rangeBand", { from, to })
+  }));
+}
+
+/** The magazine drawn as shots: 10 rounds a burst on Autofire/Suppressive, else the 2070s gun's rounds per shot or 1. */
+function magazine(weapon, mode) {
+  const max = Number(upgraded(weapon, weapon.system.magazine.max, "magazine")) || 0;
+  if (!max) return null;
+  const loaded = Number(weapon.system.magazine.value) || 0;
+  const gun = game.modules.get(GUNS)?.active ? weapon.flags?.[GUNS]?.gun : null;
+  const rounds = Math.max(1, Number(gun?.rounds) || 1);
+  const burst = mode === "autofire" || mode === "suppressive";
+  const { groups, shots, part } = magazineShots(loaded, max, burst ? 10 : rounds);
+  let tip = "";
+  if (burst) tip = game.i18n.format("CPRSKIN.lab.fight.burstsLeft", { bursts: Math.floor(loaded / 10) });
+  else if (rounds > 1) {
+    tip = game.i18n.format("CPRSKIN.lab.fight.shotsLeft", { shots, rounds });
+    if (part && gun.short) tip += ` ${game.i18n.format("CPRSKIN.lab.fight.shortShot", { damage: gun.short })}`;
+  }
+  const shotGroups = groups.map(g => ({ ...g, ticks: [...Array(g.full).fill(true), ...Array(g.empty).fill(false)] }));
+  return { groups: shotGroups, loaded, max, tip, perShot: !burst && rounds > 1 ? game.i18n.format("CPRSKIN.lab.fight.perShot", { rounds }) : "" };
 }
 
 function weaponPhantom(weapon) {
@@ -241,6 +300,22 @@ export function activateFight(sheet, root) {
     // The segments are focusable links without href: Enter and Space press them.
     button.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") set(event);
+    });
+  }
+
+  // Range picker: per user and weapon in labUI.ranges; a second click on the picked band clears it. No re-render.
+  for (const button of root.querySelectorAll("[data-lab-range]")) {
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      const id = button.closest("[data-item-id]")?.dataset.itemId;
+      const band = Number(button.dataset.labRange);
+      const api = game.modules.get(MODULE_ID).api;
+      const ranges = api.getUI().ranges ?? {};
+      const picked = ranges[id] === band ? null : band;
+      if (picked === null) delete ranges[id];
+      else ranges[id] = picked;
+      for (const b of button.parentElement.children) b.setAttribute("aria-pressed", String(Number(b.dataset.labRange) === picked));
+      api.setUI("ranges", ranges);
     });
   }
 }

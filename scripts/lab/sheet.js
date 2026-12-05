@@ -175,7 +175,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
       tabs: this._labTabs(hq, workshop)
     };
     data.lab.gear = gearContext(this, data);
-    data.lab.fight = fightContext(this, data);
+    data.lab.fight = await fightContext(this, data);
     if (prefs.cyberView === "body") data.lab.cyberBody = cyberBodyContext(this, data.lab.gear.cyber);
     return data;
   }
