@@ -4,6 +4,7 @@
 @import url("lab-life.css");
 @import url("lab-cyber.css");
 @import url("roll-dialog.css");
+@import url("edge.css");
 
 /*
  * CPR Sheet Skin
@@ -38,6 +39,7 @@
   --sk-good: #4fd18b;
   --sk-warn: #e8c547;
   --sk-alert: #f08a3c;
+  --sk-tech: #2fd6ff;
   color-scheme: dark;
 }
 
@@ -62,6 +64,7 @@
   --sk-good: #3fbf7f;
   --sk-warn: #ffd84d;
   --sk-alert: #f2792e;
+  --sk-tech: #2fd6ff;
   color-scheme: dark;
 }
 

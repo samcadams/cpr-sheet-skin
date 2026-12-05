@@ -1544,3 +1544,60 @@
 .app.cprlab .cprlab-dock.collapsed .cprlab-dock-body {
   display: none;
 }
+
+/* ------------------------------------------------------- Ruleset 2077 */
+
+/* SP twice: against most attacks, then halved against melee and charged Tech Weapons. */
+.app.cprlab .cprlab-vitals.sp-split { grid-template-columns: 1fr 1fr 5.1rem; }
+.app.cprlab .sp-split .cprlab-sp {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-content: center;
+  align-items: center;
+  justify-content: space-evenly;
+  justify-items: center;
+}
+.app.cprlab .cprlab-sp-col { color: var(--sk-muted); font-size: 0.7rem; }
+.app.cprlab .sp-split a.cprlab-sp-loc { display: contents; }
+.app.cprlab .sp-split .cprlab-sp-loc b { cursor: pointer; }
+.app.cprlab .sp-split a.cprlab-sp-loc:focus-visible b { outline: 2px solid var(--sk-accent); }
+.app.cprlab .sp-split .cprlab-sp-loc.none { grid-column: 1 / -1; }
+.app.cprlab .cprlab-sp-half { font-size: 1.05rem; line-height: 1.05; }
+.app.cprlab :is(.cprlab-sp-half, .cprlab-sp-col.half, .cprlab-farmor-loc .half) { color: var(--sk-tech); }
+.app.cprlab .cprlab-farmor-loc.split { grid-template-columns: 3.6rem auto minmax(2rem, 1fr) auto auto auto; }
+.app.cprlab .cprlab-farmor-loc .half { font-size: 0.8rem; white-space: nowrap; }
+
+/* Dock: cyberware you switch on. */
+.app.cprlab .cprlab-chrome { margin-bottom: 0.8rem; }
+.app.cprlab .cprlab-dock-body > .cprlab-dock-title, .app.cprlab .cprlab-chrome > .cprlab-dock-title { margin-bottom: 0.3rem; }
+.app.cprlab .cprlab-chrome-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.1rem 0.5rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--sk-line);
+}
+.app.cprlab .cprlab-chrome-row img { grid-row: span 2; width: 2rem; height: 2rem; border: none; }
+.app.cprlab .cprlab-chrome-name { font-weight: 700; line-height: 1.15; }
+.app.cprlab .cprlab-chrome-status { grid-column: 2 / -1; color: var(--sk-muted); font-size: 0.78rem; line-height: 1.25; }
+.app.cprlab .cprlab-chrome-row.on .cprlab-chrome-status { color: var(--sk-accent); font-weight: 600; }
+.app.cprlab .cprlab-chrome-act {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--sk-accent);
+  border-radius: var(--sk-radius);
+  background: transparent;
+  color: var(--sk-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.app.cprlab .cprlab-chrome-act:hover { background: color-mix(in srgb, var(--sk-accent) 16%, transparent); box-shadow: none; }
+.app.cprlab .cprlab-chrome-act:focus-visible { outline: 2px solid var(--sk-accent); outline-offset: 1px; box-shadow: none; }
+.app.cprlab .cprlab-chrome-row.on .cprlab-chrome-act { background: var(--sk-accent); color: var(--sk-accent-fg); }
+.app.cprlab .cprlab-chrome-row.cooling .cprlab-chrome-act { border-color: var(--sk-line); color: var(--sk-muted); }
+.app.cprlab .cprlab-chrome-bar { grid-column: 1 / -1; height: 4px; margin-top: 0.2rem; background: var(--sk-line); }
+.app.cprlab .cprlab-chrome-bar i { display: block; height: 100%; background: var(--sk-accent); }

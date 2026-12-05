@@ -9,6 +9,7 @@
 
 import { registerMenus, settingsGroups } from "./settings.js";
 import { isSheetRoll, themeRollDialog } from "./roll-dialog.js";
+import { RULESETS, is2077 } from "./ruleset.js";
 
 const MODULE_ID = "cpr-sheet-skin";
 const SETTING = "prefs";
@@ -48,13 +49,22 @@ function isSkinSheet(app) {
   return !!SkinSheet && app instanceof SkinSheet;
 }
 
-function getPrefs() {
+/** Every stored option. The stored theme is the 2045 one: client settings are shared by all worlds on a server. */
+function storedPrefs() {
   const stored = game.settings.get(MODULE_ID, SETTING) ?? {};
   const prefs = { ...DEFAULTS };
   for (const [key, values] of Object.entries(OPTIONS)) {
     if (values.includes(stored[key])) prefs[key] = stored[key];
   }
   return prefs;
+}
+
+/** An option's allowed values. The 2077 ruleset has one theme, so there is nothing to pick. */
+const valuesOf = (key) => (key === "theme" && is2077() ? ["edge"] : OPTIONS[key] ?? []);
+
+/** The options in use; `theme` is the one for this world's ruleset. */
+function getPrefs() {
+  return is2077() ? { ...storedPrefs(), theme: "edge" } : storedPrefs();
 }
 
 /** Swap this module's classes on one sheet window for the current prefs. */
@@ -82,14 +92,14 @@ function applyToOpenSheets() {
 
 /** Change one option (used by the sheet's quick switches, incl. the theme switch by Eurobucks). */
 async function setPref(key, value) {
-  if (!OPTIONS[key]?.includes(value)) return;
-  await game.settings.set(MODULE_ID, SETTING, { ...getPrefs(), [key]: value });
+  if (!valuesOf(key).includes(value) || value === getPrefs()[key]) return;
+  await game.settings.set(MODULE_ID, SETTING, { ...storedPrefs(), [key]: value });
 }
 
 /** Options for a sheet toolbar: {{#each (cprskinChoices "skills")}}. */
 function choices(key) {
   const current = getPrefs()[key];
-  return (OPTIONS[key] ?? []).map((value) => ({
+  return valuesOf(key).map((value) => ({
     value,
     label: game.i18n.localize(`CPRSKIN.${key}.${value}`),
     active: value === current,
@@ -134,6 +144,16 @@ Hooks.once("init", async () => {
     hint: `CPRSKIN.settings.${key}.hint`,
     default: def,
     ...(redraw ? { onChange: applyToOpenSheets } : {}),
+  });
+  game.settings.register(MODULE_ID, "ruleset", {
+    scope: "world",
+    config: true,
+    type: String,
+    name: "CPRSKIN.settings.ruleset.name",
+    hint: "CPRSKIN.settings.ruleset.hint",
+    choices: Object.fromEntries(RULESETS.map((r) => [r, `CPRSKIN.settings.ruleset.${r}`])),
+    default: "2045",
+    onChange: applyToOpenSheets,
   });
   world("autoTrackArmor", Boolean, true, false);
   world("humanityStrip", Boolean, true);
@@ -212,6 +232,12 @@ Hooks.on("updateItem", (item, change, _options, userId) => {
 });
 Hooks.on("createItem", (item, _options, userId) => {
   if (userId === game.user.id && item.system?.equipped === "equipped") trackArmor(item);
+});
+
+// Foundry lists a module's menu buttons before its settings: move Ruleset to the top of ours.
+Hooks.on("renderSettingsConfig", (_app, [html]) => {
+  const ruleset = html.querySelector(`[name="${MODULE_ID}.ruleset"]`)?.closest(".form-group");
+  html.querySelector(`[data-key="${MODULE_ID}.sheetOptions"]`)?.closest(".form-group")?.before(ruleset ?? "");
 });
 
 Hooks.on("renderActorSheet", (app) => {

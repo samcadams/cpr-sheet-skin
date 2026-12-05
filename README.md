@@ -16,7 +16,8 @@ the actor changes.
 - **Header:** portrait, every active role, HP and Humanity with hover spinners, a thin SP column
   (click a value to ablate), wound and Death Save status, a quiet natural-healing button and therapy rolls.
 - **Themes:** HQ and Gold. The palette button beside the Eurobucks chip switches them. Themes and view
-  options are per user (client settings), so each player picks their own.
+  options are per user (client settings), so each player picks their own. A 2077 world has one theme,
+  Edgerunner.
 - **View options:** each tab has its own pills (skills as dice or a table and grouped, role cards or
   compact, and so on).
 - **Fight tab:** cards for equipped weapons and armor, with carried and stashed gear shown dimmed.
@@ -24,12 +25,18 @@ the actor changes.
   buttons in the row, and a body view for installed cyberware.
 - **Exec team:** an Exec's team slots under the Role card (open at Rank 3, 5 and 9). Drop an Actor on
   a slot, track Loyalty and roll Loyalty checks; the GM can mark a teammate "Loyal to you".
+- **Chrome actions** (2077): the combat dock lists installed cyberware you switch on. A Berserk Implant
+  ignores wound penalties for 20 Rounds and then counts down its hour, David's Experimental Sandevistan
+  rolls its 2d6 Humanity and moves you to the top of the Initiative Queue, and Mantis Blades and
+  Projectile Launch Systems are drawn and stowed.
 - **Active effects bar** above the tabs, with an eye toggle to hide effects you don't need to see.
 - Equipping armor tracks it on every location it covers, on this sheet and on the system sheet.
 
 ## Settings
 
-In **Configure Settings → CPR Sheet Skin** there are two buttons:
+In **Configure Settings → CPR Sheet Skin**, **Ruleset** (GM, whole world) comes first. **2045** is
+Cyberpunk RED. **2077** is the Edgerunners Mission Kit: the Edgerunner theme, SP shown twice (full, and
+halved against melee and charged Tech Weapons) and the Chrome actions. Below it there are two buttons:
 
 - **Sheet options** (every user, this browser only): text size, theme, combat dock, Death Save and
   wound display, the active effects bar, and each tab's view. The same choices as the sheet's own
@@ -84,7 +91,8 @@ License, or (at your option) any later version. It is distributed in the hope th
 useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
 FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE) for details.
 
-The license covers this module's code and text. Cyberpunk RED, its setting, and the names used from
+The fonts in `styles/fonts` (Saira and Share Tech Mono) are under the SIL Open Font License; its texts are
+beside them. The license above covers this module's code and text. Cyberpunk RED, its setting, and the names used from
 it belong to R. Talsorian Games.
 
 CPR Sheet Skin is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games

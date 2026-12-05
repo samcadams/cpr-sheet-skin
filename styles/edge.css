@@ -1,0 +1,174 @@
+/*
+ * CPR Sheet Skin: the 2077 ruleset's theme, Edgerunner.
+ * The Mission Kit's printed folios on the sheet: its yellow, the green-to-yellow frame, the slashes.
+ * Tokens first (like the themes in skin.css), then the shapes a token can't do. Imported by skin.css.
+ */
+
+@font-face { font-family: "Saira"; font-weight: 400 900; font-stretch: 50% 125%; font-display: swap; src: url("fonts/saira-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113; }
+@font-face { font-family: "Saira"; font-weight: 400 900; font-stretch: 50% 125%; font-display: swap; src: url("fonts/saira-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Share Tech Mono"; font-display: swap; src: url("fonts/share-tech-mono.woff2") format("woff2"); }
+
+:is(.app, .application).cprskin-theme-edge {
+  --sk-bg: #16180f;
+  --sk-panel: #1d2016;
+  --sk-panel-2: #26291c;
+  --sk-row-alt: #212418;
+  --sk-line: #3b402b;
+  --sk-frame: #3b402b;
+  --sk-fg: #e6e6d6;
+  --sk-muted: #a3a88c;
+  --sk-accent: #f0dc32;
+  --sk-accent-fg: #1b1d13;
+  --sk-accent-2: #3a3c1c;
+  --sk-header-bg: #26291c;
+  --sk-header-fg: #f0dc32;
+  --sk-pill-bg: #26291c;
+  --sk-pill-fg: #d9d9c4;
+  --sk-danger: #f0606a;
+  --sk-good: #8cc152;
+  --sk-warn: #eeae48;
+  --sk-alert: #f08a4b;
+  --sk-tech: #6fcfe6;
+  color-scheme: dark;
+
+  --edge-y: #f0dc32;
+  --edge-g: #7fb04a;
+  --edge-ink: #1b1d13;
+  --edge-box: #f8f0a6;
+  --edge-box-muted: #5f5a20;
+  --edge-grad: linear-gradient(90deg, var(--edge-g), var(--edge-y));
+  --edge-font: "Saira", "Jost", "Arial Narrow", sans-serif;
+  --cpr-font-primary: var(--edge-font);
+  --cpr-font-hero: var(--edge-font);
+  font-family: var(--edge-font);
+}
+.app.cprlab.cprskin-theme-edge { --sk-radius: 0px; }
+.app.cprlab.cprskin-theme-edge > .window-header {
+  border-bottom: 0;
+  background: var(--edge-ink);
+  color: var(--edge-y);
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+}
+.app.cprlab.cprskin-theme-edge > .window-header a { color: var(--edge-y); }
+
+/* ------------------------------------------------------------------ Header */
+
+/* One solid yellow block with the kit's notched lower edge. */
+.app.cprskin-theme-edge .cprlab-header {
+  position: relative;
+  padding-bottom: 0.75rem;
+  border-bottom: 0;
+  background: var(--edge-y);
+}
+.app.cprskin-theme-edge .cprlab-header::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: calc(100% - 1px);
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: var(--edge-y);
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 93% 45%, 92.2% 100%, 86% 100%, 85.2% 45%, 61% 45%, 60.4% 85%, 57% 85%, 56.4% 45%, 34% 45%, 33.2% 100%, 21% 100%, 20.2% 45%, 6% 45%, 5.4% 80%, 2% 80%, 1.4% 45%, 0 45%);
+}
+/* What follows the header starts below the notches. */
+.app.cprskin-theme-edge .cprlab-header + * { padding-top: 0.75rem; }
+.app.cprskin-theme-edge .cprlab-portrait img {
+  border: 0;
+  background: repeating-linear-gradient(115deg, var(--edge-g) 0 7px, var(--edge-ink) 7px 16px);
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px);
+}
+.app.cprskin-theme-edge .cprlab-identity input[type="text"] { color: var(--edge-ink); }
+.app.cprskin-theme-edge .cprlab-identity input[type="text"]::placeholder { color: var(--edge-ink); opacity: 1; }
+.app.cprskin-theme-edge .cprlab-identity input[type="text"]:is(:hover, :focus) { border-color: rgb(0 0 0 / 40%); background: rgb(0 0 0 / 8%); }
+.app.cprskin-theme-edge .cprlab-name {
+  height: 2.4rem;
+  font-size: 2.1rem;
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.app.cprskin-theme-edge input.cprlab-roles-line { font-weight: 600; }
+/* Boxes on the yellow are a paler yellow with dark text, without outlines. */
+.app.cprskin-theme-edge .cprlab-header .cprlab-chip { border-color: transparent; background: var(--edge-box); color: var(--edge-ink); }
+.app.cprskin-theme-edge .cprlab-header .cprlab-chip :is(label, a) { color: var(--edge-box-muted); }
+.app.cprskin-theme-edge .cprlab-header .cprlab-chip a:hover { color: var(--edge-ink); }
+
+/* The header is yellow, so the vitals take dark colours. */
+.app.cprskin-theme-edge .cprlab-vitals {
+  --sk-panel-2: var(--edge-box);
+  --sk-fg: var(--edge-ink);
+  --sk-muted: var(--edge-box-muted);
+  --sk-line: color-mix(in srgb, var(--edge-box) 82%, var(--edge-ink));
+  --sk-accent: var(--edge-ink);
+  --sk-accent-2: #a89b34;
+  --sk-accent-fg: #ffffff;
+  --sk-danger: #b8172f;
+  --sk-good: #3d7a12;
+  --sk-warn: #9a5200;
+  --sk-alert: #a83c00;
+  --sk-tech: #00627f;
+  color: var(--sk-fg);
+}
+.app.cprskin-theme-edge .cprlab-vitals > * { border-color: transparent; }
+.app.cprlab.cprskin-theme-edge .cprlab-status.wound-seriouslyWounded { border-left-color: var(--sk-alert); }
+.app.cprskin-theme-edge .cprlab-vital-values input { font-weight: 800; font-stretch: 110%; }
+.app.cprskin-theme-edge .cprlab-stat { border-color: transparent; background: var(--edge-box); }
+.app.cprskin-theme-edge .cprlab-stat-value { color: var(--edge-box-muted); }
+.app.cprskin-theme-edge .cprlab-stat-value input[type="text"] { color: var(--edge-ink); font-weight: 800; font-stretch: 120%; }
+.app.cprskin-theme-edge .cprlab-stat-value.of input + span + input { color: var(--edge-box-muted); }
+.app.cprskin-theme-edge .cprlab-stat-value input:is(:hover, :focus) { background: rgb(0 0 0 / 8%); }
+.app.cprskin-theme-edge .cprlab-stat-label {
+  background: linear-gradient(90deg, #8fbc5a, #cfd24c);
+  color: var(--edge-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: 0.1em;
+}
+/* Negative Humanity: the yellow turns red. */
+.app.cprskin-theme-edge .cprlab-header:has(.cprlab-vitals.humanity-extreme) { --edge-y: #c42a3d; --edge-box: #f9dcd8; --edge-box-muted: #7a3a3a; }
+.app.cprskin-theme-edge .cprlab-header:has(.cprlab-vitals.humanity-extreme) .cprlab-identity input:is([type="text"], .cprlab-roles-line) { color: #fff; }
+/* Half-faded red on red can't be read, so the strip doesn't pulse here. */
+.app.cprlab.cprskin-theme-edge .cprlab-vitals.humanity-extreme .cprlab-humanity-note { animation: none; }
+
+/* --------------------------------------------------------- Tabs and labels */
+
+.app.cprskin-theme-edge .cprlab-tab { border-bottom: 0; font-size: 1rem; font-weight: 800; font-stretch: 70%; letter-spacing: 0.05em; }
+.app.cprskin-theme-edge .cprlab-tab.active {
+  background: var(--edge-y);
+  color: var(--edge-ink);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+}
+.app.cprskin-theme-edge :is(.cprlab-pill, .cprlab-effect-chip) { border-radius: 0; }
+.app.cprskin-theme-edge :is(.cprlab-fsec-title, .cprlab-group-title, .cprlab-gear-title, .cprlab-dock-title) {
+  color: var(--sk-fg);
+  font-family: var(--edge-font);
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-stretch: 68%;
+  letter-spacing: 0.04em;
+}
+/* Section heads: the Rule Book's label with a gradient rule running off to the right. */
+.app.cprskin-theme-edge .cprlab-fsec-head { gap: 0.5rem; padding-left: 0; border-bottom: 0; box-shadow: none; }
+.app.cprskin-theme-edge .cprlab-fsec-head::after { content: ""; flex: 1; height: 3px; background: var(--edge-grad); }
+.app.cprskin-theme-edge .cprlab-fsec-actions { order: 2; margin: 0; }
+
+/* Equipped weapons get the folio's gradient frame and cut corner. */
+.app.cprskin-theme-edge .cprlab-fweapon {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(135deg, var(--edge-g) 10.6px, transparent 11.2px) border-box,
+    linear-gradient(var(--sk-panel), var(--sk-panel)) padding-box,
+    var(--edge-grad) border-box;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+}
+/* Saira is wide: narrower pills leave room for the reload and ammo buttons on their line. */
+.app.cprlab.cprskin-theme-edge .cprlab-fcard-stats .text-pill { font-stretch: 80%; }
+.app.cprskin-theme-edge :is(.cprlab-fcard-rolls a, .dw-actions a, .sk-dice) { font-weight: 800; font-stretch: 80%; }
+.app.cprskin-theme-edge :is(.cprlab-fcard-rolls .cprlab-fdamage, .dw-damage, .cprlab-chrome-act) { border-color: color-mix(in srgb, var(--sk-accent) 45%, var(--sk-panel)); }
+
+/* The system's icons are red and navy on near-black: yellow here. Other art keeps its colours. */
+.app.cprlab.cprskin-theme-edge .cprlab-main img[src*="cyberpunk-red-core/icons/compendium/"] { filter: saturate(0) brightness(1.9) sepia(1) saturate(3.2) hue-rotate(8deg); }

@@ -228,10 +228,11 @@
             {{> cprlabFightHead c}}
             <ul class="cprlab-farmor-locs">
               {{#each c.locations as |l|}}
-                <li class="cprlab-farmor-loc {{#if l.tracked}}tracked{{/if}} {{#if l.low}}low{{/if}}">
+                <li class="cprlab-farmor-loc {{#if l.half}}split{{/if}} {{#if l.tracked}}tracked{{/if}} {{#if l.low}}low{{/if}}">
                   <span class="lbl">{{l.label}}</span>
                   <span class="val"><b>{{l.value}}</b>/{{l.max}} <small>{{l.type}}</small></span>
                   <i class="bar" aria-hidden="true"><i style="width:{{l.bar}}%"></i></i>
+                {{#if l.half}}<span class="half" data-tooltip="{{localize 'CPRSKIN.lab.vitals.spHalf'}}"><i class="fa-solid fa-bolt"></i> {{l.half}}</span>{{/if}}
                   {{#if l.tracked}}
                     <a class="ablate cprlab-act" data-location="{{l.key}}" data-tooltip="{{l.ablateTip}}" aria-label="{{l.ablateTip}}"><i class="far fa-circle-down"></i></a>
                     <a class="armor-current-track cprlab-act on" data-location="{{l.key}}" data-item-id="{{c.id}}" data-tooltip="{{l.trackTip}}" aria-label="{{l.trackTip}}"><i class="fas fa-star"></i></a>

@@ -16,6 +16,8 @@ import { activateGrenades } from "./grenades.js";
 import { cyberBodyContext, activateCyberBody } from "./cyber-body/view.js";
 import { execTeamContext, activateExecTeam } from "./exec-team.js";
 import { fromSheet } from "../roll-dialog.js";
+import { is2077 } from "../ruleset.js";
+import { activateChrome, chromeContext } from "./chrome.js";
 
 const MODULE_ID = "cpr-sheet-skin";
 const TEMPLATES = `modules/${MODULE_ID}/templates/lab`;
@@ -153,6 +155,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
       prefs,
       is: Object.fromEntries(Object.entries(prefs).map(([k, v]) => [`${k}_${v}`, true])),
       ui: game.modules.get(MODULE_ID).api.getUI(),
+      themeNext: game.modules.get(MODULE_ID).api.choices("theme").find(c => !c.active)?.value,
       themeTip: game.i18n.format("CPRSKIN.theme.switch", { theme: game.i18n.localize(`CPRSKIN.theme.${prefs.theme}`) }),
       stats: this._labStats(),
       vitals: this._labVitals(),
@@ -168,6 +171,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
       rep: this._pclifePanel("reputation"),
       hq,
       workshop,
+      chrome: is2077() ? chromeContext(this) : [],
       tabs: this._labTabs(hq, workshop)
     };
     data.lab.gear = gearContext(this, data);
@@ -242,7 +246,8 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
       humanityTip: humanity.tip,
       woundIcon: `systems/cyberpunk-red-core/icons/hud/${WOUND_ICONS[ds.currentWoundState] ?? "wounded_none"}.svg`,
       woundLabel: game.i18n.localize(`CPR.global.woundState.${ds.currentWoundState}`),
-      armor: this._labArmor()
+      armor: this._labArmor(),
+      spSplit: is2077()
     };
   }
 
@@ -321,6 +326,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
         id: part.id,
         icon: part.icon,
         value: best.value,
+        half: Math.ceil(best.value / 2),
         max: best.max,
         low: best.value < best.max,
         tip: `${Handlebars.escapeExpression(best.item.name)}<br>${best.value}/${best.max} SP<br><em>${game.i18n.localize("CPRSKIN.lab.vitals.spClick")}</em>`
@@ -849,6 +855,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
     activateGrenades(this, root);
     activateCyberBody(this, root);
     activateExecTeam(this, root);
+    activateChrome(this, root);
 
     // cpr-sam-pclife's Downtime and Housing panels.
     const panels = game.modules.get("cpr-sam-pclife")?.api?.panels;

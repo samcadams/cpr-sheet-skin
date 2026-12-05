@@ -13,6 +13,7 @@
  */
 import { setEquipState } from "./gear.js";
 import { grenadeMode } from "./grenades.js";
+import { is2077 } from "../ruleset.js";
 
 const SYS = "cyberpunk-red-core";
 
@@ -153,6 +154,7 @@ function armorLocations(actor, armor) {
       type: L(type),
       max,
       value,
+      half: is2077() && key !== "shield" ? String(Math.ceil(Math.max(0, value) / 2)) : "",
       low: value < max,
       bar: max ? Math.round((Math.max(0, value) / max) * 100) : 0,
       tracked,

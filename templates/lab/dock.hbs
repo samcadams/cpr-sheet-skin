@@ -8,6 +8,22 @@
 </div>
 
 <div class="cprlab-dock-body">
+  {{#if lab.chrome.length}}
+    {{!-- 2077: cyberware you switch on (scripts/lab/chrome.js). --}}
+    <section class="cprlab-chrome">
+      <h4 class="cprlab-dock-title">{{localize "CPRSKIN.lab.chrome.title"}}</h4>
+      {{#each lab.chrome as |c|}}
+        <div class="cprlab-chrome-row {{c.state}}" data-item-id="{{c.id}}">
+          <img src="{{c.img}}" alt=""/>
+          <a class="item-edit cprlab-chrome-name" data-item-id="{{c.id}}">{{c.name}}</a>
+          {{#if @root.editable}}<button type="button" class="cprlab-chrome-act" data-lab-chrome="{{c.action}}" data-tooltip="{{c.tip}}">{{c.label}}</button>{{/if}}
+          <span class="cprlab-chrome-status">{{c.status}}</span>
+          {{#if c.bar}}<i class="cprlab-chrome-bar" aria-hidden="true"><i style="width:{{c.bar}}%"></i></i>{{/if}}
+        </div>
+      {{/each}}
+    </section>
+    <h4 class="cprlab-dock-title">{{localize "CPRSKIN.lab.chrome.weapons"}}</h4>
+  {{/if}}
   {{#each actor.system.weapons.equipped as |weapon|}}
     <div class="item cprlab-dock-weapon" data-item-id="{{weapon.id}}">
       <div class="dw-head">

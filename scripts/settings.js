@@ -22,7 +22,7 @@ export function settingsGroups() {
     },
     {
       id: "sheetRules", label: t("CPRSKIN.settings.sheetRules.name"), hint: t("CPRSKIN.settings.sheetRules.hint"),
-      menu: "sheetRules", keys: ["autoTrackArmor", "humanityStrip", "humanityLabels", "execTeam", "hiddenEffects"]
+      menu: "sheetRules", keys: ["ruleset", "autoTrackArmor", "humanityStrip", "humanityLabels", "execTeam", "hiddenEffects"]
     }
   ];
 }

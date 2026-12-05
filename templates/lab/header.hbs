@@ -37,13 +37,15 @@
         <span>{{cprNumberFormat actor.system.wealth.value}} eb</span>
         <a class="eurobucks-open-ledger" data-tooltip="{{localize 'CPR.ledger.ledgerOpen'}}"><i class="fas fa-note-sticky"></i></a>
       </div>
-      {{!-- Per-user theme switch (HQ <-> Gold), right of the Eurobucks chip, shown on hover; replaces the old Skin dialog. --}}
-      <a class="cprlab-theme-switch" data-lab-pref="theme" data-lab-value="{{#if lab.is.theme_gold}}hq{{else}}gold{{/if}}"
+      {{#if lab.themeNext}}
+      {{!-- Per-user theme switch (HQ <-> Gold; 2077 has one theme), right of the Eurobucks chip, shown on hover; replaces the old Skin dialog. --}}
+      <a class="cprlab-theme-switch" data-lab-pref="theme" data-lab-value="{{lab.themeNext}}"
          data-tooltip="{{lab.themeTip}}" aria-label="{{lab.themeTip}}"><i class="fas fa-palette"></i></a>
+      {{/if}}
     </div>
   </div>
 
-  <div class="cprlab-vitals {{#if lab.is.vitals_compact}}compact{{/if}} {{#if lab.vitals.humanityTip}}has-note{{/if}} humanity-{{lab.vitals.humanityState}}">
+  <div class="cprlab-vitals {{#if lab.is.vitals_compact}}compact{{/if}} {{#if lab.vitals.spSplit}}sp-split{{/if}} {{#if lab.vitals.humanityTip}}has-note{{/if}} humanity-{{lab.vitals.humanityState}}">
     <div class="cprlab-vital hp">
       <div class="cprlab-vital-head">
         <a class="calculate-hp cprlab-vital-label" data-tooltip="{{localize 'CPR.characterSheet.leftPane.calculateMaxHp'}}">{{localize "CPR.global.generic.hitpoints"}}</a>
@@ -79,11 +81,17 @@
     {{!-- Armor SP: helmet on top, body below, for the locations that have armor. --}}
     <div class="cprlab-sp" aria-label="{{localize 'CPRSKIN.lab.vitals.sp'}}">
       <span class="cprlab-sp-label">SP</span>
+      {{#if lab.vitals.spSplit}}
+        {{!-- 2077: SP twice, like the Mission Kit's folios. --}}
+        <i class="cprlab-sp-col fa-solid fa-gun" data-tooltip="{{localize 'CPRSKIN.lab.vitals.spFull'}}"></i>
+        <i class="cprlab-sp-col half fa-solid fa-bolt" data-tooltip="{{localize 'CPRSKIN.lab.vitals.spHalf'}}"></i>
+      {{/if}}
       {{#each lab.vitals.armor as |a|}}
         {{!-- Click to ablate this location by 1. --}}
         <a class="cprlab-sp-loc {{a.id}} {{#if a.low}}low{{/if}}" data-lab-ablate="{{a.id}}" role="button" data-tooltip="{{a.tip}}">
           <i class="{{a.icon}}"></i><b>{{a.value}}</b>
         </a>
+        {{#if @root.lab.vitals.spSplit}}<b class="cprlab-sp-half" data-tooltip="{{localize 'CPRSKIN.lab.vitals.spHalf'}}">{{a.half}}</b>{{/if}}
       {{else}}
         <span class="cprlab-sp-loc none" data-tooltip="{{localize 'CPRSKIN.lab.vitals.noArmor'}}">–</span>
       {{/each}}
