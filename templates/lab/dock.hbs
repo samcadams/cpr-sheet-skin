@@ -16,7 +16,7 @@
         <div class="cprlab-chrome-row {{c.state}}" data-item-id="{{c.id}}">
           <img src="{{c.img}}" alt=""/>
           <a class="item-edit cprlab-chrome-name" data-item-id="{{c.id}}">{{c.name}}</a>
-          {{#if @root.editable}}<button type="button" class="cprlab-chrome-act" data-lab-chrome="{{c.action}}" data-tooltip="{{c.tip}}">{{c.label}}</button>{{/if}}
+          {{#if @root.editable}}<button type="button" class="cprlab-chrome-act" {{#if c.off}}disabled{{else}}data-lab-chrome="{{c.action}}"{{/if}} data-tooltip="{{c.tip}}">{{c.label}}</button>{{/if}}
           <span class="cprlab-chrome-status">{{c.status}}</span>
           {{#if c.bar}}<i class="cprlab-chrome-bar" aria-hidden="true"><i style="width:{{c.bar}}%"></i></i>{{/if}}
         </div>
@@ -25,7 +25,7 @@
     <h4 class="cprlab-dock-title">{{localize "CPRSKIN.lab.chrome.weapons"}}</h4>
   {{/if}}
   {{#each actor.system.weapons.equipped as |weapon|}}
-    <div class="item cprlab-dock-weapon" data-item-id="{{weapon.id}}">
+    <div class="item cprlab-dock-weapon {{#if (lookup @root.lab.net.offline weapon.id)}}off{{/if}}" data-item-id="{{weapon.id}}">
       <div class="dw-head">
         <img src="{{weapon.img}}" alt=""/>
         <a class="item-edit dw-name" data-item-id="{{weapon.id}}">{{weapon.name}}</a>
@@ -42,6 +42,7 @@
           <span>{{#if weapon.system.hasAmmoLoaded}}{{weapon.system.magazine.value}}/{{cprApplyUpgrade weapon weapon.system.magazine.max "magazine"}}{{else}}{{localize "CPR.mookSheet.items.unloaded"}}{{/if}}</span>
           {{> "systems/cyberpunk-red-core/templates/actor/mixin/actions/cpr-reload-glyph.hbs" weapon}}
         {{/if}}
+        {{#with (lookup @root.lab.net.offline weapon.id) as |rounds|}}<em>{{localize "CPRSKIN.lab.net.dockOffline" rounds=rounds}}</em>{{/with}}
       </div>
       <div class="dw-actions">
         <a class="rollable dw-attack" data-roll-type="attack" data-item-id="{{weapon.id}}"><i class="fas fa-hand-fist"></i> {{localize "CPRSKIN.lab.dock.attack"}}</a>

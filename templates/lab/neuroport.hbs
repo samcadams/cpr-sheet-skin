@@ -1,0 +1,27 @@
+{{!-- 2077: the Neuroport's readout in the Cyber tab's network view, in place of its long description
+      (scripts/lab/neuroport.js). Shard slots, tape and the Passwalls are on the network itself. net = lab.net --}}
+<div class="np">
+  <section>
+    <h5>{{localize "CPRSKIN.lab.net.built.title"}}</h5>
+    <ul class="np-built">
+      {{#each net.built}}
+        <li data-tooltip="{{tip}}"><i class="fa-solid {{icon}}"></i><b>{{name}}</b><span>{{short}}</span></li>
+      {{/each}}
+    </ul>
+  </section>
+  <section>
+    <h5>{{localize "CPRSKIN.lab.net.in.title"}}</h5>
+    <p class="np-cap">{{net.cap}} {{localize "CPRSKIN.lab.net.in.eject" n=net.eject}}</p>
+    {{#if net.gm}}
+      <div class="np-gm"><b>{{localize "CPRSKIN.lab.net.gm.label"}}</b>
+        {{#if net.intrusion}}
+          <button type="button" class="cprlab-chrome-act" data-lab-net="turn">{{localize "CPRSKIN.lab.net.gm.turn"}}</button>
+          <button type="button" class="cprlab-chrome-act" data-lab-net="jackOut">{{localize "CPRSKIN.lab.net.gm.jackOut"}}</button>
+          <span>{{localize "CPRSKIN.lab.net.gm.interface" n=net.intrusion.iface}}</span>
+        {{else}}
+          <button type="button" class="cprlab-chrome-act" data-lab-net="jackIn">{{localize "CPRSKIN.lab.net.gm.jackIn"}}</button>
+        {{/if}}
+      </div>
+    {{/if}}
+  </section>
+</div>

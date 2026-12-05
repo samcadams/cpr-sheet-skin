@@ -101,7 +101,8 @@ function choices(key) {
   const current = getPrefs()[key];
   return valuesOf(key).map((value) => ({
     value,
-    label: game.i18n.localize(`CPRSKIN.${key}.${value}`),
+    // In 2077 the Cyber tab's picture is the Neuroport network, not the body.
+    label: game.i18n.localize(`CPRSKIN.${key}.${key === "cyberView" && value === "body" && is2077() ? "network" : value}`),
     active: value === current,
   }));
 }
@@ -158,6 +159,7 @@ Hooks.once("init", async () => {
   world("autoTrackArmor", Boolean, true, false);
   world("humanityStrip", Boolean, true);
   world("humanityLabels", Object, {});
+  world("humanityIncidents", Boolean, false);
   world("execTeam", Boolean, true);
   world("hiddenEffects", String, "Agent, Flashlight");
   world("reputationNotice", Boolean, false, false);
@@ -178,7 +180,7 @@ Hooks.once("init", async () => {
       label: "CPRSKIN.lab.sheetLabel",
       makeDefault: false,
     });
-    await loadTemplates(["header", "skills", "role", "fight", "lifepath", "dock", "gear", "cyber", "cyber-body", "effects"]
+    await loadTemplates(["header", "humanity", "skills", "role", "fight", "lifepath", "dock", "gear", "cyber", "cyber-body", "cyber-net", "neuroport", "effects"]
       .map((name) => `modules/${MODULE_ID}/templates/lab/${name}.hbs`));
   } catch (err) {
     console.error(`${MODULE_ID} | sheet unavailable`, err);

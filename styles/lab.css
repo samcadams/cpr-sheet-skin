@@ -305,12 +305,36 @@
   background: var(--sk-line);
   overflow: hidden;
 }
-.app.cprlab .cprlab-bar > div {
+.app.cprlab .cprlab-bar div {
   height: 100%;
   background: var(--sk-danger);
 }
-.app.cprlab .cprlab-vital.humanity .cprlab-bar > div {
+.app.cprlab .cprlab-vital.humanity .cprlab-bar div {
   background: var(--sk-good);
+}
+/* Humanity: one block per point of EMP. The part above max Humanity is hatched away. */
+.app.cprlab .cprlab-bar.steps {
+  display: flex;
+  gap: 2px;
+  border-radius: 0;
+  background: none;
+}
+.app.cprlab .cprlab-bar.steps > span {
+  position: relative;
+  flex: 1;
+  background: var(--sk-line);
+}
+/* Immunoblockers (2077): the borrowed top of the fill is hatched, in whatever colour the bar has. */
+.app.cprlab .cprlab-bar div.borrowed {
+  position: absolute;
+  inset: 0 auto 0 0;
+  -webkit-mask: repeating-linear-gradient(115deg, #000 0 2px, transparent 2px 5px);
+  mask: repeating-linear-gradient(115deg, #000 0 2px, transparent 2px 5px);
+}
+.app.cprlab .cprlab-bar i {
+  position: absolute;
+  inset: 0 0 0 auto;
+  background: repeating-linear-gradient(90deg, var(--sk-panel-2) 0 2px, var(--sk-line) 2px 3px);
 }
 
 /* Label row with a quiet action button (heal / therapy) that shows on hover. */
@@ -366,7 +390,7 @@
 .app.cprlab .cprlab-vital[class*="humanity-"]:not(.humanity-ok) .cprlab-vital-values input:first-of-type {
   color: var(--cprlab-hum);
 }
-.app.cprlab .cprlab-vital[class*="humanity-"]:not(.humanity-ok) .cprlab-bar > div {
+.app.cprlab .cprlab-vital[class*="humanity-"]:not(.humanity-ok) .cprlab-bar div {
   background: var(--cprlab-hum);
 }
 .app.cprlab .cprlab-vital.humanity-psycho,
@@ -374,11 +398,11 @@
   border-color: color-mix(in srgb, var(--sk-danger) 60%, var(--sk-line));
 }
 .app.cprlab .cprlab-vital.humanity-psycho .cprlab-vital-values input:first-of-type,
-.app.cprlab .cprlab-vital.humanity-psycho .cprlab-bar > div {
+.app.cprlab .cprlab-vital.humanity-psycho .cprlab-bar div {
   animation: cprlab-psycho 2.4s ease-in-out infinite;
 }
 .app.cprlab .cprlab-vital.humanity-extreme .cprlab-vital-values input:first-of-type,
-.app.cprlab .cprlab-vital.humanity-extreme .cprlab-bar > div {
+.app.cprlab .cprlab-vital.humanity-extreme .cprlab-bar div {
   animation: cprlab-psycho 1.2s ease-in-out infinite;
 }
 /*

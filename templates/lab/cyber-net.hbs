@@ -1,0 +1,118 @@
+{{!-- Cyber tab, network view (2077; scripts/lab/cyber-net.js). The Neuroport in the middle, every system wired to it,
+      the way in for a Netrunner above it. cn = lab.cyberNet, net = lab.net. --}}
+{{#*inline "cprlabCnAct"}}
+  <a class="cprlab-act {{cls}} {{#if on}}on{{/if}} {{#if danger}}danger{{/if}} {{#if strong}}strong{{/if}}"
+     {{#if actionType}}data-action-type="{{actionType}}"{{/if}}
+     {{#if prop}}data-item-prop="{{prop}}"{{/if}}
+     {{#if parent}}data-direct-parent="{{parent}}"{{/if}}
+     data-tooltip="{{tip}}"><i class="{{icon}}"></i></a>
+{{/inline}}
+{{#*inline "cprlabCnCell"}}
+  {{#if free}}
+    <span class="cn-sock free" data-tooltip="{{localize 'CPRSKIN.lab.net.map.freeTip'}}">{{localize "CPRSKIN.lab.net.map.freeCell"}}</span>
+  {{else}}
+    <div class="item cn-sock {{#if off}}bad{{/if}}" style="grid-column: span {{span}}" data-item-id="{{id}}" data-cb-id="{{id}}" tabindex="0" role="button"
+         data-tooltip="{{name}}{{#if off}}: {{localize 'CPRSKIN.lab.net.offTip' rounds=off}}{{/if}}"><img src="{{img}}" alt=""/><span>{{name}}</span></div>
+  {{/if}}
+{{/inline}}
+{{#*inline "cprlabCnNode"}}
+  {{#if (cprCompare n.state "===" "none")}}
+    <div class="cn-node none" data-cn-node="{{n.side}}" data-cn-state="none"><span class="cn-sys">{{n.label}}</span><small>{{localize "CPRSKIN.lab.net.map.none"}}</small></div>
+  {{else if (cprCompare n.state "===" "idle")}}
+    <div class="cn-node idle" data-cn-node="{{n.side}}" data-cn-state="idle" data-tooltip="{{localize 'CPRSKIN.lab.net.map.idleTip'}}"><span class="cn-sys">{{n.label}}</span><small>{{localize "CPRSKIN.lab.net.map.freeOf" free=n.slots.max max=n.slots.max}}</small></div>
+  {{else}}
+    <div class="cn-node lit {{#if (cprCompare n.state '===' 'bad')}}bad{{/if}}" data-cn-node="{{n.side}}" data-cn-state="{{n.state}}" data-cn-ids="{{n.ids}}">
+      <span class="cn-sys">{{n.label}}</span>
+      {{#each n.parts as |p|}}
+        <div class="cn-part {{#if p.off}}bad{{/if}}">
+          {{#unless p.core}}
+            <div class="item cn-part-h" data-item-id="{{p.id}}" data-cb-id="{{p.id}}" tabindex="0" role="button">
+              <img src="{{p.img}}" alt=""/><b>{{p.name}}</b>
+              {{#if p.off}}<span class="cprlab-off-tag" data-tooltip="{{localize 'CPRSKIN.lab.net.offTip' rounds=p.off}}"><i class="fa-solid fa-plug-circle-xmark"></i> {{p.off}}</span>
+              {{else if p.slots}}<small data-tooltip="{{p.slots.tip}}">{{p.slots.used}}/{{p.slots.max}}</small>{{/if}}
+              {{#if p.tags.length}}<span class="cprlab-uk-col">{{#each p.tags as |t|}}<i class="{{t.cls}} {{t.icon}}" data-tooltip="{{t.tip}}"></i>{{/each}}</span>{{/if}}
+            </div>
+          {{else if p.slots}}<small class="cn-core" data-tooltip="{{p.slots.tip}}">{{p.slots.used}}/{{p.slots.max}}</small>{{/unless}}
+          {{#if p.cells.length}}<div class="cn-socks four">{{#each p.cells}}{{> cprlabCnCell}}{{/each}}</div>{{/if}}
+          {{#if p.more}}<small class="cn-more">{{localize "CPRSKIN.lab.net.map.more" n=p.more}}</small>{{/if}}
+          {{#if p.off}}<p class="cn-note">{{localize "CPRSKIN.lab.net.map.offNote"}}</p>{{/if}}
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+{{/inline}}
+<div class="cprlab-cn">
+  <div class="cprlab-cn-stage" data-cn-stage data-cn-focus="{{lab.cyberNet.focus}}">
+    <svg class="cprlab-cn-wires" aria-hidden="true"></svg>
+    <div class="cn-col" data-side="L">{{#each lab.cyberNet.nodes.L as |n|}}{{> cprlabCnNode n=n}}{{/each}}</div>
+    <div class="cn-mid">
+      {{#with lab.cyberNet.way as |w|}}
+        <div class="cn-way">
+          {{#if w.seen}}
+            <div class="cn-air bad"><i class="fa-solid fa-user-secret"></i> {{localize "CPRSKIN.lab.net.map.airIn" n=w.iface}}</div>
+          {{else}}
+            <div class="cn-air" data-tooltip="{{localize 'CPRSKIN.lab.net.map.airTip'}}"><i class="fa-solid fa-tower-broadcast"></i> {{localize "CPRSKIN.lab.net.map.air"}}</div>
+          {{/if}}
+          {{#each w.gates as |g|}}
+            <i class="cn-seg {{#if g.bad}}bad{{/if}}"></i>
+            <div class="cn-gate {{#if g.done}}done{{/if}} {{#if g.here}}here{{/if}}"><b></b><span>{{localize "CPRSKIN.lab.net.map.gate"}} · {{#if g.done}}{{localize "CPRSKIN.lab.net.map.breached"}}{{else}}DV {{w.dv}}{{/if}}</span></div>
+          {{else}}
+            <i class="cn-seg {{#if w.seen}}bad{{/if}}"></i><span class="cn-nogate">{{localize "CPRSKIN.lab.net.map.noGates"}}</span>
+          {{/each}}
+          <i class="cn-seg {{#if w.cn.bad}}bad{{/if}}"></i>
+          <div class="cn-cn {{#if w.cn.bad}}bad{{/if}}" data-tooltip="{{localize 'CPRSKIN.lab.net.map.cnTip'}}"><i class="fa-solid fa-mobile-screen"></i> {{localize "CPRSKIN.lab.net.built.holophone"}} <small>{{localize "CPRSKIN.lab.net.map.cn"}}</small></div>
+          <i class="cn-seg {{#if w.into}}bad{{/if}}"></i>
+        </div>
+      {{else}}
+        <div class="cn-way none"><span class="cn-air" data-tooltip="{{localize 'CPRSKIN.lab.net.map.noPortTip'}}"><i class="fa-solid fa-ban"></i> {{localize "CPRSKIN.lab.net.map.noPort"}}</span></div>
+      {{/with}}
+      {{#with lab.cyberNet.hub as |h|}}
+        <div class="cn-hub {{#if h.bad}}bad{{/if}}" data-cn-hub data-cn-ids="{{h.id}}{{#each h.cells}} {{id}}{{/each}}">
+          <div class="item cn-hub-t" data-item-id="{{h.id}}" data-cb-id="{{h.id}}" tabindex="0" role="button">
+            <img src="{{h.img}}" alt=""/><b>{{#if h.port}}{{localize "CPRSKIN.lab.net.map.neuroport"}}{{else}}{{h.name}}{{/if}}</b>
+            {{#if h.who}}<i class="fa-solid fa-user-secret cn-who" data-tooltip="{{localize 'CPRSKIN.lab.net.chip.in'}}"></i>{{/if}}
+            {{#if h.port}}<span class="cn-built">{{#each @root.lab.net.built}}<i class="fa-solid {{icon}}" data-tooltip="{{tip}}"></i>{{/each}}</span>{{/if}}
+          </div>
+          <div class="cn-lbl">{{localize "CPRSKIN.lab.net.map.neural"}} {{#if h.slots}}<small>{{h.slots.used}}/{{h.slots.max}}</small>{{/if}}</div>
+          {{#if h.cells.length}}<div class="cn-socks five">{{#each h.cells}}{{> cprlabCnCell}}{{/each}}</div>{{/if}}
+          {{#if h.port}}
+            <div class="cn-lbl">{{localize "CPRSKIN.lab.net.shards.title"}} <small>{{@root.lab.net.shardsUsed}}/{{@root.lab.net.shards.length}}</small>
+              {{#if @root.editable}}<button type="button" class="cprlab-chrome-act" data-lab-net="tape" data-tooltip="{{localize 'CPRSKIN.lab.net.tape.tip'}}">{{#if @root.lab.net.taped}}{{localize "CPRSKIN.lab.net.tape.off"}}{{else}}{{localize "CPRSKIN.lab.net.tape.on"}}{{/if}}</button>
+              {{else if @root.lab.net.taped}}<span class="cn-taped">{{localize "CPRSKIN.lab.net.tape.taped"}}</span>{{/if}}
+            </div>
+            <div class="cn-socks two shards {{#if @root.lab.net.taped}}taped{{/if}}">
+              {{#each @root.lab.net.shards as |s|}}
+                {{#if s.id}}<div class="item cn-sock" data-item-id="{{s.id}}" data-cb-id="{{s.id}}" tabindex="0" role="button"><i class="fa-solid fa-sd-card"></i><span>{{s.name}}</span></div>
+                {{else}}<span class="cn-sock free">{{localize "CPRSKIN.lab.net.shards.empty"}}</span>{{/if}}
+              {{/each}}
+            </div>
+          {{/if}}
+        </div>
+      {{else}}
+        <div class="cn-hub none" data-cn-hub><b>{{localize "CPRSKIN.lab.net.map.noPort"}}</b><small>{{localize "CPRSKIN.lab.net.map.noPortTip"}}</small></div>
+      {{/with}}
+    </div>
+    <div class="cn-col" data-side="R">{{#each lab.cyberNet.nodes.R as |n|}}{{> cprlabCnNode n=n}}{{/each}}</div>
+  </div>
+  <div class="cprlab-cb-readouts">
+    <p class="cprlab-cb-read hint" data-cb-read="">{{localize "CPRSKIN.lab.net.map.hint"}}</p>
+    {{#each lab.cyberNet.readouts}}
+      <div class="item cprlab-cb-read" data-cb-read="{{id}}" data-item-id="{{id}}" hidden>
+        <img src="{{img}}" alt=""/>
+        <div class="txt">
+          <span class="tag">{{group}}{{#if role}} · {{role}}{{/if}}</span>
+          <h4>{{name}}</h4>
+          {{#if np}}{{> "modules/cpr-sheet-skin/templates/lab/neuroport.hbs" net=@root.lab.net}}
+          {{else if desc}}<p class="desc">{{desc}}</p>{{/if}}
+        </div>
+        <div class="side">
+          {{#if hl}}<div class="hl">{{localize "CPRSKIN.lab.cyberBody.hl"}}<b>{{hl}}</b></div>{{/if}}
+          <div class="cprlab-gear-actions">
+            {{#each tags as |t|}}<span class="cprlab-gtag {{t.cls}}" data-tooltip="{{t.tip}}" data-lab-upkeep role="button" tabindex="0"><i class="{{t.icon}}"></i> {{t.label}}</span>{{/each}}
+            {{#each actions}}{{> cprlabCnAct}}{{/each}}
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+</div>

@@ -1,11 +1,74 @@
 /* Skin sheet: Life tab and the embedded cpr-hq Downtime / Lifestyle & Housing panels.
  *
- * The Life tab is one page: Lifestyle & Housing on top, then the Lifepath
+ * The Life tab is one page: Humanity and Lifestyle & Housing on top, then the Lifepath
  * story (Style / Values & people / History) beside the Player notes. All three
  * share one heading style (.cprlab-life-head look), one card surface
  * (--sk-panel, hairline border, accent strip) and one spacing step (0.8rem).
  * cpr-hq's panels are restyled here only; its own windows are untouched.
  */
+
+/* ---------------------------------------------------------------- Humanity */
+
+/* The header's Humanity colours (lab.css), for the steps on this tab. */
+.app.cprlab .cprlab-humanity { --cprlab-hum: var(--sk-good); margin-bottom: 0.8rem; }
+.app.cprlab .cprlab-humanity.humanity-warn { --cprlab-hum: var(--sk-warn); }
+.app.cprlab .cprlab-humanity.humanity-danger { --cprlab-hum: var(--sk-alert); }
+.app.cprlab .cprlab-humanity:is(.humanity-psycho, .humanity-extreme) { --cprlab-hum: var(--sk-danger); }
+.app.cprlab .cprlab-humanity h3 small { font-size: inherit; font-weight: 400; letter-spacing: normal; }
+.app.cprlab .cprlab-humanity h3 strong { margin-left: auto; color: var(--cprlab-hum); }
+.app.cprlab .cprlab-humanity-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.app.cprlab .cprlab-humanity-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 4.4rem;
+  margin: 0;
+  padding: 0.35rem 0.5rem 0.75rem;
+  border: 1px solid var(--sk-line);
+  border-radius: var(--sk-radius);
+  background: var(--sk-panel);
+  overflow: hidden;
+}
+.app.cprlab .cprlab-humanity-steps li.now {
+  border-color: var(--cprlab-hum);
+  background: color-mix(in srgb, var(--cprlab-hum) 14%, var(--sk-panel));
+}
+.app.cprlab .cprlab-humanity-steps b { font-size: 1rem; line-height: 1.3; }
+.app.cprlab .cprlab-humanity-steps :is(span, small) { color: var(--sk-muted); font-size: 0.78rem; line-height: 1.25; }
+.app.cprlab .cprlab-humanity-steps li.now :is(span, small) { color: var(--sk-fg); }
+.app.cprlab .cprlab-humanity-steps li.out b { color: var(--sk-muted); }
+.app.cprlab .cprlab-humanity-steps .cprlab-bar { position: absolute; inset: auto 0 0 0; border-radius: 0; }
+.app.cprlab .cprlab-humanity-steps .cprlab-bar div { background: var(--cprlab-hum); }
+
+/* Under the steps: the Immunoblockers box (2077) beside the incident dice. */
+.app.cprlab .cprlab-humanity-more { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.5rem; }
+.app.cprlab .cprlab-humanity-more > * { flex: 1 1 16rem; min-width: 0; }
+.app.cprlab .cprlab-humanity-more > .cprlab-humanity-incidents { flex: 2 1 33rem; }
+.app.cprlab .cprlab-immuno { align-self: start; padding: 0.4rem 0.55rem 0.5rem; border: 1px solid var(--sk-line); border-radius: var(--sk-radius); background: var(--sk-panel); }
+.app.cprlab .cprlab-immuno.crash { border-color: var(--sk-danger); background: color-mix(in srgb, var(--sk-danger) 10%, var(--sk-panel)); }
+.app.cprlab .cprlab-immuno h4 { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.25rem; border: 0; color: var(--sk-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.app.cprlab .cprlab-immuno h4 small { font-size: inherit; letter-spacing: normal; text-transform: none; color: var(--sk-fg); }
+.app.cprlab .cprlab-immuno p { margin: 0 0 0.45rem; font-size: 0.82rem; line-height: 1.4; }
+.app.cprlab .cprlab-immuno-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.app.cprlab .cprlab-immuno-actions a { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.6rem; border: 1px solid var(--sk-accent); border-radius: var(--sk-radius); color: var(--sk-accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.app.cprlab .cprlab-immuno-actions a[data-lab-immuno="inject"] { background: var(--sk-accent); color: var(--sk-accent-fg); }
+.app.cprlab .cprlab-immuno-actions a:hover { filter: brightness(1.12); }
+.app.cprlab .cprlab-immuno-actions a.disabled { opacity: 0.4; pointer-events: none; }
+
+/* Incident dice: Loss and Gain side by side, one row per die count. */
+.app.cprlab .cprlab-humanity-incidents { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 1rem; }
+.app.cprlab .cprlab-humanity-incidents h4 { margin: 0 0 0.2rem; border: 0; color: var(--sk-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.app.cprlab .cprlab-humanity-incidents a { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.4rem; padding: 0.3rem 0.2rem; border-top: 1px solid var(--sk-line); font-size: 0.8rem; line-height: 1.3; }
+.app.cprlab .cprlab-humanity-incidents a:hover { background: var(--sk-panel-2); }
+.app.cprlab .cprlab-humanity-incidents .loss b { color: var(--sk-danger); }
+.app.cprlab .cprlab-humanity-incidents .gain b { color: var(--sk-good); }
 
 /* ---------------------------------------------------------------- Lifepath */
 
@@ -17,7 +80,7 @@
 /* Section headings: Style, Values & people, History, Player notes, and the
    cpr-hq panel heads below. Fixed height so a heading with a button lines up
    with one without. */
-.app.cprlab .cprlab-story h3 {
+.app.cprlab :is(.cprlab-story, .cprlab-humanity) h3 {
   display: flex;
   align-items: center;
   gap: 0.5rem;

@@ -22,13 +22,23 @@ the actor changes.
   compact, and so on).
 - **Fight tab:** cards for equipped weapons and armor, with carried and stashed gear shown dimmed.
 - **Gear and Cyber tabs:** sorted gear rows (pinned, equipped, carried, stashed), reload and ammo
-  buttons in the row, and a body view for installed cyberware.
+  buttons in the row, and a body view for installed cyberware (a network in 2077).
 - **Exec team:** an Exec's team slots under the Role card (open at Rank 3, 5 and 9). Drop an Actor on
   a slot, track Loyalty and roll Loyalty checks; the GM can mark a teammate "Loyal to you".
+- **Humanity in steps:** the Humanity bar has one block per point of EMP, with the part above your max cut
+  off. The Life tab shows the same steps with their EMP and cyberpsychosis state.
 - **Chrome actions** (2077): the combat dock lists installed cyberware you switch on. A Berserk Implant
   ignores wound penalties for 20 Rounds and then counts down its hour, David's Experimental Sandevistan
   rolls its 2d6 Humanity and moves you to the top of the Initiative Queue, and Mantis Blades and
   Projectile Launch Systems are drawn and stowed.
+- **Neuroport network and getting hacked** (2077): the Cyber tab shows your chrome as a network instead
+  of a body. The Neuroport sits in the middle with its built-in features, five Neuralware sockets and two
+  shard slots (with a button to tape them over), and every cyberware system is wired to it. Above it is
+  the way in for a Netrunner: a Passwall per Self-ICE, then the holophone. The GM starts and steps an
+  intrusion from the Neuroport's readout: jack in, breach, Cyberware Malfunction or Shard Ejection. Once
+  the player notices, a strip offers the WILL + Concentration roll to throw them out. The way in turns red
+  as far as the Netrunner has got, and cyberware that's shut down turns red on the network, can't be used
+  from the dock and counts down 20 Rounds in the Active bar.
 - **Active effects bar** above the tabs, with an eye toggle to hide effects you don't need to see.
 - Equipping armor tracks it on every location it covers, on this sheet and on the system sheet.
 
@@ -49,6 +59,9 @@ halved against melee and charged Tech Weapons) and the Chrome actions. Below it 
   - **Show cyberpsychosis state label** (on): the strip under HP and Humanity at EMP 2 or below.
     Humanity keeps its colour when it's off. **Edit state labels** changes the four texts; an
     empty field uses the built-in one.
+  - **Humanity Loss and Gain dice** (off): 1d6/2d6/3d6 buttons under the Humanity steps on the Life
+    tab, with the Edgerunners Mission Kit's incident examples (Rule Book p.28-29). Each rolls to chat
+    and moves Humanity and EMP; a gain stops at max Humanity. Either ruleset.
   - **Show Exec Team Slots & Loyalty Tracker** (on): the Team block under the Exec role card.
   - **Default Hidden Effects** ("Agent, Flashlight"): effect names kept out of the active effects bar
     until a user shows them. Fashionware is always hidden by default.

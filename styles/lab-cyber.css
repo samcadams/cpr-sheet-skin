@@ -149,3 +149,168 @@
 .app.cprlab .cprlab-cb-read .side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; flex: none; }
 .app.cprlab .cprlab-cb-read .hl { color: var(--sk-muted); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; text-align: right; }
 .app.cprlab .cprlab-cb-read .hl b { display: block; color: var(--sk-fg); font-size: 1rem; letter-spacing: 0; }
+
+/* ------------------------------------------------ 2077: Neuroport and getting hacked (neuroport.js, T385) */
+
+/* Neuroport readout: what's built in, then how a Netrunner gets in (and the GM's controls). */
+.app.cprlab .cprlab-cb-read .np { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; margin-top: 0.3rem; }
+.app.cprlab .np h5 { margin: 0 0 0.25rem; padding-bottom: 0.1rem; border-bottom: 1px solid var(--sk-line); color: var(--sk-muted); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.app.cprlab .np-built { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.1rem 0.8rem; margin: 0; padding: 0; list-style: none; }
+.app.cprlab .np-built li { display: grid; grid-template-columns: 1rem auto minmax(0, 1fr); gap: 0.4rem; align-items: baseline; font-size: 0.78rem; cursor: help; }
+.app.cprlab .np-built i { color: var(--sk-accent); text-align: center; }
+.app.cprlab .np-built b { font-weight: 600; white-space: nowrap; }
+.app.cprlab .np-built span { overflow: hidden; color: var(--sk-muted); white-space: nowrap; text-overflow: ellipsis; }
+.app.cprlab .np-cap { margin: 0; font-size: 0.78rem; line-height: 1.35; }
+.app.cprlab .np-gm { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin-top: 0.35rem; padding-top: 0.3rem; border-top: 1px dashed var(--sk-line); font-size: 0.72rem; color: var(--sk-muted); }
+.app.cprlab .np-gm b { color: var(--sk-accent); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.65rem; }
+
+/* Intrusion strip: between the Cyber toolbar and the network. */
+.app.cprlab .cprlab-intrusion { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 0.5rem; padding: 0.35rem 0.4rem 0.35rem 0.6rem; border: 1px solid color-mix(in srgb, var(--sk-danger) 55%, var(--sk-line)); border-left: 3px solid var(--sk-danger); background: color-mix(in srgb, var(--sk-danger) 13%, var(--sk-panel-2)); }
+.app.cprlab .cprlab-intrusion > i { color: var(--sk-danger); font-size: 1.3rem; animation: cprlab-psycho 1.6s ease-in-out infinite; }
+.app.cprlab .cprlab-intrusion .w { flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.7rem; flex: 1; min-width: 0; line-height: 1.25; }
+.app.cprlab .cprlab-intrusion .w b { color: var(--sk-danger); font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.app.cprlab .cprlab-intrusion .w span { font-size: 0.82rem; }
+.app.cprlab .cprlab-intrusion .w em { color: var(--sk-muted); font-size: 0.78rem; font-style: normal; }
+.app.cprlab .cprlab-intrusion .unseen { padding: 0.05rem 0.45rem; border: 1px dashed var(--sk-muted); color: var(--sk-muted); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.app.cprlab .cprlab-eject { flex: none; width: auto; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 12.5rem; height: 2.2rem; padding: 0 0.8rem; border: 0; background: var(--sk-danger); color: var(--sk-accent-fg); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.82rem; line-height: 1.1; }
+.app.cprlab .cprlab-eject small { font-weight: 600; letter-spacing: 0.02em; text-transform: none; font-size: 0.7rem; opacity: 0.85; }
+.app.cprlab .cprlab-eject:hover { filter: brightness(1.1); }
+.app.cprlab .cprlab-eject:focus-visible { outline: 2px solid var(--sk-fg); outline-offset: 2px; }
+.app.cprlab .cprlab-intrusion.out { border-color: color-mix(in srgb, var(--sk-good) 55%, var(--sk-line)); border-left-color: var(--sk-good); background: color-mix(in srgb, var(--sk-good) 12%, var(--sk-panel-2)); }
+.app.cprlab .cprlab-intrusion.out > i, .app.cprlab .cprlab-intrusion.out .w b { color: var(--sk-good); animation: none; }
+
+.app.cprlab .cprlab-off-tag { flex: none; padding: 0 0.35rem; border: 1px solid color-mix(in srgb, var(--sk-danger) 60%, var(--sk-line)); color: var(--sk-danger); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+/* Dock while a piece of chrome is down */
+.app.cprlab .cprlab-chrome-row.off .cprlab-chrome-status { color: var(--sk-danger); font-weight: 600; }
+.app.cprlab .cprlab-chrome-row.off .cprlab-chrome-act { border-color: var(--sk-line); color: var(--sk-muted); cursor: not-allowed; }
+.app.cprlab .cprlab-chrome-row.off img, .app.cprlab .cprlab-dock-weapon.off img { opacity: 0.45; }
+.app.cprlab .cprlab-dock-weapon.off .dw-actions { opacity: 0.35; pointer-events: none; }
+.app.cprlab .cprlab-dock-weapon.off .dw-meta em { color: var(--sk-danger); font-style: normal; font-weight: 600; }
+.app.cprlab .cprlab-effect-chip > i { display: inline-flex; align-items: center; justify-content: center; width: 1.1rem; height: 1.1rem; flex: none; font-size: 0.65rem; }
+.app.cprlab .cprlab-effect-chip.injury > i { color: var(--sk-danger); }
+.app.cprlab .cprlab-effect-chip.good > i { color: var(--sk-good); }
+.app.cprlab .cprlab-chrome-row.off .cprlab-chrome-act:hover { background: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .app.cprlab :is(.cprlab-intrusion > i, .cn-who, .cn-air.bad i, .cprlab-cn-wires .pulse) { animation: none; }
+}
+
+/* ------------------------------------------------ 2077: the network view (cyber-net.js, cyber-net.hbs, T385) */
+
+/* Five columns: left nodes, a gap the wires turn in, the way in over the hub, a gap, right nodes. */
+.app.cprlab .cprlab-cn-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(9rem, 13.5rem) minmax(2rem, 1fr) minmax(16rem, 19rem) minmax(2rem, 1fr) minmax(9rem, 13.5rem);
+  align-items: center;
+  min-height: 20rem;
+  padding: 0.5rem 0.4rem 0.8rem;
+  --cn-grid: color-mix(in srgb, var(--sk-line) 45%, transparent);
+  background:
+    radial-gradient(ellipse 40% 55% at 50% 58%, color-mix(in srgb, var(--sk-accent) 7%, transparent), transparent 70%),
+    linear-gradient(var(--cn-grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--cn-grid) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+.app.cprlab .cprlab-cn-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.app.cprlab .cprlab-cn-wires path { fill: none; stroke-linejoin: round; }
+.app.cprlab .cprlab-cn-wires .w { stroke: var(--sk-line); stroke-width: 1.5; }
+.app.cprlab .cprlab-cn-wires .w.none { stroke-dasharray: 3 5; opacity: 0.7; }
+.app.cprlab .cprlab-cn-wires .w.idle { stroke: color-mix(in srgb, var(--sk-muted) 55%, var(--sk-line)); }
+.app.cprlab .cprlab-cn-wires .w.lit { stroke: color-mix(in srgb, var(--sk-accent) 65%, var(--sk-line)); stroke-width: 2; }
+.app.cprlab .cprlab-cn-wires .w.bad { stroke: color-mix(in srgb, var(--sk-danger) 70%, var(--sk-line)); stroke-width: 2; }
+.app.cprlab .cprlab-cn-wires .pulse { stroke: var(--sk-accent); stroke-width: 2.5; stroke-dasharray: 2 14; animation: cprlab-cn-flow 1.4s linear infinite; }
+.app.cprlab .cprlab-cn-wires .pulse.bad { stroke: var(--sk-danger); animation-duration: 0.7s; }
+.app.cprlab .cprlab-cn-wires g.hot .w { stroke: var(--sk-accent); stroke-width: 2.5; filter: drop-shadow(0 0 3px var(--sk-accent)); }
+.app.cprlab .cprlab-cn-wires g.hot .w.bad { stroke: var(--sk-danger); filter: drop-shadow(0 0 3px var(--sk-danger)); }
+.app.cprlab .cprlab-cn-wires .port { fill: var(--sk-bg); stroke: var(--sk-line); stroke-width: 1.5; }
+.app.cprlab .cprlab-cn-wires .port.lit { stroke: var(--sk-accent); }
+.app.cprlab .cprlab-cn-wires .port.bad { stroke: var(--sk-danger); fill: var(--sk-danger); }
+@keyframes cprlab-cn-flow { to { stroke-dashoffset: -16; } }
+
+.app.cprlab .cn-col { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 0.7rem; align-self: stretch; min-width: 0; }
+.app.cprlab .cn-col[data-side="L"] { grid-column: 1; }
+.app.cprlab .cn-mid { position: relative; z-index: 1; grid-column: 3; display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+.app.cprlab .cn-col[data-side="R"] { grid-column: 5; }
+
+/* System nodes */
+.app.cprlab .cn-node { padding: 0.25rem 0.45rem; border: 1px solid var(--sk-line); background: var(--sk-panel-2); }
+.app.cprlab .cn-node.none, .app.cprlab .cn-node.idle { display: flex; align-items: baseline; gap: 0.4rem; }
+.app.cprlab .cn-node.none { border-style: dashed; background: color-mix(in srgb, var(--sk-bg) 70%, transparent); color: var(--sk-muted); }
+.app.cprlab .cn-node.idle { background: color-mix(in srgb, var(--sk-panel-2) 60%, transparent); }
+.app.cprlab .cn-col[data-side="R"] :is(.cn-node.none, .cn-node.idle) { flex-direction: row-reverse; }
+.app.cprlab .cn-sys { display: block; color: var(--sk-muted); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.app.cprlab .cn-node small, .app.cprlab .cn-lbl small, .app.cprlab .cn-part-h small { color: var(--sk-muted); font-family: "Share Tech Mono", ui-monospace, monospace; font-size: 0.72rem; font-weight: 400; letter-spacing: 0; }
+.app.cprlab :is(.cn-node.none, .cn-node.idle) small { margin-left: auto; }
+.app.cprlab .cn-col[data-side="R"] :is(.cn-node.none, .cn-node.idle) small { margin-left: 0; margin-right: auto; }
+.app.cprlab .cn-node.lit { border-color: color-mix(in srgb, var(--sk-accent) 55%, var(--sk-line)); }
+.app.cprlab .cn-node.lit.hot { border-color: var(--sk-accent); box-shadow: 0 0 12px color-mix(in srgb, var(--sk-accent) 25%, transparent); }
+.app.cprlab .cn-node.bad { border-color: var(--sk-danger); background: color-mix(in srgb, var(--sk-danger) 10%, var(--sk-panel-2)); box-shadow: 0 0 14px color-mix(in srgb, var(--sk-danger) 25%, transparent); }
+.app.cprlab .cn-part + .cn-part { margin-top: 0.35rem; padding-top: 0.3rem; border-top: 1px solid var(--sk-line); }
+.app.cprlab .cn-part-h { display: flex; align-items: center; gap: 0.4rem; margin: 0.15rem 0 0.25rem; cursor: pointer; }
+.app.cprlab .cn-part-h img { width: 20px; height: 20px; flex: none; border: 0; }
+.app.cprlab .cn-part-h b { min-width: 0; overflow: hidden; font-size: 0.88rem; white-space: nowrap; text-overflow: ellipsis; }
+.app.cprlab .cn-part-h small { margin-left: auto; }
+.app.cprlab .cn-part-h .cprlab-uk-col { flex: none; gap: 0.2rem; font-size: 0.72rem; }
+.app.cprlab .cn-part.bad .cn-part-h b { color: var(--sk-danger); }
+.app.cprlab .cn-part-h .cprlab-off-tag { margin-left: auto; }
+.app.cprlab .cn-core { float: right; margin-top: -1rem; }
+.app.cprlab .cn-more { display: block; margin-top: 0.15rem; }
+.app.cprlab .cn-note { margin: 0.25rem 0 0; color: var(--sk-danger); font-size: 0.72rem; }
+
+/* Sockets: an option per socket, two-slot options span two. */
+.app.cprlab .cn-socks { display: grid; gap: 3px; }
+.app.cprlab .cn-socks.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.app.cprlab .cn-socks.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.app.cprlab .cn-socks.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.app.cprlab .cn-sock { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; min-width: 0; height: 2.55rem; padding: 0 0.15rem; border: 1px solid var(--sk-line); background: var(--sk-panel); font-size: 0.66rem; line-height: 1.1; text-align: center; }
+.app.cprlab .cn-sock span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app.cprlab .cn-sock img { width: 18px; height: 18px; border: 0; }
+.app.cprlab .cn-sock > i { color: var(--sk-accent); font-size: 0.9rem; }
+.app.cprlab .cn-sock[data-cb-id] { cursor: pointer; }
+.app.cprlab .cn-sock[data-cb-id]:hover, .app.cprlab .cn-sock.hot, .app.cprlab .cn-sock.selected { border-color: var(--sk-accent); background: color-mix(in srgb, var(--sk-accent) 14%, var(--sk-panel)); }
+.app.cprlab .cn-sock.free { border-style: dashed; background: transparent; color: color-mix(in srgb, var(--sk-muted) 70%, transparent); }
+.app.cprlab .cn-socks.four .cn-sock[style*="span 2"], .app.cprlab .cn-socks.four .cn-sock[style*="span 3"], .app.cprlab .cn-socks.four .cn-sock[style*="span 4"] { flex-direction: row; gap: 0.25rem; font-size: 0.7rem; }
+.app.cprlab .cn-socks.shards .cn-sock { flex-direction: row; gap: 0.35rem; height: 1.7rem; font-size: 0.72rem; }
+.app.cprlab .cn-socks.shards.taped .cn-sock { background-image: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--sk-accent) 22%, transparent) 0 5px, transparent 5px 11px); }
+.app.cprlab .cn-sock.bad { border-color: var(--sk-danger); background: color-mix(in srgb, var(--sk-danger) 16%, var(--sk-panel)); color: var(--sk-danger); }
+.app.cprlab .cn-sock.bad img { opacity: 0.45; }
+.app.cprlab :is(.cn-sock, .cn-hub-t, .cn-part-h):focus-visible { outline: 2px solid var(--sk-accent); outline-offset: -2px; }
+
+/* The way in: the wireless side, a gate per Passwall, the holophone's Control Node, then the hub. */
+.app.cprlab .cn-way { display: flex; flex-direction: column; align-items: center; }
+.app.cprlab .cn-seg { display: block; width: 2px; height: 0.7rem; background: var(--sk-line); }
+.app.cprlab .cn-seg.bad { background: var(--sk-danger); box-shadow: 0 0 6px var(--sk-danger); }
+.app.cprlab :is(.cn-air, .cn-cn) { display: flex; align-items: center; gap: 0.4rem; padding: 0.12rem 0.55rem; white-space: nowrap; font-size: 0.76rem; }
+.app.cprlab .cn-air { border: 1px dashed var(--sk-line); background: var(--sk-bg); color: var(--sk-muted); }
+.app.cprlab .cn-air.bad { border: 1px solid var(--sk-danger); background: color-mix(in srgb, var(--sk-danger) 18%, var(--sk-bg)); color: var(--sk-danger); font-weight: 700; }
+.app.cprlab .cn-air.bad i, .app.cprlab .cn-who { animation: cprlab-psycho 1.6s ease-in-out infinite; }
+.app.cprlab .cn-way.none { margin-bottom: 0.8rem; }
+.app.cprlab .cn-gate { display: flex; align-items: center; gap: 0.5rem; }
+.app.cprlab .cn-gate b { width: 2.5rem; height: 0.65rem; border: 1.5px solid var(--sk-accent); background: var(--sk-panel-2); }
+.app.cprlab .cn-gate span { position: absolute; margin-left: 3.2rem; color: var(--sk-muted); font-family: "Share Tech Mono", ui-monospace, monospace; font-size: 0.7rem; white-space: nowrap; }
+.app.cprlab .cn-gate.done b { border-color: var(--sk-danger); border-style: dashed; background: transparent; opacity: 0.75; }
+.app.cprlab .cn-gate.here b { border-color: var(--sk-danger); background: color-mix(in srgb, var(--sk-danger) 30%, var(--sk-panel-2)); box-shadow: 0 0 6px var(--sk-danger); }
+.app.cprlab :is(.cn-gate.done, .cn-gate.here) span { color: var(--sk-danger); }
+.app.cprlab .cn-nogate { color: var(--sk-muted); font-family: "Share Tech Mono", ui-monospace, monospace; font-size: 0.7rem; }
+.app.cprlab .cn-cn { border: 1px solid var(--sk-line); background: var(--sk-panel-2); }
+.app.cprlab .cn-cn i { color: var(--sk-accent); }
+.app.cprlab .cn-cn small { color: var(--sk-muted); font-size: 0.68rem; }
+.app.cprlab .cn-cn.bad { border-color: var(--sk-danger); background: color-mix(in srgb, var(--sk-danger) 16%, var(--sk-panel-2)); }
+.app.cprlab .cn-cn.bad :is(i, small) { color: var(--sk-danger); }
+
+/* The hub */
+.app.cprlab .cn-hub { display: flex; flex-direction: column; gap: 0.25rem; padding: 0 0.45rem 0.45rem; border: 1px solid var(--sk-accent); background: color-mix(in srgb, var(--sk-accent) 6%, var(--sk-panel-2)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sk-accent) 10%, transparent); }
+.app.cprlab .cn-hub.hot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--sk-accent) 22%, transparent), 0 0 18px color-mix(in srgb, var(--sk-accent) 25%, transparent); }
+.app.cprlab .cn-hub.bad { border-color: var(--sk-danger); background: color-mix(in srgb, var(--sk-danger) 9%, var(--sk-panel-2)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sk-danger) 18%, transparent), 0 0 22px color-mix(in srgb, var(--sk-danger) 30%, transparent); }
+.app.cprlab .cn-hub.none { gap: 0.2rem; padding: 0.5rem; border-style: dashed; border-color: var(--sk-line); background: transparent; box-shadow: none; color: var(--sk-muted); }
+.app.cprlab .cn-hub.none small { font-size: 0.75rem; }
+.app.cprlab .cn-hub-t { display: flex; align-items: center; gap: 0.4rem; margin: 0 -0.45rem; padding: 0.2rem 0.45rem; background: var(--edge-ink, var(--sk-header-bg)); color: var(--sk-accent); cursor: pointer; }
+.app.cprlab .cn-hub.bad .cn-hub-t { color: var(--sk-danger); }
+.app.cprlab .cn-hub-t img { width: 18px; height: 18px; border: 0; }
+.app.cprlab .cn-hub-t b { min-width: 0; overflow: hidden; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.14em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.app.cprlab .cn-who { color: var(--sk-danger); }
+.app.cprlab .cn-built { display: flex; gap: 0.15rem; margin-left: auto; }
+.app.cprlab .cn-built i { display: grid; place-items: center; width: 1.25rem; height: 1.15rem; color: var(--sk-muted); font-size: 0.72rem; cursor: help; }
+.app.cprlab .cn-built i:hover { color: var(--sk-accent); }
+.app.cprlab .cn-lbl { display: flex; align-items: center; gap: 0.4rem; color: var(--sk-muted); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.app.cprlab .cn-lbl .cprlab-chrome-act { margin-left: auto; padding: 0 0.4rem; font-size: 0.66rem; letter-spacing: 0.04em; }
+.app.cprlab .cn-lbl .cn-taped { margin-left: auto; letter-spacing: 0; text-transform: none; }

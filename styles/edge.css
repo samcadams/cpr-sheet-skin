@@ -80,7 +80,7 @@
   clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px);
 }
 .app.cprskin-theme-edge .cprlab-identity input[type="text"] { color: var(--edge-ink); }
-.app.cprskin-theme-edge .cprlab-identity input[type="text"]::placeholder { color: var(--edge-ink); opacity: 1; }
+.app.cprskin-theme-edge .cprlab-identity input[type="text"]::placeholder { color: currentColor; opacity: 1; }
 .app.cprskin-theme-edge .cprlab-identity input[type="text"]:is(:hover, :focus) { border-color: rgb(0 0 0 / 40%); background: rgb(0 0 0 / 8%); }
 .app.cprskin-theme-edge .cprlab-name {
   height: 2.4rem;

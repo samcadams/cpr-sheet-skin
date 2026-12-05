@@ -1,0 +1,46 @@
+{{!-- Humanity in steps of 10, one per point of EMP: the numbers are edited in the header. Under them, the optional
+     Immunoblockers box (2077) and the optional Humanity Loss/Gain incident dice (setting humanityIncidents). --}}
+<section class="cprlab-humanity humanity-{{lab.vitals.humanityState}}">
+  <h3>
+    <span>{{localize "CPR.characterSheet.leftPane.humanity"}}</span>
+    <small>{{actor.system.derivedStats.humanity.value}}/{{actor.system.derivedStats.humanity.max}}</small>
+    {{#if (eq lab.vitals.humanityState "extreme")}}<strong>{{lab.vitals.humanityTip}}</strong>{{/if}}
+  </h3>
+  <ol class="cprlab-humanity-steps">
+    {{#each lab.vitals.humanitySteps as |s|}}
+      <li class="{{#if s.now}}now{{/if}} {{#if (eq s.cut 100)}}out{{/if}}" {{#if s.now}}aria-current="step"{{/if}}>
+        <b>{{s.range}}</b>
+        <span>{{s.empText}}</span>
+        {{#if s.text}}<small>{{s.text}}</small>{{/if}}
+        <div class="cprlab-bar" aria-hidden="true">{{#if s.borrowed}}<div class="borrowed" style="width: {{s.fill}}%"></div>{{/if}}<div style="width: {{s.solid}}%"></div>{{#if s.cut}}<i style="width: {{s.cut}}%"></i>{{/if}}</div>
+      </li>
+    {{/each}}
+  </ol>
+  {{#if (or lab.immuno lab.humanityIncidents)}}<div class="cprlab-humanity-more">
+  {{#if lab.immuno}}
+    {{!-- Immunoblockers (2077, cpr-2070s): what a dose lent, the month or the withdrawal countdown, and the two actions. --}}
+    <div class="cprlab-immuno{{#if lab.immuno.crash}} crash{{/if}}">
+      <h4><span>{{localize "CPRSKIN.lab.immuno.title"}}</span><small>{{lab.immuno.doses}}</small></h4>
+      <p>{{lab.immuno.text}}</p>
+      {{#if lab.immuno.editable}}
+        <div class="cprlab-immuno-actions">
+          <a data-lab-immuno="inject" class="{{#unless lab.immuno.inject}}disabled{{/unless}}" data-tooltip="{{lab.immuno.injectTip}}"><i class="fas fa-syringe"></i> {{localize "CPRSKIN.lab.immuno.inject"}}</a>
+          {{#if lab.immuno.wearOff}}<a data-lab-immuno="wearOff" data-tooltip="{{localize 'CPRSKIN.lab.immuno.wearOffTip'}}"><i class="fas fa-hourglass-end"></i> {{localize "CPRSKIN.lab.immuno.wearOff"}}</a>{{/if}}
+        </div>
+      {{/if}}
+    </div>
+  {{/if}}
+  {{#if lab.humanityIncidents}}
+    <div class="cprlab-humanity-incidents">
+      {{#each lab.humanityIncidents as |group|}}
+        <div class="{{group.kind}}">
+          <h4>{{group.title}}</h4>
+          {{#each group.rows as |row|}}
+            <a data-lab-incident="{{group.kind}}" data-formula="{{row.formula}}" data-tooltip="{{row.tip}}"><b>{{row.formula}}</b><span>{{row.text}}</span></a>
+          {{/each}}
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+  </div>{{/if}}
+</section>

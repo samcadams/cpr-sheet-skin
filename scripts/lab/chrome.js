@@ -13,7 +13,7 @@ const L = (key, data) => (data ? game.i18n.format(`CPRSKIN.lab.chrome.${key}`, d
 const esc = (text) => Handlebars.escapeExpression(text);
 const stateOf = (item) => item.getFlag(MODULE_ID, "chrome");
 
-function now() {
+export function now() {
   const combat = game.combat?.started ? game.combat : null;
   return { time: game.time.worldTime, combat: combat?.id ?? null, round: combat?.round ?? 0 };
 }
@@ -42,11 +42,16 @@ const VIEWS = {
   }
 };
 
-/** The character's installed cyberware with something to switch on. */
-export function chromeContext(sheet) {
+/**
+ * The character's installed cyberware with something to switch on. offline = id -> rounds (neuroport.js): chrome a
+ * Netrunner shut down can't be used until it's back.
+ */
+export function chromeContext(sheet, offline = {}) {
   return sheet.actor.itemTypes.cyberware.filter((i) => i.system.isInstalled && chromeKind(i.name))
     .sort((a, b) => a.name.localeCompare(b.name))
-    .map((item) => ({ id: item.id, name: item.name, img: item.img, ...VIEWS[chromeKind(item.name)](item) }));
+    .map((item) => ({ id: item.id, name: item.name, img: item.img, ...(offline[item.id]
+      ? { state: "off", off: true, label: L("offline"), tip: L("offlineTip"), status: L("offlineStatus", { rounds: offline[item.id] }) }
+      : VIEWS[chromeKind(item.name)](item)) }));
 }
 
 /* ---------------------------------------------------------------- Actions */

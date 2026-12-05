@@ -7,7 +7,7 @@ const MODULE_ID = "cpr-sheet-skin";
 const TEMPLATES = `modules/${MODULE_ID}/templates/settings`;
 
 const PREF_KEYS = ["scale", "theme", "dock", "vitals", "effectsBar", "skills", "skillGroup", "hideZero", "pinned", "role", "cyberView", "cyberItems", "rollDialog"];
-const RULE_KEYS = ["autoTrackArmor", "humanityStrip", "execTeam", "hiddenEffects"];
+const RULE_KEYS = ["autoTrackArmor", "humanityStrip", "humanityIncidents", "execTeam", "hiddenEffects"];
 const STATES = ["warn", "danger", "psycho", "extreme"];
 
 const api = () => game.modules.get(MODULE_ID).api;
@@ -22,7 +22,7 @@ export function settingsGroups() {
     },
     {
       id: "sheetRules", label: t("CPRSKIN.settings.sheetRules.name"), hint: t("CPRSKIN.settings.sheetRules.hint"),
-      menu: "sheetRules", keys: ["ruleset", "autoTrackArmor", "humanityStrip", "humanityLabels", "execTeam", "hiddenEffects"]
+      menu: "sheetRules", keys: ["ruleset", "autoTrackArmor", "humanityStrip", "humanityLabels", "humanityIncidents", "execTeam", "hiddenEffects"]
     }
   ];
 }

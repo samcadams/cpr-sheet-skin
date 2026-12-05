@@ -76,7 +76,10 @@
         <span>/</span>
         <input name="system.derivedStats.humanity.max" type="text" value="{{actor.system.derivedStats.humanity.max}}" data-dtype="Number"/>
       </div>
-      <div class="cprlab-bar"><div style="width: {{lab.vitals.humanityPct}}%"></div></div>
+      {{!-- One block per point of EMP; what's above max Humanity is cut off, what Immunoblockers lent is hatched. --}}
+      <div class="cprlab-bar steps" data-tooltip="{{lab.vitals.humanityBarTip}}">
+        {{#each lab.vitals.humanitySteps as |s|}}<span>{{#if s.borrowed}}<div class="borrowed" style="width: {{s.fill}}%"></div>{{/if}}<div style="width: {{s.solid}}%"></div>{{#if s.cut}}<i style="width: {{s.cut}}%"></i>{{/if}}</span>{{/each}}
+      </div>
     </div>
     {{!-- Armor SP: helmet on top, body below, for the locations that have armor. --}}
     <div class="cprlab-sp" aria-label="{{localize 'CPRSKIN.lab.vitals.sp'}}">

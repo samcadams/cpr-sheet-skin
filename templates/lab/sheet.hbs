@@ -9,7 +9,11 @@
         <i class="fa-solid fa-bolt"></i> {{localize "CPRSKIN.lab.effects.title"}}
         <span class="cprlab-effects-count">{{lab.effects.length}}</span></a>
       {{#each lab.effects as |e|}}
-        {{#if e.injury}}
+        {{#if e.net}}
+          {{!-- 2077: hacked (scripts/lab/neuroport.js); opens the Cyber tab. --}}
+          <a class="cprlab-effect-chip {{#if e.injury}}injury{{/if}} {{#if e.good}}good{{/if}}" data-lab-net-chip data-tooltip="{{e.tooltip}}">
+            <i class="{{e.icon}}"></i><span>{{e.name}}</span></a>
+        {{else if e.injury}}
           <a class="cprlab-effect-chip injury" data-lab-injury="{{e.itemId}}" data-tooltip="{{e.tooltip}}">
             <img src="{{e.img}}" alt=""/><span>{{e.name}}</span></a>
         {{else}}
@@ -55,6 +59,7 @@
         {{> "modules/cpr-sheet-skin/templates/lab/cyber.hbs"}}
       </div>
       <div class="tab" data-group="primary" data-tab="lifepath">
+        {{> "modules/cpr-sheet-skin/templates/lab/humanity.hbs"}}
         {{#if lab.rep}}<div data-lab-pclife="reputation">{{> (lookup lab.rep "partial") lab.rep.context}}</div>{{/if}}
         {{#if lab.hq.housing}}
           <div class="application cpr-hq cprlab-hq cprlab-hq-housing" data-lab-hq="housing">

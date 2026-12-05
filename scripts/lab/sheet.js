@@ -17,7 +17,11 @@ import { cyberBodyContext, activateCyberBody } from "./cyber-body/view.js";
 import { execTeamContext, activateExecTeam } from "./exec-team.js";
 import { fromSheet } from "../roll-dialog.js";
 import { is2077 } from "../ruleset.js";
+import { humanityAfter, humanitySteps } from "./humanity-steps.js";
 import { activateChrome, chromeContext } from "./chrome.js";
+import { activateNeuroport, neuroportContext } from "./neuroport.js";
+import { activateCyberNet, networkContext } from "./cyber-net.js";
+import { activateImmuno, borrowedHumanity, immunoContext } from "./immuno.js";
 
 const MODULE_ID = "cpr-sheet-skin";
 const TEMPLATES = `modules/${MODULE_ID}/templates/lab`;
@@ -151,6 +155,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
     const workshop = this._pclifePanel("workshop");
     const skillRows = this._labSkillRows();
     const skills = this._labSkills(prefs, skillRows);
+    const net = is2077() ? neuroportContext(this) : null;
     data.lab = {
       prefs,
       is: Object.fromEntries(Object.entries(prefs).map(([k, v]) => [`${k}_${v}`, true])),
@@ -166,17 +171,24 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
       roleTitle: this._labRoleTitle(),
       effectsHidden: this._labEffectsHidden(),
       injuries: this._labInjuries(),
-      effects: prefs.effectsBar === "on" ? this._labEffects() : [],
+      effects: prefs.effectsBar === "on" ? [...(net?.chips ?? []), ...this._labEffects()] : [],
+      humanityIncidents: this._labHumanityIncidents(),
+      immuno: immunoContext(this),
       lifepath: this._labLifepath(data),
       rep: this._pclifePanel("reputation"),
       hq,
       workshop,
-      chrome: is2077() ? chromeContext(this) : [],
+      chrome: is2077() ? chromeContext(this, net.offline) : [],
+      net,
       tabs: this._labTabs(hq, workshop)
     };
     data.lab.gear = gearContext(this, data);
     data.lab.fight = await fightContext(this, data);
-    if (prefs.cyberView === "body") data.lab.cyberBody = cyberBodyContext(this, data.lab.gear.cyber);
+    // The Cyber tab's picture: the body in 2045, the Neuroport network in 2077.
+    if (prefs.cyberView === "body") {
+      if (net) data.lab.cyberNet = networkContext(this, data.lab.gear.cyber, net);
+      else data.lab.cyberBody = cyberBodyContext(this, data.lab.gear.cyber);
+    }
     return data;
   }
 
@@ -241,9 +253,10 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
       wound: ds.currentWoundState,
       ...this._labDeathSave(),
       hpPct: pct(ds.hp.value, ds.hp.max),
-      humanityPct: pct(ds.humanity.value, ds.humanity.max),
       humanityState: humanity.state,
       humanityTip: humanity.tip,
+      humanityBarTip: humanity.barTip,
+      humanitySteps: humanity.steps,
       woundIcon: `systems/cyberpunk-red-core/icons/hud/${WOUND_ICONS[ds.currentWoundState] ?? "wounded_none"}.svg`,
       woundLabel: game.i18n.localize(`CPR.global.woundState.${ds.currentWoundState}`),
       armor: this._labArmor(),
@@ -286,16 +299,27 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
 
   /**
    * How close the character is to cyberpsychosis, from the EMP their Humanity
-   * works out to (Humanity / 10, rounded down, as the system calculates it).
+   * works out to (Humanity / 10, rounded down, as the system calculates it),
+   * and the steps of 10 for the header's bar and the Life tab.
    */
   _labHumanityState() {
     const humanity = Number(this.actor.system.derivedStats.humanity.value) || 0;
     const emp = Math.floor(humanity / 10);
     const state = humanity < 0 ? "extreme" : emp <= 0 ? "psycho" : emp === 1 ? "danger" : emp === 2 ? "warn" : "ok";
     const labels = game.settings.get(MODULE_ID, "humanityLabels") ?? {};
-    const tip = state === "ok" || !game.settings.get(MODULE_ID, "humanityStrip") ? ""
-      : labels[state] || game.i18n.localize(`CPRSKIN.lab.vitals.humanityState.${state}`);
-    return { state, tip };
+    const named = game.settings.get(MODULE_ID, "humanityStrip");
+    const label = key => (!key || key === "ok" || !named ? "" : labels[key] || game.i18n.localize(`CPRSKIN.lab.vitals.humanityState.${key}`));
+    const max = Number(this.actor.system.derivedStats.humanity.max) || 0;
+    const L = (key, data) => game.i18n.format(`CPRSKIN.lab.humanity.${key}`, data);
+    const borrowed = borrowedHumanity(this.actor);
+    const steps = humanitySteps(humanity, max, Number(this.actor.system.stats.emp.max) || 0, borrowed).map(s => ({
+      ...s,
+      borrowed: s.solid < s.fill,
+      range: L("range", s),
+      empText: L(s.empTo ? "empTop" : "emp", s),
+      text: s.cut === 100 ? L("outOfReach", { max }) : label(["psycho", "danger", "warn"][s.emp])
+    }));
+    return { state, tip: label(state), steps, barTip: game.i18n.localize(`CPRSKIN.lab.humanity.${borrowed ? "barTipBorrowed" : "barTip"}`) };
   }
 
   /**
@@ -421,6 +445,39 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
     const from = Number(humanity.value) || 0;
     const to = Math.min(Number(humanity.max) || 0, from + Math.max(0, roll.resultTotal));
     // The system keeps EMP at Humanity / 10 whenever it changes Humanity itself.
+    await actor.update({ "system.derivedStats.humanity.value": to, "system.stats.emp.value": Math.max(0, Math.floor(to / 10)) });
+    roll.rollCardExtraArgs.rollDescription = `${game.i18n.localize("CPR.characterSheet.leftPane.humanity")} ${from} → ${to}/${humanity.max}`;
+    roll.entityData = { actor: actor.id, token: actor.token?.id ?? null };
+    await CPRChat.RenderRollCard(roll);
+  }
+
+  /**
+   * Humanity Loss and Gain incidents (Edgerunners Mission Kit Rule Book p.28-29), one button per die count,
+   * when the GM turned them on. Null hides them.
+   */
+  _labHumanityIncidents() {
+    if (!this.isEditable || !game.settings.get(MODULE_ID, "humanityIncidents")) return null;
+    const max = Number(this.actor.system.derivedStats.humanity.max) || 0;
+    const L = (key, data) => game.i18n.format(`CPRSKIN.lab.humanity.${key}`, data);
+    return ["loss", "gain"].map(kind => ({
+      kind,
+      title: L(`${kind}Incidents`),
+      rows: ["1d6", "2d6", "3d6"].map((formula, i) => ({
+        formula, text: L(`${kind}${i + 1}`), tip: L(`${kind}Tip`, { formula, max })
+      }))
+    }));
+  }
+
+  /** Roll an incident's dice and move Humanity, as _labTherapy does: a gain stops at max. */
+  async _labHumanityIncident(kind, formula) {
+    const actor = this.actor;
+    const roll = new CPRRoll(game.i18n.localize(`CPRSKIN.lab.humanity.${kind}`), formula);
+    roll.calculateCritical = false;
+    await roll.roll();
+    // Read after the roll: dice animations can take seconds, and Humanity may have changed meanwhile.
+    const humanity = actor.system.derivedStats.humanity;
+    const from = Number(humanity.value) || 0;
+    const to = humanityAfter(from, Number(humanity.max) || 0, kind === "gain" ? roll.resultTotal : -roll.resultTotal);
     await actor.update({ "system.derivedStats.humanity.value": to, "system.stats.emp.value": Math.max(0, Math.floor(to / 10)) });
     roll.rollCardExtraArgs.rollDescription = `${game.i18n.localize("CPR.characterSheet.leftPane.humanity")} ${from} → ${to}/${humanity.max}`;
     roll.entityData = { actor: actor.id, token: actor.token?.id ?? null };
@@ -839,6 +896,12 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
       });
     }
     root.querySelector("[data-lab-therapy]")?.addEventListener("click", event => this._labTherapy(event));
+    for (const button of root.querySelectorAll("[data-lab-incident]")) {
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        this._labHumanityIncident(button.dataset.labIncident, button.dataset.formula);
+      });
+    }
     // REP chip: opens the Reputation block on the Life tab (its Facedown button still rolls).
     const repChip = root.querySelector(".cprlab-rep") ? root.querySelector("[data-lab-rep-chip]") : null;
     const openRep = event => {
@@ -854,8 +917,11 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
     activateFight(this, root);
     activateGrenades(this, root);
     activateCyberBody(this, root);
+    activateCyberNet(this, root);
     activateExecTeam(this, root);
     activateChrome(this, root);
+    activateNeuroport(this, root);
+    activateImmuno(this, root);
 
     // cpr-sam-pclife's Downtime and Housing panels.
     const panels = game.modules.get("cpr-sam-pclife")?.api?.panels;

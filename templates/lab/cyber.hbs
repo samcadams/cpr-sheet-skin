@@ -38,7 +38,7 @@
     {{#each (cprskinChoices "cyberView")}}
       <a class="cprlab-pill {{#if active}}active{{/if}}" data-lab-pref="cyberView" data-lab-value="{{value}}">{{label}}</a>
     {{/each}}
-    {{#if lab.is.cyberView_body}}
+    {{#if lab.cyberBody}}
       {{#each (cprskinChoices "cyberItems")}}
         <a class="cprlab-pill {{#if active}}active{{/if}}" data-lab-pref="cyberItems" data-lab-value="{{value}}">{{label}}</a>
       {{/each}}
@@ -48,7 +48,22 @@
     {{/if}}
   </div>
 
-  {{#if lab.is.cyberView_body}}
+  {{#with lab.net.intrusion as |h|}}{{#if h.seen}}
+    {{!-- 2077: a Netrunner is in the Neuroport (scripts/lab/neuroport.js). Before the player notices, only the GM sees it. --}}
+    <div class="cprlab-intrusion" role="status">
+      <i class="fa-solid fa-user-secret"></i>
+      <div class="w"><b>{{localize "CPRSKIN.lab.net.strip.title"}}</b><span>{{h.where}}</span></div>
+      {{#if h.noticed}}
+        {{#if @root.editable}}<button type="button" class="cprlab-eject" data-lab-net="eject">{{localize "CPRSKIN.lab.net.eject"}}<small>{{localize "CPRSKIN.lab.net.ejectSub" n=@root.lab.net.eject}}</small></button>{{/if}}
+      {{else}}
+        <span class="unseen" data-tooltip="{{localize 'CPRSKIN.lab.net.unseenTip'}}">{{h.unseen}}</span>
+      {{/if}}
+    </div>
+  {{/if}}{{/with}}
+
+  {{#if lab.cyberNet}}
+    {{> "modules/cpr-sheet-skin/templates/lab/cyber-net.hbs"}}
+  {{else if lab.cyberBody}}
     {{> "modules/cpr-sheet-skin/templates/lab/cyber-body.hbs"}}
   {{else}}
   {{#unless lab.gear.cyber.groups.length}}<p class="cprlab-empty">{{lab.gear.cyber.text.none}}</p>{{/unless}}
