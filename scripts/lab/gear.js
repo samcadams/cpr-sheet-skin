@@ -106,8 +106,8 @@ function upkeepStrips(actor) {
 }
 
 function gearTab(sheet, actor) {
-  const filter = sheet.options.cprContentFilter;
-  const collapsedSections = sheet.options.collapsedSections ?? [];
+  const filter = sheet.cprContentFilter;
+  const collapsedSections = sheet.collapsedSections ?? [];
   const show = sheet._labGearShow ?? "all";
   const canCreate = canCreateItems();
   const categories = helper("cprFindConfigObj", "inventoryCategories");
@@ -362,7 +362,7 @@ function upgradeAction(actor, item) {
 /* =============================================================== Cyber */
 
 function cyberTab(sheet, actor) {
-  const filter = sheet.options.cprContentFilter;
+  const filter = sheet.cprContentFilter;
   const match = item => helper("cprSheetContentFilter", filter, item.name);
   const types = helper("cprFindConfigObj", "cyberwareTypes");
   const groups = new Map(Object.keys(types).map(t => [t, { type: t, label: L(types[t]), rows: [], slots: null }]));

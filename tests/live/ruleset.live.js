@@ -17,9 +17,9 @@ let sheet;
 try {
   // The setting sits above the module's menu buttons.
   const config = new SettingsConfig();
-  await config._render(true);
-  const row = config.element[0].querySelector(`[name="${MODULE_ID}.ruleset"]`)?.closest(".form-group");
-  const menu = config.element[0].querySelector(`[data-key="${MODULE_ID}.sheetOptions"]`)?.closest(".form-group");
+  await config.render({ force: true });
+  const row = config.element.querySelector(`[name="${MODULE_ID}.ruleset"]`)?.closest(".form-group");
+  const menu = config.element.querySelector(`[data-key="${MODULE_ID}.sheetOptions"]`)?.closest(".form-group");
   check("Ruleset first in the module's settings", !!row && row.nextElementSibling === menu, row?.nextElementSibling?.outerHTML?.slice(0, 120));
   await config.close();
 
@@ -53,15 +53,15 @@ try {
   await actor.deleteEmbeddedDocuments("ActiveEffect", actor.effects.filter((e) => e.getFlag(MODULE_ID, "berserk")).map((e) => e.id));
   await actor.update({ "system.derivedStats.hp": { value: 1, max: 40 }, "system.derivedStats.humanity.value": 30 });
   sheet = actor.sheet;
-  const $$ = (css) => [...sheet.element[0].querySelectorAll(css)];
+  const $$ = (css) => [...sheet.element.querySelectorAll(css)];
   const button = (n) => $$(".cprlab-chrome-row").find((r) => r.querySelector(".cprlab-chrome-name").textContent === n)?.querySelector("button");
   const click = async (n) => { button(n).click(); await wait(1200); };
 
-  await sheet._render(true);
+  await sheet.render({ force: true });
   check("2045: no chrome, one SP", !$$(".cprlab-chrome").length && !$$(".cprlab-sp-half").length);
   await set("ruleset", "2077");
   await wait(800);
-  check("2077: theme class", sheet.element[0].classList.contains("cprskin-theme-edge") && !$$(".cprlab-theme-switch").length, sheet.element[0].className);
+  check("2077: theme class", sheet.element.classList.contains("cprskin-theme-edge") && !$$(".cprlab-theme-switch").length, sheet.element.className);
   const shown = $$(".cprlab-chrome-name").map((a) => a.textContent).join();
   check("2077: only installed chrome", shown === "Berserk Implant,David's Experimental Sandevistan,Mantis Blade", shown);
   check("2077: half SP of 11 is 6", $$(".cprlab-sp-half").some((b) => b.textContent === "6"), $$(".cprlab-sp-half").map((b) => b.textContent).join());
@@ -76,7 +76,7 @@ try {
   const effects = () => actor.effects.filter((e) => e.getFlag(MODULE_ID, "berserk"));
   check("wounded before Berserk", actor.getWoundStateMods() < 0, actor.getWoundStateMods());
   await click("Berserk Implant");
-  check("sheet still renders with Berserk on", sheet._state === Application.RENDER_STATES.RENDERED, sheet._state);
+  check("sheet still renders with Berserk on", sheet.rendered, sheet.state);
   check("Berserk effect on", effects().length === 1 && actor.getWoundStateMods() === 0, `${effects().length} ${actor.getWoundStateMods()}`);
   await click("Berserk Implant");
   check("Berserk ended", !effects().length && actor.getWoundStateMods() < 0);

@@ -69,7 +69,7 @@ function getPrefs() {
 
 /** Swap this module's classes on one sheet window for the current prefs. */
 function applySkin(app) {
-  const el = app.element?.[0];
+  const el = app.element;
   if (!el) return;
   for (const cls of [...el.classList]) {
     if (cls === CLASS_PREFIX || cls.startsWith(`${CLASS_PREFIX}-`)) el.classList.remove(cls);
@@ -85,7 +85,7 @@ function applySkin(app) {
 }
 
 function applyToOpenSheets() {
-  for (const app of Object.values(ui.windows)) {
+  for (const app of foundry.applications.instances.values()) {
     if (isSkinSheet(app)) app.render(false);
   }
 }
@@ -175,12 +175,12 @@ Hooks.once("init", async () => {
   // system change that breaks it only logs an error.
   try {
     ({ default: SkinSheet } = await import("./lab/sheet.js"));
-    Actors.registerSheet(MODULE_ID, SkinSheet, {
+    foundry.documents.collections.Actors.registerSheet(MODULE_ID, SkinSheet, {
       types: ["character"],
       label: "CPRSKIN.lab.sheetLabel",
       makeDefault: false,
     });
-    await loadTemplates(["header", "humanity", "skills", "role", "fight", "lifepath", "dock", "gear", "cyber", "cyber-body", "cyber-net", "neuroport", "effects"]
+    await foundry.applications.handlebars.loadTemplates(["header", "humanity", "skills", "role", "fight", "lifepath", "dock", "gear", "cyber", "cyber-body", "cyber-net", "neuroport", "effects"]
       .map((name) => `modules/${MODULE_ID}/templates/lab/${name}.hbs`));
   } catch (err) {
     console.error(`${MODULE_ID} | sheet unavailable`, err);
@@ -237,12 +237,12 @@ Hooks.on("createItem", (item, _options, userId) => {
 });
 
 // Foundry lists a module's menu buttons before its settings: move Ruleset to the top of ours.
-Hooks.on("renderSettingsConfig", (_app, [html]) => {
+Hooks.on("renderSettingsConfig", (_app, html) => {
   const ruleset = html.querySelector(`[name="${MODULE_ID}.ruleset"]`)?.closest(".form-group");
   html.querySelector(`[data-key="${MODULE_ID}.sheetOptions"]`)?.closest(".form-group")?.before(ruleset ?? "");
 });
 
-Hooks.on("renderActorSheet", (app) => {
+Hooks.on("renderActorSheetV2", (app) => {
   if (isSkinSheet(app)) applySkin(app);
 });
 

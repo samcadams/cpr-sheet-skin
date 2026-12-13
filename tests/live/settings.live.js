@@ -46,7 +46,7 @@ try {
   }
   await actor.update({ "system.derivedStats.humanity.value": 15 });
   const sheet = actor.sheet;
-  const data = async () => (await sheet.getData()).lab;
+  const data = async () => (await sheet._prepareContext({})).lab;
   const effectNames = (lab) => lab.effects.map((e) => e.name);
   const exec = (lab) => lab.roles.find((r) => r.name === "Exec" || r.main.name === "Teamwork");
 
@@ -55,8 +55,8 @@ try {
   check("exec team on", !!exec(lab)?.team, JSON.stringify(exec(lab)?.team));
   check("Agent hidden by default", !effectNames(lab).includes("Agent") && effectNames(lab).includes(`${prefix}T264 Buff`), effectNames(lab).join());
 
-  await sheet._render(true);
-  const el = () => sheet.element[0];
+  await sheet.render({ force: true });
+  const el = () => sheet.element;
   check("DOM strip shown", !!el().querySelector(".cprlab-humanity-note"));
   check("DOM team shown", !!el().querySelector(".cprlab-team"));
 

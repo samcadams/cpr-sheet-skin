@@ -21,7 +21,7 @@ try {
     ?? await Actor.create({ name, type: "character", flags: { core: { sheetClass: `${MODULE_ID}.CPRLabSheet` } } });
   await actor.update({ "system.stats.emp": { value: 2, max: 5 }, "system.derivedStats.humanity": { value: 22, max: 38 } });
   sheet = actor.sheet;
-  const $$ = (css) => [...sheet.element[0].querySelectorAll(css)];
+  const $$ = (css) => [...sheet.element.querySelectorAll(css)];
   const widths = (css) => $$(css).map((e) => parseInt(e.style.width, 10)).join();
   const steps = () => $$(".cprlab-humanity-steps li");
   const now = () => steps().findIndex((li) => li.classList.contains("now"));
@@ -30,7 +30,7 @@ try {
   for (const ruleset of ["2045", "2077"]) {
     await set("ruleset", ruleset);
     await humanity(22);
-    await sheet._render(true);
+    await sheet.render({ force: true });
     check(`${ruleset}: header blocks`, widths(".cprlab-bar.steps span > div") === "100,100,20,0,0", widths(".cprlab-bar.steps span > div"));
     check(`${ruleset}: header cut`, widths(".cprlab-bar.steps span > i") === "20,100", widths(".cprlab-bar.steps span > i"));
     check(`${ruleset}: Life steps`, steps().length === 5 && now() === 2, `${steps().length} ${now()}`);

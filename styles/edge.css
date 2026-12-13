@@ -42,25 +42,25 @@
   --cpr-font-hero: var(--edge-font);
   font-family: var(--edge-font);
 }
-.app.cprlab.cprskin-theme-edge { --sk-radius: 0px; }
-.app.cprlab.cprskin-theme-edge > .window-header {
+.application.cprlab.cprskin-theme-edge { --sk-radius: 0px; }
+.application.cprlab.cprskin-theme-edge > .window-header {
   border-bottom: 0;
   background: var(--edge-ink);
   color: var(--edge-y);
   font-family: "Share Tech Mono", ui-monospace, monospace;
 }
-.app.cprlab.cprskin-theme-edge > .window-header a { color: var(--edge-y); }
+.application.cprlab.cprskin-theme-edge > .window-header a { color: var(--edge-y); }
 
 /* ------------------------------------------------------------------ Header */
 
 /* One solid yellow block with the kit's notched lower edge. */
-.app.cprskin-theme-edge .cprlab-header {
+.application.cprskin-theme-edge .cprlab-header {
   position: relative;
   padding-bottom: 0.75rem;
   border-bottom: 0;
   background: var(--edge-y);
 }
-.app.cprskin-theme-edge .cprlab-header::after {
+.application.cprskin-theme-edge .cprlab-header::after {
   content: "";
   position: absolute;
   z-index: 2;
@@ -73,16 +73,16 @@
   clip-path: polygon(0 0, 100% 0, 100% 45%, 93% 45%, 92.2% 100%, 86% 100%, 85.2% 45%, 61% 45%, 60.4% 85%, 57% 85%, 56.4% 45%, 34% 45%, 33.2% 100%, 21% 100%, 20.2% 45%, 6% 45%, 5.4% 80%, 2% 80%, 1.4% 45%, 0 45%);
 }
 /* What follows the header starts below the notches. */
-.app.cprskin-theme-edge .cprlab-header + * { padding-top: 0.75rem; }
-.app.cprskin-theme-edge .cprlab-portrait img {
+.application.cprskin-theme-edge .cprlab-header + * { padding-top: 0.75rem; }
+.application.cprskin-theme-edge .cprlab-portrait img {
   border: 0;
   background: repeating-linear-gradient(115deg, var(--edge-g) 0 7px, var(--edge-ink) 7px 16px);
   clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px);
 }
-.app.cprskin-theme-edge .cprlab-identity input[type="text"] { color: var(--edge-ink); }
-.app.cprskin-theme-edge .cprlab-identity input[type="text"]::placeholder { color: currentColor; opacity: 1; }
-.app.cprskin-theme-edge .cprlab-identity input[type="text"]:is(:hover, :focus) { border-color: rgb(0 0 0 / 40%); background: rgb(0 0 0 / 8%); }
-.app.cprskin-theme-edge .cprlab-name {
+.application.cprskin-theme-edge .cprlab-identity input[type="text"] { color: var(--edge-ink); }
+.application.cprskin-theme-edge .cprlab-identity input[type="text"]::placeholder { color: currentColor; opacity: 1; }
+.application.cprskin-theme-edge .cprlab-identity input[type="text"]:is(:hover, :focus) { border-color: rgb(0 0 0 / 40%); background: rgb(0 0 0 / 8%); }
+.application.cprskin-theme-edge .cprlab-name {
   height: 2.4rem;
   font-size: 2.1rem;
   font-weight: 900;
@@ -90,14 +90,14 @@
   line-height: 1;
   text-transform: uppercase;
 }
-.app.cprskin-theme-edge input.cprlab-roles-line { font-weight: 600; }
+.application.cprskin-theme-edge input.cprlab-roles-line { font-weight: 600; }
 /* Boxes on the yellow are a paler yellow with dark text, without outlines. */
-.app.cprskin-theme-edge .cprlab-header .cprlab-chip { border-color: transparent; background: var(--edge-box); color: var(--edge-ink); }
-.app.cprskin-theme-edge .cprlab-header .cprlab-chip :is(label, a) { color: var(--edge-box-muted); }
-.app.cprskin-theme-edge .cprlab-header .cprlab-chip a:hover { color: var(--edge-ink); }
+.application.cprskin-theme-edge .cprlab-header .cprlab-chip { border-color: transparent; background: var(--edge-box); color: var(--edge-ink); }
+.application.cprskin-theme-edge .cprlab-header .cprlab-chip :is(label, a) { color: var(--edge-box-muted); }
+.application.cprskin-theme-edge .cprlab-header .cprlab-chip a:hover { color: var(--edge-ink); }
 
 /* The header is yellow, so the vitals take dark colours. */
-.app.cprskin-theme-edge .cprlab-vitals {
+.application.cprskin-theme-edge .cprlab-vitals {
   --sk-panel-2: var(--edge-box);
   --sk-fg: var(--edge-ink);
   --sk-muted: var(--edge-box-muted);
@@ -112,15 +112,15 @@
   --sk-tech: #00627f;
   color: var(--sk-fg);
 }
-.app.cprskin-theme-edge .cprlab-vitals > * { border-color: transparent; }
-.app.cprlab.cprskin-theme-edge .cprlab-status.wound-seriouslyWounded { border-left-color: var(--sk-alert); }
-.app.cprskin-theme-edge .cprlab-vital-values input { font-weight: 800; font-stretch: 110%; }
-.app.cprskin-theme-edge .cprlab-stat { border-color: transparent; background: var(--edge-box); }
-.app.cprskin-theme-edge .cprlab-stat-value { color: var(--edge-box-muted); }
-.app.cprskin-theme-edge .cprlab-stat-value input[type="text"] { color: var(--edge-ink); font-weight: 800; font-stretch: 120%; }
-.app.cprskin-theme-edge .cprlab-stat-value.of input + span + input { color: var(--edge-box-muted); }
-.app.cprskin-theme-edge .cprlab-stat-value input:is(:hover, :focus) { background: rgb(0 0 0 / 8%); }
-.app.cprskin-theme-edge .cprlab-stat-label {
+.application.cprskin-theme-edge .cprlab-vitals > * { border-color: transparent; }
+.application.cprlab.cprskin-theme-edge .cprlab-status.wound-seriouslyWounded { border-left-color: var(--sk-alert); }
+.application.cprskin-theme-edge .cprlab-vital-values input { font-weight: 800; font-stretch: 110%; }
+.application.cprskin-theme-edge .cprlab-stat { border-color: transparent; background: var(--edge-box); }
+.application.cprskin-theme-edge .cprlab-stat-value { color: var(--edge-box-muted); }
+.application.cprskin-theme-edge .cprlab-stat-value input[type="text"] { color: var(--edge-ink); font-weight: 800; font-stretch: 120%; }
+.application.cprskin-theme-edge .cprlab-stat-value.of input + span + input { color: var(--edge-box-muted); }
+.application.cprskin-theme-edge .cprlab-stat-value input:is(:hover, :focus) { background: rgb(0 0 0 / 8%); }
+.application.cprskin-theme-edge .cprlab-stat-label {
   background: linear-gradient(90deg, #8fbc5a, #cfd24c);
   color: var(--edge-ink);
   font-size: 0.8rem;
@@ -129,21 +129,21 @@
   letter-spacing: 0.1em;
 }
 /* Negative Humanity: the yellow turns red. */
-.app.cprskin-theme-edge .cprlab-header:has(.cprlab-vitals.humanity-extreme) { --edge-y: #c42a3d; --edge-box: #f9dcd8; --edge-box-muted: #7a3a3a; }
-.app.cprskin-theme-edge .cprlab-header:has(.cprlab-vitals.humanity-extreme) .cprlab-identity input:is([type="text"], .cprlab-roles-line) { color: #fff; }
+.application.cprskin-theme-edge .cprlab-header:has(.cprlab-vitals.humanity-extreme) { --edge-y: #c42a3d; --edge-box: #f9dcd8; --edge-box-muted: #7a3a3a; }
+.application.cprskin-theme-edge .cprlab-header:has(.cprlab-vitals.humanity-extreme) .cprlab-identity input:is([type="text"], .cprlab-roles-line) { color: #fff; }
 /* Half-faded red on red can't be read, so the strip doesn't pulse here. */
-.app.cprlab.cprskin-theme-edge .cprlab-vitals.humanity-extreme .cprlab-humanity-note { animation: none; }
+.application.cprlab.cprskin-theme-edge .cprlab-vitals.humanity-extreme .cprlab-humanity-note { animation: none; }
 
 /* --------------------------------------------------------- Tabs and labels */
 
-.app.cprskin-theme-edge .cprlab-tab { border-bottom: 0; font-size: 1rem; font-weight: 800; font-stretch: 70%; letter-spacing: 0.05em; }
-.app.cprskin-theme-edge .cprlab-tab.active {
+.application.cprskin-theme-edge .cprlab-tab { border-bottom: 0; font-size: 1rem; font-weight: 800; font-stretch: 70%; letter-spacing: 0.05em; }
+.application.cprskin-theme-edge .cprlab-tab.active {
   background: var(--edge-y);
   color: var(--edge-ink);
   clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
 }
-.app.cprskin-theme-edge :is(.cprlab-pill, .cprlab-effect-chip) { border-radius: 0; }
-.app.cprskin-theme-edge :is(.cprlab-fsec-title, .cprlab-group-title, .cprlab-gear-title, .cprlab-dock-title) {
+.application.cprskin-theme-edge :is(.cprlab-pill, .cprlab-effect-chip) { border-radius: 0; }
+.application.cprskin-theme-edge :is(.cprlab-fsec-title, .cprlab-group-title, .cprlab-gear-title, .cprlab-dock-title) {
   color: var(--sk-fg);
   font-family: var(--edge-font);
   font-size: 1.05rem;
@@ -152,12 +152,12 @@
   letter-spacing: 0.04em;
 }
 /* Section heads: the Rule Book's label with a gradient rule running off to the right. */
-.app.cprskin-theme-edge .cprlab-fsec-head { gap: 0.5rem; padding-left: 0; border-bottom: 0; box-shadow: none; }
-.app.cprskin-theme-edge .cprlab-fsec-head::after { content: ""; flex: 1; height: 3px; background: var(--edge-grad); }
-.app.cprskin-theme-edge .cprlab-fsec-actions { order: 2; margin: 0; }
+.application.cprskin-theme-edge .cprlab-fsec-head { gap: 0.5rem; padding-left: 0; border-bottom: 0; box-shadow: none; }
+.application.cprskin-theme-edge .cprlab-fsec-head::after { content: ""; flex: 1; height: 3px; background: var(--edge-grad); }
+.application.cprskin-theme-edge .cprlab-fsec-actions { order: 2; margin: 0; }
 
 /* Equipped weapons get the folio's gradient frame and cut corner. */
-.app.cprskin-theme-edge .cprlab-fweapon {
+.application.cprskin-theme-edge .cprlab-fweapon {
   border: 2px solid transparent;
   background:
     linear-gradient(135deg, var(--edge-g) 10.6px, transparent 11.2px) border-box,
@@ -166,9 +166,9 @@
   clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
 }
 /* Saira is wide: narrower pills leave room for the reload and ammo buttons on their line. */
-.app.cprlab.cprskin-theme-edge .cprlab-fcard-stats .text-pill { font-stretch: 80%; }
-.app.cprskin-theme-edge :is(.cprlab-fcard-rolls a, .dw-actions a, .sk-dice) { font-weight: 800; font-stretch: 80%; }
-.app.cprskin-theme-edge :is(.cprlab-fcard-rolls .cprlab-fdamage, .dw-damage, .cprlab-chrome-act) { border-color: color-mix(in srgb, var(--sk-accent) 45%, var(--sk-panel)); }
+.application.cprlab.cprskin-theme-edge .cprlab-fcard-stats .text-pill { font-stretch: 80%; }
+.application.cprskin-theme-edge :is(.cprlab-fcard-rolls a, .dw-actions a, .sk-dice) { font-weight: 800; font-stretch: 80%; }
+.application.cprskin-theme-edge :is(.cprlab-fcard-rolls .cprlab-fdamage, .dw-damage, .cprlab-chrome-act) { border-color: color-mix(in srgb, var(--sk-accent) 45%, var(--sk-panel)); }
 
 /* The system's icons are red and navy on near-black: yellow here. Other art keeps its colours. */
-.app.cprlab.cprskin-theme-edge .cprlab-main img[src*="cyberpunk-red-core/icons/compendium/"] { filter: saturate(0) brightness(1.9) sepia(1) saturate(3.2) hue-rotate(8deg); }
+.application.cprlab.cprskin-theme-edge .cprlab-main img[src*="cyberpunk-red-core/icons/compendium/"] { filter: saturate(0) brightness(1.9) sepia(1) saturate(3.2) hue-rotate(8deg); }

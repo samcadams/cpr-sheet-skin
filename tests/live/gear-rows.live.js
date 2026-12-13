@@ -25,10 +25,10 @@ await actor.createEmbeddedDocuments("Item", [
 const sheet = actor.sheet;
 try {
   sheet.render(true);
-  for (let i = 0; i < 40 && !sheet.element?.[0]?.querySelector(".cprlab-gear"); i++) await wait(100);
-  sheet.activateCoreTab?.("gear") ?? sheet._tabs?.[0]?.activate("gear");
+  for (let i = 0; i < 40 && !sheet.element?.querySelector(".cprlab-gear"); i++) await wait(100);
+  sheet.activateTab("gear");
   await wait(300);
-  const root = sheet.element[0];
+  const root = sheet.element;
   const row = (n) => [...root.querySelectorAll(".cprlab-gear-row")].find((li) => li.querySelector(".nm")?.textContent === n);
   const shown = (el) => !!el && getComputedStyle(el).display !== "none" && getComputedStyle(el).visibility !== "hidden";
 
@@ -37,7 +37,7 @@ try {
     const count = Number(pill.textContent);
     root.querySelector('[data-lab-gear-show="upkeep"]').click();
     await wait(500);
-    check("upkeep pill count = filtered rows", count === sheet.element[0].querySelectorAll(".cprlab-gear-row").length, `${count} vs ${sheet.element[0].querySelectorAll(".cprlab-gear-row").length}`);
+    check("upkeep pill count = filtered rows", count === sheet.element.querySelectorAll(".cprlab-gear-row").length, `${count} vs ${sheet.element.querySelectorAll(".cprlab-gear-row").length}`);
     sheet._labGearShow = "all";
     sheet.render();
     await wait(500);

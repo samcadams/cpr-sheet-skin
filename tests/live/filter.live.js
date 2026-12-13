@@ -15,14 +15,14 @@ if (!actor.itemTypes.skill.length) {
   await actor.createEmbeddedDocuments("Item", ["Athletics", "Brawling"].map((n) => ({ name: n, type: "skill", system: { level: 2 } })));
 }
 const sheet = actor.sheet;
-sheet.options.cprContentFilter = "";
-await sheet._render(true);
-sheet._tabs[0].activate("skills");
+sheet.cprContentFilter = "";
+await sheet.render({ force: true });
+sheet.activateTab("skills");
 
 let renders = 0;
-const render = sheet._render;
-sheet._render = function (...args) { renders++; return render.apply(this, args); };
-const box = () => sheet.element[0].querySelector("input.filter-contents");
+const render = sheet.render;
+sheet.render = function (...args) { renders++; return render.apply(this, args); };
+const box = () => sheet.element.querySelector("input.filter-contents");
 const key = (k = "a") => box().dispatchEvent(new KeyboardEvent("keyup", { key: k, bubbles: true }));
 const type = async (text, gap = 40) => {
   for (const ch of text) { box().focus(); box().value += ch; key(ch); await wait(gap); }
@@ -33,8 +33,8 @@ try {
   await type("athl");
   await wait(400);
   check("one render for a burst", renders === 1, `renders=${renders}`);
-  check("filter applied", sheet.options.cprContentFilter === "athl", sheet.options.cprContentFilter);
-  const rows = [...sheet.element[0].querySelectorAll(".cprlab-skill .sk-name")].map((a) => a.textContent.trim().toLowerCase());
+  check("filter applied", sheet.cprContentFilter === "athl", sheet.cprContentFilter);
+  const rows = [...sheet.element.querySelectorAll(".cprlab-skill .sk-name")].map((a) => a.textContent.trim().toLowerCase());
   check("rows filtered", rows.length > 0 && rows.every((r) => r.includes("athl")), rows.join());
   check("focus kept", document.activeElement === box());
   check("caret at end", box().selectionStart === 4, box().selectionStart);
@@ -62,16 +62,16 @@ try {
   await wait(210);                      // debounce fired, render in flight
   box().value += "l"; key("l");
   await wait(800);
-  check("typing during render kept", sheet.options.cprContentFilter === "athl" && box().value === "athl",
-    `${sheet.options.cprContentFilter}/${box().value}`);
+  check("typing during render kept", sheet.cprContentFilter === "athl" && box().value === "athl",
+    `${sheet.cprContentFilter}/${box().value}`);
 
   // Clear button empties the filter.
-  sheet.element[0].querySelector(".reset-content-filter").click();
+  sheet.element.querySelector(".reset-content-filter").click();
   await wait(400);
-  check("clear filter", sheet.options.cprContentFilter === "" && box().value === "", sheet.options.cprContentFilter);
+  check("clear filter", sheet.cprContentFilter === "" && box().value === "", sheet.cprContentFilter);
 } finally {
-  delete sheet._render;
-  sheet.options.cprContentFilter = "";
+  delete sheet.render;
+  sheet.cprContentFilter = "";
   await sheet.close();
 }
 return results;

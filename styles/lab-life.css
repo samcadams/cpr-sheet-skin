@@ -10,13 +10,13 @@
 /* ---------------------------------------------------------------- Humanity */
 
 /* The header's Humanity colours (lab.css), for the steps on this tab. */
-.app.cprlab .cprlab-humanity { --cprlab-hum: var(--sk-good); margin-bottom: 0.8rem; }
-.app.cprlab .cprlab-humanity.humanity-warn { --cprlab-hum: var(--sk-warn); }
-.app.cprlab .cprlab-humanity.humanity-danger { --cprlab-hum: var(--sk-alert); }
-.app.cprlab .cprlab-humanity:is(.humanity-psycho, .humanity-extreme) { --cprlab-hum: var(--sk-danger); }
-.app.cprlab .cprlab-humanity h3 small { font-size: inherit; font-weight: 400; letter-spacing: normal; }
-.app.cprlab .cprlab-humanity h3 strong { margin-left: auto; color: var(--cprlab-hum); }
-.app.cprlab .cprlab-humanity-steps {
+.application.cprlab .cprlab-humanity { --cprlab-hum: var(--sk-good); margin-bottom: 0.8rem; }
+.application.cprlab .cprlab-humanity.humanity-warn { --cprlab-hum: var(--sk-warn); }
+.application.cprlab .cprlab-humanity.humanity-danger { --cprlab-hum: var(--sk-alert); }
+.application.cprlab .cprlab-humanity:is(.humanity-psycho, .humanity-extreme) { --cprlab-hum: var(--sk-danger); }
+.application.cprlab .cprlab-humanity h3 small { font-size: inherit; font-weight: 400; letter-spacing: normal; }
+.application.cprlab .cprlab-humanity h3 strong { margin-left: auto; color: var(--cprlab-hum); }
+.application.cprlab .cprlab-humanity-steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
   gap: 0.25rem;
@@ -24,7 +24,7 @@
   padding: 0;
   list-style: none;
 }
-.app.cprlab .cprlab-humanity-steps li {
+.application.cprlab .cprlab-humanity-steps li {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -36,43 +36,43 @@
   background: var(--sk-panel);
   overflow: hidden;
 }
-.app.cprlab .cprlab-humanity-steps li.now {
+.application.cprlab .cprlab-humanity-steps li.now {
   border-color: var(--cprlab-hum);
   background: color-mix(in srgb, var(--cprlab-hum) 14%, var(--sk-panel));
 }
-.app.cprlab .cprlab-humanity-steps b { font-size: 1rem; line-height: 1.3; }
-.app.cprlab .cprlab-humanity-steps :is(span, small) { color: var(--sk-muted); font-size: 0.78rem; line-height: 1.25; }
-.app.cprlab .cprlab-humanity-steps li.now :is(span, small) { color: var(--sk-fg); }
-.app.cprlab .cprlab-humanity-steps li.out b { color: var(--sk-muted); }
-.app.cprlab .cprlab-humanity-steps .cprlab-bar { position: absolute; inset: auto 0 0 0; border-radius: 0; }
-.app.cprlab .cprlab-humanity-steps .cprlab-bar div { background: var(--cprlab-hum); }
+.application.cprlab .cprlab-humanity-steps b { font-size: 1rem; line-height: 1.3; }
+.application.cprlab .cprlab-humanity-steps :is(span, small) { color: var(--sk-muted); font-size: 0.78rem; line-height: 1.25; }
+.application.cprlab .cprlab-humanity-steps li.now :is(span, small) { color: var(--sk-fg); }
+.application.cprlab .cprlab-humanity-steps li.out b { color: var(--sk-muted); }
+.application.cprlab .cprlab-humanity-steps .cprlab-bar { position: absolute; inset: auto 0 0 0; border-radius: 0; }
+.application.cprlab .cprlab-humanity-steps .cprlab-bar div { background: var(--cprlab-hum); }
 
 /* Under the steps: the Immunoblockers box (2077) beside the incident dice. */
-.app.cprlab .cprlab-humanity-more { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.5rem; }
-.app.cprlab .cprlab-humanity-more > * { flex: 1 1 16rem; min-width: 0; }
-.app.cprlab .cprlab-humanity-more > .cprlab-humanity-incidents { flex: 2 1 33rem; }
-.app.cprlab .cprlab-immuno { align-self: start; padding: 0.4rem 0.55rem 0.5rem; border: 1px solid var(--sk-line); border-radius: var(--sk-radius); background: var(--sk-panel); }
-.app.cprlab .cprlab-immuno.crash { border-color: var(--sk-danger); background: color-mix(in srgb, var(--sk-danger) 10%, var(--sk-panel)); }
-.app.cprlab .cprlab-immuno h4 { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.25rem; border: 0; color: var(--sk-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.app.cprlab .cprlab-immuno h4 small { font-size: inherit; letter-spacing: normal; text-transform: none; color: var(--sk-fg); }
-.app.cprlab .cprlab-immuno p { margin: 0 0 0.45rem; font-size: 0.82rem; line-height: 1.4; }
-.app.cprlab .cprlab-immuno-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.app.cprlab .cprlab-immuno-actions a { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.6rem; border: 1px solid var(--sk-accent); border-radius: var(--sk-radius); color: var(--sk-accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-.app.cprlab .cprlab-immuno-actions a[data-lab-immuno="inject"] { background: var(--sk-accent); color: var(--sk-accent-fg); }
-.app.cprlab .cprlab-immuno-actions a:hover { filter: brightness(1.12); }
-.app.cprlab .cprlab-immuno-actions a.disabled { opacity: 0.4; pointer-events: none; }
+.application.cprlab .cprlab-humanity-more { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.5rem; }
+.application.cprlab .cprlab-humanity-more > * { flex: 1 1 16rem; min-width: 0; }
+.application.cprlab .cprlab-humanity-more > .cprlab-humanity-incidents { flex: 2 1 33rem; }
+.application.cprlab .cprlab-immuno { align-self: start; padding: 0.4rem 0.55rem 0.5rem; border: 1px solid var(--sk-line); border-radius: var(--sk-radius); background: var(--sk-panel); }
+.application.cprlab .cprlab-immuno.crash { border-color: var(--sk-danger); background: color-mix(in srgb, var(--sk-danger) 10%, var(--sk-panel)); }
+.application.cprlab .cprlab-immuno h4 { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.25rem; border: 0; color: var(--sk-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.application.cprlab .cprlab-immuno h4 small { font-size: inherit; letter-spacing: normal; text-transform: none; color: var(--sk-fg); }
+.application.cprlab .cprlab-immuno p { margin: 0 0 0.45rem; font-size: 0.82rem; line-height: 1.4; }
+.application.cprlab .cprlab-immuno-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.application.cprlab .cprlab-immuno-actions a { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.6rem; border: 1px solid var(--sk-accent); border-radius: var(--sk-radius); color: var(--sk-accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.application.cprlab .cprlab-immuno-actions a[data-lab-immuno="inject"] { background: var(--sk-accent); color: var(--sk-accent-fg); }
+.application.cprlab .cprlab-immuno-actions a:hover { filter: brightness(1.12); }
+.application.cprlab .cprlab-immuno-actions a.disabled { opacity: 0.4; pointer-events: none; }
 
 /* Incident dice: Loss and Gain side by side, one row per die count. */
-.app.cprlab .cprlab-humanity-incidents { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 1rem; }
-.app.cprlab .cprlab-humanity-incidents h4 { margin: 0 0 0.2rem; border: 0; color: var(--sk-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.app.cprlab .cprlab-humanity-incidents a { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.4rem; padding: 0.3rem 0.2rem; border-top: 1px solid var(--sk-line); font-size: 0.8rem; line-height: 1.3; }
-.app.cprlab .cprlab-humanity-incidents a:hover { background: var(--sk-panel-2); }
-.app.cprlab .cprlab-humanity-incidents .loss b { color: var(--sk-danger); }
-.app.cprlab .cprlab-humanity-incidents .gain b { color: var(--sk-good); }
+.application.cprlab .cprlab-humanity-incidents { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 1rem; }
+.application.cprlab .cprlab-humanity-incidents h4 { margin: 0 0 0.2rem; border: 0; color: var(--sk-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.application.cprlab .cprlab-humanity-incidents a { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.4rem; padding: 0.3rem 0.2rem; border-top: 1px solid var(--sk-line); font-size: 0.8rem; line-height: 1.3; }
+.application.cprlab .cprlab-humanity-incidents a:hover { background: var(--sk-panel-2); }
+.application.cprlab .cprlab-humanity-incidents .loss b { color: var(--sk-danger); }
+.application.cprlab .cprlab-humanity-incidents .gain b { color: var(--sk-good); }
 
 /* ---------------------------------------------------------------- Lifepath */
 
-.app.cprlab .cprlab-story {
+.application.cprlab .cprlab-story {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 0.8fr);
   gap: 0.8rem;
@@ -80,7 +80,7 @@
 /* Section headings: Style, Values & people, History, Player notes, and the
    cpr-hq panel heads below. Fixed height so a heading with a button lines up
    with one without. */
-.app.cprlab :is(.cprlab-story, .cprlab-humanity) h3 {
+.application.cprlab :is(.cprlab-story, .cprlab-humanity) h3 {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -97,54 +97,54 @@
   font-family: inherit;
   text-shadow: none;
 }
-.app.cprlab .cprlab-story-group {
+.application.cprlab .cprlab-story-group {
   margin-bottom: 0.8rem;
 }
-.app.cprlab .cprlab-story-group:last-child {
+.application.cprlab .cprlab-story-group:last-child {
   margin-bottom: 0;
 }
-.app.cprlab .cprlab-story-group h3 .set-lifepath {
+.application.cprlab .cprlab-story-group h3 .set-lifepath {
   margin: 0 0 0 auto;
   text-transform: none;
   letter-spacing: normal;
   font-weight: 400;
 }
-.app.cprlab .cprlab-story-cards {
+.application.cprlab .cprlab-story-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
   gap: 0.4rem;
 }
-.app.cprlab .cprlab-story-card {
+.application.cprlab .cprlab-story-card {
   padding: 0.35rem 0.55rem;
   border: 1px solid var(--sk-line);
   border-left: 3px solid var(--sk-accent);
   border-radius: var(--sk-radius);
   background: var(--sk-panel);
 }
-.app.cprlab .cprlab-story-card.empty {
+.application.cprlab .cprlab-story-card.empty {
   border-left-color: var(--sk-line);
 }
-.app.cprlab .cprlab-story-card.empty .cprlab-story-value {
+.application.cprlab .cprlab-story-card.empty .cprlab-story-value {
   color: var(--sk-muted);
 }
-.app.cprlab .cprlab-story-card label {
+.application.cprlab .cprlab-story-card label {
   display: block;
   color: var(--sk-muted);
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.app.cprlab .cprlab-story-value p {
+.application.cprlab .cprlab-story-value p {
   margin: 0;
 }
 
 /* Player notes: fills the column next to the story groups. */
-.app.cprlab .cprlab-notes {
+.application.cprlab .cprlab-notes {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-.app.cprlab .cprlab-notes .note-pad {
+.application.cprlab .cprlab-notes .note-pad {
   position: relative;
   flex: 1;
   min-height: 22rem;
@@ -156,7 +156,7 @@
   background: var(--sk-panel);
   padding: 0.35rem 0.55rem;
 }
-.app.cprlab .cprlab-notes .note-pad .editor {
+.application.cprlab .cprlab-notes .note-pad .editor {
   flex: 1;
   min-height: 21rem;
 }
@@ -164,38 +164,38 @@
    --cpr-text-foundry-input (!important). The skins map the text colour onto
    --sk-fg but leave the button background light, so the icons were light on
    light. Point both at the sheet's tokens. */
-.app.cprlab .cprlab-notes {
+.application.cprlab .cprlab-notes {
   --cpr-background-editor-button: var(--sk-panel-2);
   --cpr-text-foundry-input: var(--sk-fg);
 }
-.app.cprlab .cprlab-notes .editor-menu {
+.application.cprlab .cprlab-notes .editor-menu {
   gap: 0.25rem;
   padding-bottom: 0.35rem;
   margin-bottom: 0.35rem;
   border-bottom: 1px solid var(--sk-line);
 }
-.app.cprlab .cprlab-notes .editor-menu button {
+.application.cprlab .cprlab-notes .editor-menu button {
   border: 1px solid var(--sk-line);
   border-radius: var(--sk-radius);
 }
-.app.cprlab .cprlab-notes .editor-menu button:hover,
-.app.cprlab .cprlab-notes .editor-menu button.active {
+.application.cprlab .cprlab-notes .editor-menu button:hover,
+.application.cprlab .cprlab-notes .editor-menu button.active {
   border-color: var(--sk-accent);
   box-shadow: none;
 }
-.app.cprlab .cprlab-notes .editor-menu button.active i,
-.app.cprlab .cprlab-notes .editor-menu button:hover i {
+.application.cprlab .cprlab-notes .editor-menu button.active i,
+.application.cprlab .cprlab-notes .editor-menu button:hover i {
   color: var(--sk-accent);
 }
-.app.cprlab .cprlab-notes .editor-menu .pm-dropdown ul {
+.application.cprlab .cprlab-notes .editor-menu .pm-dropdown ul {
   border: 1px solid var(--sk-line);
 }
-.app.cprlab .cprlab-notes .editor-menu .pm-dropdown li:hover {
+.application.cprlab .cprlab-notes .editor-menu .pm-dropdown li:hover {
   background: var(--sk-panel);
 }
 /* Foundry's edit toggle: a translucent grey chip with the inherited (light)
    text colour. */
-.app.cprlab .cprlab-notes .editor-edit {
+.application.cprlab .cprlab-notes .editor-edit {
   padding: 0.1rem 0.3rem;
   border: 1px solid var(--sk-line);
   border-radius: var(--sk-radius);
@@ -203,7 +203,7 @@
   color: var(--sk-accent);
   box-shadow: none;
 }
-.app.cprlab .cprlab-notes .editor-edit:hover {
+.application.cprlab .cprlab-notes .editor-edit:hover {
   border-color: var(--sk-accent);
   text-shadow: none;
 }
@@ -213,7 +213,7 @@
 /* The panels are styled for cpr-hq's own windows (.application.cpr-hq
    .window-content). The wrapper copies that structure; undo the parts of
    Foundry's window styling it would otherwise pick up. */
-.app.cprlab .cprlab-hq.application {
+.application.cprlab .cprlab-hq.application {
   position: static;
   display: block;
   min-width: 0;
@@ -225,13 +225,13 @@
   background: transparent;
   z-index: auto;
 }
-.app.cprlab .cprlab-hq.application > .window-content {
+.application.cprlab .cprlab-hq.application > .window-content {
   padding: 0;
   overflow: visible;
   background: transparent;
 }
 /* Follow the sheet's theme. */
-.app.cprlab .cpr-hq {
+.application.cprlab .cpr-hq {
   --hq-bg: var(--sk-bg);
   --hq-panel: var(--sk-panel);
   --hq-panel-2: var(--sk-panel-2);
@@ -242,16 +242,16 @@
   --hq-orange: var(--sk-accent);
   color: var(--sk-fg);
 }
-.app.cprlab .cprlab-hq h1,
-.app.cprlab .cprlab-hq h2,
-.app.cprlab .cprlab-hq h3,
-.app.cprlab .cprlab-hq h4 {
+.application.cprlab .cprlab-hq h1,
+.application.cprlab .cprlab-hq h2,
+.application.cprlab .cprlab-hq h3,
+.application.cprlab .cprlab-hq h4 {
   text-shadow: none;
 }
 
 /* Lifestyle & Housing (Life tab), Downtime and Workshop (their own tabs):
    restyled to read like the rest of the sheet. */
-.app.cprlab .cprlab-hq:is([data-lab-hq="housing"], [data-lab-hq="downtime"], [data-lab-pclife="workshop"]) {
+.application.cprlab .cprlab-hq:is([data-lab-hq="housing"], [data-lab-hq="downtime"], [data-lab-pclife="workshop"]) {
   /* Status colours: the sheet's, which keep AA contrast in light themes too
      (cpr-hq's are tuned for its dark window). */
   --hq-yellow: var(--sk-warn);
@@ -261,20 +261,20 @@
   font-size: inherit;
 }
 /* The bank's warning, which would otherwise take the accent colour. */
-.app.cprlab .cprlab-hq[data-lab-pclife="workshop"] .ws-bank-expiry { color: var(--sk-warn); }
-.app.cprlab .cprlab-hq.cprlab-hq-housing {
+.application.cprlab .cprlab-hq[data-lab-pclife="workshop"] .ws-bank-expiry { color: var(--sk-warn); }
+.application.cprlab .cprlab-hq.cprlab-hq-housing {
   margin-bottom: 0.8rem;
 }
 /* Panel heads: same look as the Lifepath headings. */
-.app.cprlab .cprlab-hq .window-content .dt-section .panel-head {
+.application.cprlab .cprlab-hq .window-content .dt-section .panel-head {
   min-height: 1.75rem;
   margin: 0 0 0.45rem;
   padding: 0 0 0.15rem;
   gap: 0.4rem;
   border-bottom: 1px solid var(--sk-line);
 }
-.app.cprlab .cprlab-hq .window-content .dt-section .panel-head h3,
-.app.cprlab .cprlab-hq .window-content .dt-section > h3 {
+.application.cprlab .cprlab-hq .window-content .dt-section .panel-head h3,
+.application.cprlab .cprlab-hq .window-content .dt-section > h3 {
   margin: 0;
   gap: 0.5rem;
   color: var(--sk-muted);
@@ -282,11 +282,11 @@
   font-weight: 700;
   letter-spacing: 0.1em;
 }
-.app.cprlab .cprlab-hq .window-content .dt-section .panel-head h3 i {
+.application.cprlab .cprlab-hq .window-content .dt-section .panel-head h3 i {
   font-size: 0.85em;
 }
 /* Header buttons as the sheet's pills (Edit Lifepath, view pills). */
-.app.cprlab .cprlab-hq .window-content .panel-head button {
+.application.cprlab .cprlab-hq .window-content .panel-head button {
   padding: 0.1rem 0.6rem;
   line-height: 1.4;
   border: 1px solid var(--sk-line);
@@ -295,60 +295,60 @@
   color: var(--sk-fg);
   font-size: 0.78rem;
 }
-.app.cprlab .cprlab-hq .window-content .panel-head button:hover:not(:disabled) {
+.application.cprlab .cprlab-hq .window-content .panel-head button:hover:not(:disabled) {
   border-color: var(--sk-accent);
 }
-.app.cprlab .cprlab-hq .window-content .panel-head small,
-.app.cprlab .cprlab-hq .window-content .panel-head .hint {
+.application.cprlab .cprlab-hq .window-content .panel-head small,
+.application.cprlab .cprlab-hq .window-content .panel-head .hint {
   font-size: 0.72rem;
 }
 /* Other buttons: the sheet's panel surface. */
-.app.cprlab .cprlab-hq .window-content button {
+.application.cprlab .cprlab-hq .window-content button {
   background: var(--sk-panel-2);
   border-color: var(--sk-line);
   border-radius: var(--sk-radius);
   color: var(--sk-fg);
 }
-.app.cprlab .cprlab-hq .window-content button:hover:not(:disabled) {
+.application.cprlab .cprlab-hq .window-content button:hover:not(:disabled) {
   border-color: var(--sk-accent);
   box-shadow: none;
 }
-.app.cprlab .cprlab-hq .window-content :is(.btn-primary, .btn-Upgrade) {
+.application.cprlab .cprlab-hq .window-content :is(.btn-primary, .btn-Upgrade) {
   border-color: var(--sk-accent);
   color: var(--sk-accent);
 }
 /* Form controls: selects get the sheet's raised surface instead of cpr-hq's
    near-black; text and number fields stay borderless like the rest of the
    sheet and show a frame on hover/focus. */
-.app.cprlab .cprlab-hq .window-content :is(select, textarea) {
+.application.cprlab .cprlab-hq .window-content :is(select, textarea) {
   background: var(--sk-panel-2);
   border: 1px solid var(--sk-line);
   border-radius: var(--sk-radius);
   color: var(--sk-fg);
 }
-.app.cprlab .cprlab-hq .window-content :is(input[type="text"], input[type="number"]) {
+.application.cprlab .cprlab-hq .window-content :is(input[type="text"], input[type="number"]) {
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--sk-radius);
   color: var(--sk-fg);
 }
-.app.cprlab .cprlab-hq .window-content :is(select, textarea):hover,
-.app.cprlab .cprlab-hq .window-content :is(select, textarea):focus {
+.application.cprlab .cprlab-hq .window-content :is(select, textarea):hover,
+.application.cprlab .cprlab-hq .window-content :is(select, textarea):focus {
   border-color: var(--sk-accent);
   box-shadow: none;
 }
-.app.cprlab .cprlab-hq .window-content :is(input[type="text"], input[type="number"]):hover,
-.app.cprlab .cprlab-hq .window-content :is(input[type="text"], input[type="number"]):focus {
+.application.cprlab .cprlab-hq .window-content :is(input[type="text"], input[type="number"]):hover,
+.application.cprlab .cprlab-hq .window-content :is(input[type="text"], input[type="number"]):focus {
   border-color: var(--sk-line);
   background: var(--sk-panel-2);
   box-shadow: none;
 }
-.app.cprlab .cprlab-hq .window-content option {
+.application.cprlab .cprlab-hq .window-content option {
   background: var(--sk-panel);
   color: var(--sk-fg);
 }
 /* Foundry draws checkboxes with Font Awesome glyphs in its warm orange. */
-.app.cprlab .cprlab-hq .window-content input[type="checkbox"] {
+.application.cprlab .cprlab-hq .window-content input[type="checkbox"] {
   --checkbox-checked-color: var(--sk-accent);
   --checkbox-checkmark-color: var(--sk-accent-fg);
   --checkbox-background-color: var(--sk-panel-2);
@@ -356,7 +356,7 @@
 }
 
 /* Lifestyle card: the same surface as the story cards. */
-.app.cprlab .cprlab-hq .window-content .ls-card {
+.application.cprlab .cprlab-hq .window-content .ls-card {
   margin: 0;
   padding: 0.5rem 0.7rem 0.6rem;
   border: 1px solid var(--sk-line);
@@ -364,82 +364,82 @@
   border-radius: var(--sk-radius);
   background: var(--sk-panel);
 }
-.app.cprlab .cprlab-hq .window-content .ls-card + .ls-card {
+.application.cprlab .cprlab-hq .window-content .ls-card + .ls-card {
   margin-top: 0.4rem;
 }
 /* Lifestyle write-ins (GM name/price, pet names, Trauma sponsor): framed like
    the selects next to them, so they read as editable on the card's surface. */
-.app.cprlab .cprlab-hq .window-content .ls-card :is(input[type="text"], input[type="number"]):not([readonly]) {
+.application.cprlab .cprlab-hq .window-content .ls-card :is(input[type="text"], input[type="number"]):not([readonly]) {
   background: var(--sk-panel-2);
   border-color: var(--sk-line);
 }
-.app.cprlab .cprlab-hq .window-content .ls-card :is(input[type="text"], input[type="number"]):not([readonly]):is(:hover, :focus) {
+.application.cprlab .cprlab-hq .window-content .ls-card :is(input[type="text"], input[type="number"]):not([readonly]):is(:hover, :focus) {
   border-color: var(--sk-accent);
 }
-.app.cprlab .cprlab-hq .window-content .ls-card input[readonly]:is(:hover, :focus) {
+.application.cprlab .cprlab-hq .window-content .ls-card input[readonly]:is(:hover, :focus) {
   background: transparent;
   border-color: transparent;
 }
 /* The "Template" button, in the sheet's colours. */
-.app.cprlab .cprlab-hq .window-content .ls-pick-btn {
+.application.cprlab .cprlab-hq .window-content .ls-pick-btn {
   color: var(--sk-accent);
 }
-.app.cprlab .cprlab-hq .window-content .ls-card > header {
+.application.cprlab .cprlab-hq .window-content .ls-card > header {
   margin-bottom: 0.4rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--sk-line);
 }
-.app.cprlab .cprlab-hq .window-content .ls-card > header img {
+.application.cprlab .cprlab-hq .window-content .ls-card > header img {
   width: 24px;
   height: 24px;
   border-radius: var(--sk-radius);
   /* The default token is a white silhouette: keep it visible on light panels. */
   background: var(--sk-header-bg);
 }
-.app.cprlab .cprlab-hq .window-content .ls-total {
+.application.cprlab .cprlab-hq .window-content .ls-total {
   color: var(--sk-fg);
   font-variant-numeric: tabular-nums;
 }
-.app.cprlab .cprlab-hq .window-content .ls-grid {
+.application.cprlab .cprlab-hq .window-content .ls-grid {
   column-gap: 0.8rem;
 }
-.app.cprlab .cprlab-hq .window-content .ls-grid > .ls-block {
+.application.cprlab .cprlab-hq .window-content .ls-grid > .ls-block {
   margin-bottom: 0.6rem;
 }
 /* Pet tiles: the raised surface of the sheet's inner panels. */
-.app.cprlab .cprlab-hq .window-content .ls-pet {
+.application.cprlab .cprlab-hq .window-content .ls-pet {
   border-color: var(--sk-line);
   border-radius: var(--sk-radius);
   background: var(--sk-panel-2);
 }
 /* Block titles (Housing, Lifestyle, Trauma Team) read like the card labels. */
-.app.cprlab .cprlab-hq .window-content .ls-block h4 {
+.application.cprlab .cprlab-hq .window-content .ls-block h4 {
   gap: 0.4rem;
   color: var(--sk-muted);
   font-size: 0.68rem;
   font-weight: 400;
   letter-spacing: 0.08em;
 }
-.app.cprlab .cprlab-hq .window-content .ls-check {
+.application.cprlab .cprlab-hq .window-content .ls-check {
   color: var(--sk-fg);
 }
-.app.cprlab .cprlab-hq .window-content .ls-explain summary {
+.application.cprlab .cprlab-hq .window-content .ls-explain summary {
   color: var(--sk-accent);
 }
 
 /* Downtime tab. */
-.app.cprlab .cprlab-hq .window-content .dt-downtime {
+.application.cprlab .cprlab-hq .window-content .dt-downtime {
   padding-bottom: 0.6rem;
 }
-.app.cprlab .cprlab-hq .window-content .dt-past-toggle {
+.application.cprlab .cprlab-hq .window-content .dt-past-toggle {
   color: var(--sk-accent);
 }
-.app.cprlab .cprlab-hq .window-content :is(.dt-banner, .dt-costs, .dt-total) {
+.application.cprlab .cprlab-hq .window-content :is(.dt-banner, .dt-costs, .dt-total) {
   background: var(--sk-panel);
 }
-.app.cprlab .cprlab-hq .window-content :is(.dt-track, .dt-mini-track) {
+.application.cprlab .cprlab-hq .window-content :is(.dt-track, .dt-mini-track) {
   background-color: var(--sk-panel);
 }
-.app.cprlab .cprlab-hq .window-content .dt-handle:hover {
+.application.cprlab .cprlab-hq .window-content .dt-handle:hover {
   background: color-mix(in srgb, var(--sk-fg) 35%, transparent);
 }

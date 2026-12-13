@@ -1,5 +1,5 @@
 {{!-- CPR Sheet Skin character sheet. Controls keep the system's classes and data-* attributes so its listeners still work. --}}
-<form class="cprlab-sheet{{#each lab.prefs}} cprlab-{{@key}}-{{this}}{{/each}}" autocomplete="off">
+<div class="cprlab-sheet{{#each lab.prefs}} cprlab-{{@key}}-{{this}}{{/each}}" autocomplete="off">
   {{> "modules/cpr-sheet-skin/templates/lab/header.hbs"}}
 
   {{#if lab.effects.length}}
@@ -93,4 +93,4 @@
       </aside>
     {{/if}}
   </div>
-</form>
+</div>

@@ -137,7 +137,7 @@ async function dropTeammate(owner, role, index, data) {
 async function rollLoyalty(owner, entry) {
   if (!entry?.uuid) return;
   const loyalty = clampLoyalty(entry.loyalty);
-  const cprRoll = new CPRRoll(fromUuidSync(entry.uuid)?.name ?? entry.name, "1d6");
+  const cprRoll = CPRRoll.create(fromUuidSync(entry.uuid)?.name ?? entry.name, "1d6");
   cprRoll.calculateCritical = false;
   cprRoll.rollCard = `modules/${MODULE_ID}/templates/lab/loyalty-rollcard.hbs`;
   await cprRoll.roll();

@@ -79,32 +79,21 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
   _hqUI = {};
   _pclifeUI = {};
 
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return foundry.utils.mergeObject(options, {
-      classes: [...options.classes, "cprlab"],
-      template: `${TEMPLATES}/sheet.hbs`,
-      width: 1232,
-      height: 880,
-      tabs: [{ navSelector: ".cprlab-tabs", contentSelector: ".cprlab-body", initial: "skills" }],
-      scrollY: [".cprlab-body", ".cprlab-dock"]
-    });
-  }
+  static DEFAULT_OPTIONS = {
+    classes: ["cprlab"],
+    position: { width: 1232, height: 880 }
+  };
 
-  /**
-   * Foundry re-renders a window by filling `element.find(".window-content")`.
-   * The embedded Downtime/Housing panels contain their own .window-content (their CSS
-   * needs it), so that would match them too: jQuery then puts a copy of the new
-   * sheet in each match, the copy in the real window has no listeners, and the
-   * tabs come up blank. Fill only the window's own content element.
-   * @override
-   */
-  _replaceHTML(element, html) {
-    if (!element.length || !this.popOut) return super._replaceHTML(element, html);
-    element.children(".window-content").html(html);
-    let title = element.find(".window-title")[0];
-    if (title?.hasChildNodes()) title = title.childNodes[0];
-    if (title) title.textContent = this.title;
+  static PARTS = {
+    form: { template: `${TEMPLATES}/sheet.hbs`, scrollable: [".cprlab-body", ".cprlab-dock"] }
+  };
+
+  /** The open tab, kept across renders. */
+  _labTab = "skills";
+
+  /** Open one of the sheet's tabs. */
+  activateTab(tab) {
+    this._labTabCtl?.activate(tab, { triggerCallback: true });
   }
 
   /**
@@ -119,13 +108,13 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
   }
 
   async _labRunFilter() {
-    const input = this.element.find("input.filter-contents")[0];
-    if (!input || input.value === (this.options.cprContentFilter ?? "")) return;
+    const input = this.element.querySelector("input.filter-contents");
+    if (!input || input.value === (this.cprContentFilter ?? "")) return;
     const { value, selectionStart } = input;
     const focused = document.activeElement === input;
-    this.options.cprContentFilter = value;
-    await this._render();
-    const next = this.element.find("input.filter-contents")[0];
+    this.cprContentFilter = value;
+    await this.render();
+    const next = this.element.querySelector("input.filter-contents");
     if (!next || next === input) return;
     // Keys typed while the render ran went to the old box: carry them over and filter again.
     const typed = input.value !== value;
@@ -148,8 +137,9 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
     return fromSheet(this, () => super._onRoll(event));
   }
 
-  async getData() {
-    const data = await super.getData();
+  async _prepareContext(options) {
+    const data = await super._prepareContext(options);
+    data.options = { ...data.options, cprContentFilter: this.cprContentFilter };
     const prefs = this.labPrefs;
     const hq = this._hqPanels();
     const workshop = this._pclifePanel("workshop");
@@ -439,7 +429,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
       ui.notifications.warn(game.i18n.format("CPRSKIN.lab.vitals.therapyBadDice", { formula: result.formula }));
       return;
     }
-    const roll = new CPRRoll(game.i18n.localize("CPRSKIN.lab.vitals.therapy"), formula);
+    const roll = CPRRoll.create(game.i18n.localize("CPRSKIN.lab.vitals.therapy"), formula);
     roll.calculateCritical = false;
     await roll.roll();
     const from = Number(humanity.value) || 0;
@@ -471,7 +461,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
   /** Roll an incident's dice and move Humanity, as _labTherapy does: a gain stops at max. */
   async _labHumanityIncident(kind, formula) {
     const actor = this.actor;
-    const roll = new CPRRoll(game.i18n.localize(`CPRSKIN.lab.humanity.${kind}`), formula);
+    const roll = CPRRoll.create(game.i18n.localize(`CPRSKIN.lab.humanity.${kind}`), formula);
     roll.calculateCritical = false;
     await roll.roll();
     // Read after the roll: dice animations can take seconds, and Humanity may have changed meanwhile.
@@ -534,7 +524,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
   /** Skill rows filtered and grouped for the Skills tab. */
   _labSkills(prefs, allRows) {
     const actor = this.actor;
-    const filter = this.options.cprContentFilter;
+    const filter = this.cprContentFilter;
     const categories = helper("cprFindConfigObj", "skillCategories");
     let rows = allRows.filter(r => helper("cprSheetContentFilter", filter, r.name));
     if (prefs.hideZero === "hide") rows = rows.filter(r => r.level > 0 || r.favorite);
@@ -770,10 +760,12 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
   }
 
   /** cpr-hq's and cpr-sam-pclife's header buttons open what this sheet already shows in its tabs. */
-  _getHeaderButtons() {
+  *_headerControlButtons() {
     const shown = ["cpr-hq-lifestyle-button", "cpr-hq-workshop-button", "cpr-sam-pclife-workshop-button", "cpr-sam-pclife-reputation-button",
       "cpr-sam-pclife-upkeep-button"];
-    return super._getHeaderButtons().filter(b => !shown.includes(b.class));
+    for (const control of super._headerControlButtons()) {
+      if (!shown.includes(control.action)) yield control;
+    }
   }
 
   _labTabs(hq, workshop) {
@@ -793,9 +785,17 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
 
   /* -------------------------------------------------------- Listeners */
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    const root = html[0];
+  _onRender(context, options) {
+    super._onRender(context, options);
+    const root = this.element;
+
+    this._labTabCtl = new foundry.applications.ux.Tabs({
+      navSelector: ".cprlab-tabs",
+      contentSelector: ".cprlab-body",
+      initial: this._labTab,
+      callback: (_event, _tabs, active) => { this._labTab = active; }
+    });
+    this._labTabCtl.bind(root);
 
     // Collapsible skill groups.
     for (const toggle of root.querySelectorAll("[data-lab-group-toggle]")) {
@@ -981,7 +981,7 @@ export default class CPRLabSheet extends CPRCharacterActorSheet {
  * showing them when Simple Calendar moves (debounced like pclife's own Downtime window).
  */
 const refreshHqDates = foundry.utils.debounce(() => {
-  for (const app of Object.values(ui.windows)) {
+  for (const app of foundry.applications.instances.values()) {
     if ((app instanceof CPRLabSheet) && app.rendered && (app._hqUI.downtime || app._hqUI.housing)) app.render(false);
   }
 }, 1000);
@@ -992,7 +992,7 @@ Hooks.on("simple-calendar-date-time-change", () => refreshHqDates());
  * opening downtime or settling doesn't redraw the sheet by itself: pclife announces those changes with these hooks.
  */
 const refreshHqPanels = foundry.utils.debounce(() => {
-  for (const app of Object.values(ui.windows)) {
+  for (const app of foundry.applications.instances.values()) {
     if ((app instanceof CPRLabSheet) && app.rendered && (app._hqUI.downtime || app._hqUI.housing)) app.render(false);
   }
 }, 150);

@@ -28,10 +28,10 @@ try {
   await port.unsetFlag(MODULE_ID, "neuroport");
 
   sheet = actor.sheet;
-  await sheet._render(true);
+  await sheet.render({ force: true });
   sheet.activateTab("cyberware");
   await wait(400);
-  let el = sheet.element[0];
+  let el = sheet.element;
   const q = (s) => el.querySelector(s);
   const read = () => q(`[data-cb-read="${port.id}"]`);
   check("2077 shows the network, not the body", !!q(".cprlab-cn-stage") && !q(".cprlab-cb-stage"));
@@ -39,7 +39,7 @@ try {
   check("Neuroport is the hub, Berserk in a socket", q(`.cn-hub-t[data-cb-id="${port.id}"]`) && !!q(`.cn-hub .cn-sock[data-cb-id="${actor.itemTypes.cyberware.find((i) => /berserk/i.test(i.name)).id}"]`));
   check("five Neuralware sockets", q(".cn-hub .cn-socks.five")?.children.length === 5);
   check("Mantis Blade spans two of the arm's four sockets", q(`.cn-sock[data-cb-id="${blade.id}"]`)?.style.gridColumn.includes("span 2") && q(`.cn-sock[data-cb-id="${blade.id}"]`).parentElement.children.length === 3);
-  check("a wire per system, the arm lit", sheet.element[0].querySelectorAll(".cprlab-cn-wires g").length === q(".cprlab-cn-stage").querySelectorAll("[data-cn-node]").length && !!q(`.cprlab-cn-wires g[data-cn-ids~="${arm.id}"] .pulse`));
+  check("a wire per system, the arm lit", sheet.element.querySelectorAll(".cprlab-cn-wires g").length === q(".cprlab-cn-stage").querySelectorAll("[data-cn-node]").length && !!q(`.cprlab-cn-wires g[data-cn-ids~="${arm.id}"] .pulse`));
   check("empty placeholder systems are idle, not missing", q('[data-cn-state="idle"]') !== null);
   check("no Self-ICE: no gates, straight to the holophone", !q(".cn-gate") && !!q(".cn-nogate") && !!q(".cn-cn"));
   check("two shard slots, empty", q(".cn-socks.shards").querySelectorAll(".cn-sock.free").length === 2);
@@ -54,13 +54,13 @@ try {
   // Tape over the slots from the hub.
   q('.cn-hub [data-lab-net="tape"]').click();
   await wait(700);
-  el = sheet.element[0];
+  el = sheet.element;
   check("tape sets the flag and stripes the slots", port.getFlag(MODULE_ID, "neuroport")?.taped === true && !!el.querySelector(".cn-socks.shards.taped"));
 
   // Jacked in, not noticed: the GM sees it, marked unnoticed, with no eject button.
   await actor.setFlag(MODULE_ID, "intrusion", { iface: 6, at: 0, noticed: false });
   await wait(700);
-  el = sheet.element[0];
+  el = sheet.element;
   check("GM sees an unnoticed intrusion", !!el.querySelector(".cprlab-intrusion .unseen") && !el.querySelector(".cprlab-eject"));
   check("hub red with the intruder, no Self-ICE", el.querySelector(".cn-hub")?.classList.contains("bad") && !!el.querySelector(".cn-hub .cn-who") && !!el.querySelector(".cn-air.bad"));
   check("readout shows the Neuroport by default", el.querySelector(`[data-cb-read="${port.id}"]`)?.hidden === false);
@@ -70,7 +70,7 @@ try {
   // Malfunction on the arm, noticed: the arm and the Mantis Blade go down, the dock follows.
   await actor.update({ [`flags.${MODULE_ID}.intrusion.noticed`]: true, [`flags.${MODULE_ID}.offline.${arm.id}`]: { time: game.time.worldTime, combat: null, round: 0 } });
   await wait(700);
-  el = sheet.element[0];
+  el = sheet.element;
   check("eject button with WILL + Concentration", /\+10/.test(el.querySelector(".cprlab-eject")?.textContent ?? ""), el.querySelector(".cprlab-eject")?.textContent);
   check("arm node, wire and blade socket red", el.querySelector(".cn-node.bad .cn-part.bad .cprlab-off-tag") && !!el.querySelector(`.cn-sock.bad[data-cb-id="${blade.id}"]`) && !!el.querySelector(`.cprlab-cn-wires g[data-cn-ids~="${arm.id}"] .w.bad`));
   const chromeRow = el.querySelector(`.cprlab-chrome-row[data-item-id="${blade.id}"]`);
@@ -83,16 +83,16 @@ try {
   // Time passes: 10 rounds' worth of clock.
   await game.time.advance(30);
   await wait(900);
-  el = sheet.element[0];
+  el = sheet.element;
   check("countdown follows the clock", [...el.querySelectorAll("[data-lab-net-chip]")].some((c) => /10 rd/.test(c.textContent)));
 
   // Throw them out (dice are random: try until it works, at most 15 times).
   let tries = 0;
   while (actor.getFlag(MODULE_ID, "intrusion") && tries++ < 15) {
-    sheet.element[0].querySelector(".cprlab-eject")?.click();
+    sheet.element.querySelector(".cprlab-eject")?.click();
     await wait(1200);
   }
-  el = sheet.element[0];
+  el = sheet.element;
   check("eject clears the intrusion and locks them out", !actor.getFlag(MODULE_ID, "intrusion") && !!actor.getFlag(MODULE_ID, "netLock") && !el.querySelector(".cprlab-intrusion"), `tries ${tries}`);
   check("lockout chip", [...el.querySelectorAll("[data-lab-net-chip]")].some((c) => /locked out, 60 min/.test(c.textContent)));
 
@@ -107,13 +107,13 @@ try {
   await ice[0].update({ "system.installedIn": [port.id] });
   await actor.setFlag(MODULE_ID, "intrusion", { iface: 6, at: 0, noticed: true });
   await wait(900);
-  el = sheet.element[0];
+  el = sheet.element;
   check("one gate at DV 6, the Netrunner at it", el.querySelectorAll(".cn-gate").length === 1 && el.querySelector(".cn-gate.here") && /DV 6/.test(el.querySelector(".cn-gate").textContent));
   check("hub not red before they're through", !el.querySelector(".cn-hub").classList.contains("bad"));
   check("Self-ICE in a socket", !!el.querySelector(`.cn-hub .cn-sock[data-cb-id="${ice[0].id}"]`));
   await actor.setFlag(MODULE_ID, "intrusion", { iface: 6, at: 1, noticed: true });
   await wait(900);
-  el = sheet.element[0];
+  el = sheet.element;
   check("through: gate breached, hub red", el.querySelector(".cn-gate.done") && el.querySelector(".cn-hub").classList.contains("bad"));
   await actor.unsetFlag(MODULE_ID, "intrusion");
   await port.update({ "system.installedItems.list": port.system.installedItems.list.filter((id) => id !== ice[0].id), "system.installedItems.usedSlots": port.system.installedItems.usedSlots - 1 });
@@ -122,7 +122,7 @@ try {
   // 2045 keeps the body.
   await game.settings.set(MODULE_ID, "ruleset", "2045");
   await wait(900);
-  el = sheet.element[0];
+  el = sheet.element;
   check("2045: the body view, Body pill", !!el.querySelector(".cprlab-cb-stage") && !el.querySelector(".cprlab-cn-stage") && /Body/.test(el.querySelector('[data-lab-value="body"]')?.textContent ?? ""));
 } catch (err) {
   check("no exception", false, err.stack);

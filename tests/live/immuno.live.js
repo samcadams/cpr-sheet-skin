@@ -25,10 +25,10 @@ try {
   const setState = async (patch) => { await actor.update({ [`flags.${M}.immuno`]: { ...state(), ...patch } }); await wait(500); };
 
   sheet = actor.sheet;
-  await sheet._render(true);
+  await sheet.render({ force: true });
   sheet.activateTab("lifepath");
-  const $ = (css) => sheet.element[0].querySelector(css);
-  const $$ = (css) => [...sheet.element[0].querySelectorAll(css)];
+  const $ = (css) => sheet.element.querySelector(css);
+  const $$ = (css) => [...sheet.element.querySelectorAll(css)];
   const box = () => $(".cprlab-immuno");
   const text = () => box()?.querySelector("p")?.textContent.trim() ?? "";
   const widths = (css) => $$(css).map((e) => parseInt(e.style.width, 10)).join();
@@ -100,7 +100,7 @@ try {
   await wait(500);
   check("hatching back with a gain", $$(".cprlab-bar div.borrowed").length > 0);
   await game.settings.set(MODULE_ID, "ruleset", "2045");
-  await sheet._render(true);
+  await sheet.render({ force: true });
   await wait(500);
   check("2045: no box", !box());
   check("2045: no hatching", !$$(".cprlab-bar div.borrowed").length);

@@ -113,13 +113,13 @@
 /* ---------------------------------------------------- Theme details */
 
 /* HQ: cyan rule on the left of the system's section headers (Netspace). */
-.app.cprskin-theme-hq .fight-tab .section-name {
+.application.cprskin-theme-hq .fight-tab .section-name {
   box-shadow: inset 3px 0 0 var(--sk-accent);
 }
 
 /* ------------------------------------------------------------ Text size */
 
-.app.cprskin-scale-90 .window-content { zoom: 0.9; }
-.app.cprskin-scale-115 .window-content { zoom: 1.15; }
-.app.cprskin-scale-130 .window-content { zoom: 1.3; }
+.application.cprskin-scale-90 .window-content { zoom: 0.9; }
+.application.cprskin-scale-115 .window-content { zoom: 1.15; }
+.application.cprskin-scale-130 .window-content { zoom: 1.3; }
 

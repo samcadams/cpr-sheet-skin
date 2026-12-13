@@ -1,23 +1,23 @@
 /*
- * CPR Sheet Skin: Gear and Cyber tabs. Scoped to .app.cprlab,
+ * CPR Sheet Skin: Gear and Cyber tabs. Scoped to .application.cprlab,
  * coloured only through the --sk-* tokens (see lab.css).
  */
 
 /* ------------------------------------------------------------- Shared bits */
 
-.app.cprlab .cprlab-gear,
-.app.cprlab .cprlab-cyber {
+.application.cprlab .cprlab-gear,
+.application.cprlab .cprlab-cyber {
   padding: 0.5rem 0.6rem;
 }
-.app.cprlab .cprlab-gear .hide,
-.app.cprlab .cprlab-cyber .hide {
+.application.cprlab .cprlab-gear .hide,
+.application.cprlab .cprlab-cyber .hide {
   display: none !important;
 }
-.app.cprlab .cprlab-pill-count {
+.application.cprlab .cprlab-pill-count {
   opacity: 0.7;
   font-variant-numeric: tabular-nums;
 }
-.app.cprlab .cprlab-gear-sp {
+.application.cprlab .cprlab-gear-sp {
   font-size: 0.78rem;
   color: var(--sk-muted);
   padding: 0.05rem 0.45rem;
@@ -26,19 +26,19 @@
   background: var(--sk-panel-2);
   white-space: nowrap;
 }
-.app.cprlab .cprlab-gear-sp b {
+.application.cprlab .cprlab-gear-sp b {
   color: var(--sk-fg);
   font-variant-numeric: tabular-nums;
 }
-.app.cprlab .cprlab-gear-sp.low b {
+.application.cprlab .cprlab-gear-sp.low b {
   color: var(--sk-danger);
 }
-.app.cprlab .cprlab-gear-sp.none {
+.application.cprlab .cprlab-gear-sp.none {
   font-style: italic;
 }
 
 /* Small icon buttons (system classes on them keep the system's listeners). */
-.app.cprlab .cprlab-act {
+.application.cprlab .cprlab-act {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -49,31 +49,31 @@
   font-size: 0.8rem;
   cursor: pointer;
 }
-.app.cprlab .cprlab-act:hover {
+.application.cprlab .cprlab-act:hover {
   color: var(--sk-accent);
   background: var(--sk-panel-2);
 }
-.app.cprlab .cprlab-act.on {
+.application.cprlab .cprlab-act.on {
   color: var(--sk-accent);
 }
-.app.cprlab .cprlab-act.strong {
+.application.cprlab .cprlab-act.strong {
   color: var(--sk-accent);
   border: 1px solid var(--sk-accent);
 }
-.app.cprlab .cprlab-act.danger:hover {
+.application.cprlab .cprlab-act.danger:hover {
   color: var(--sk-danger);
 }
-.app.cprlab .cprlab-act.disabled {
+.application.cprlab .cprlab-act.disabled {
   opacity: 0.25;
   cursor: default;
 }
-.app.cprlab .cprlab-act.disabled:hover {
+.application.cprlab .cprlab-act.disabled:hover {
   background: none;
   color: var(--sk-muted);
 }
 
 /* Little labelled values: "DMG 3d6", "Head 11/11", "HL 2d6". */
-.app.cprlab .cprlab-gv {
+.application.cprlab .cprlab-gv {
   display: inline-flex;
   align-items: baseline;
   gap: 0.25rem;
@@ -84,25 +84,25 @@
   font-size: 0.78rem;
   white-space: nowrap;
 }
-.app.cprlab .cprlab-gv small {
+.application.cprlab .cprlab-gv small {
   color: var(--sk-muted);
   font-size: 0.64rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
-.app.cprlab .cprlab-gv b {
+.application.cprlab .cprlab-gv b {
   font-variant-numeric: tabular-nums;
 }
-.app.cprlab .cprlab-gv.warn b {
+.application.cprlab .cprlab-gv.warn b {
   color: var(--sk-accent);
 }
-.app.cprlab .cprlab-gv.bad b {
+.application.cprlab .cprlab-gv.bad b {
   color: var(--sk-danger);
 }
-.app.cprlab .cprlab-gv.hl b {
+.application.cprlab .cprlab-gv.hl b {
   color: var(--sk-danger);
 }
-.app.cprlab .cprlab-gv .bar {
+.application.cprlab .cprlab-gv .bar {
   position: absolute;
   left: 0.35rem;
   right: 0.35rem;
@@ -112,15 +112,15 @@
   border-radius: 1px;
   overflow: hidden;
 }
-.app.cprlab .cprlab-gv .bar > i {
+.application.cprlab .cprlab-gv .bar > i {
   display: block;
   height: 100%;
   background: var(--sk-good);
 }
-.app.cprlab .cprlab-gv.warn .bar > i {
+.application.cprlab .cprlab-gv.warn .bar > i {
   background: var(--sk-accent);
 }
-.app.cprlab .cprlab-gtag {
+.application.cprlab .cprlab-gtag {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
@@ -133,27 +133,27 @@
   color: var(--sk-muted);
   white-space: nowrap;
 }
-.app.cprlab .cprlab-gtag.on {
+.application.cprlab .cprlab-gtag.on {
   color: var(--sk-good);
   border-color: var(--sk-good);
 }
-.app.cprlab .cprlab-gtag.off {
+.application.cprlab .cprlab-gtag.off {
   border-style: dashed;
 }
 
 /* ------------------------------------------------------------------- Gear */
 
-.app.cprlab .cprlab-gear-cat {
+.application.cprlab .cprlab-gear-cat {
   margin-bottom: 0.6rem;
 }
-.app.cprlab .cprlab-gear-head {
+.application.cprlab .cprlab-gear-head {
   display: flex;
   align-items: center;
   gap: 0.3rem;
   border-bottom: 1px solid var(--sk-line);
   margin-bottom: 0.15rem;
 }
-.app.cprlab .cprlab-gear-title {
+.application.cprlab .cprlab-gear-title {
   flex: 1;
   display: flex;
   align-items: center;
@@ -166,24 +166,24 @@
   text-transform: uppercase;
   cursor: pointer;
 }
-.app.cprlab .cprlab-gear-title i {
+.application.cprlab .cprlab-gear-title i {
   font-size: 0.65rem;
   width: 0.7rem;
 }
-.app.cprlab .cprlab-gear-head .item-create {
+.application.cprlab .cprlab-gear-head .item-create {
   width: 1.35rem;
   height: 1.35rem;
 }
 
-.app.cprlab .cprlab-gear-list,
-.app.cprlab .cprlab-cyber-list {
+.application.cprlab .cprlab-gear-list,
+.application.cprlab .cprlab-cyber-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 /* One grid for every category, so columns line up down the whole tab. */
-.app.cprlab .cprlab-gear-row {
+.application.cprlab .cprlab-gear-row {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.7fr) 5.4rem 2.6rem 9.6rem;
   align-items: center;
@@ -193,29 +193,29 @@
   border-radius: var(--sk-radius);
   background: transparent;
 }
-.app.cprlab .gear-tab li.cprlab-gear-row:nth-child(odd),
-.app.cprlab .gear-tab li.cprlab-gear-row:nth-child(even) {
+.application.cprlab .gear-tab li.cprlab-gear-row:nth-child(odd),
+.application.cprlab .gear-tab li.cprlab-gear-row:nth-child(even) {
   background: transparent;
 }
-.app.cprlab .gear-tab li.cprlab-gear-row:nth-child(even) {
+.application.cprlab .gear-tab li.cprlab-gear-row:nth-child(even) {
   background: var(--sk-row-alt);
 }
-.app.cprlab .cprlab-gear-row:hover {
+.application.cprlab .cprlab-gear-row:hover {
   background: var(--sk-panel-2) !important;
 }
 /* Left edge says the state at a glance: accent = equipped, line = carried, none = stashed. */
-.app.cprlab .cprlab-gear-row.state-equipped {
+.application.cprlab .cprlab-gear-row.state-equipped {
   border-left-color: var(--sk-accent);
 }
-.app.cprlab .cprlab-gear-row.state-carried {
+.application.cprlab .cprlab-gear-row.state-carried {
   border-left-color: var(--sk-muted);
 }
-.app.cprlab .cprlab-gear-row.state-owned .cprlab-gear-name {
+.application.cprlab .cprlab-gear-row.state-owned .cprlab-gear-name {
   opacity: 0.72;
 }
 
-.app.cprlab .cprlab-gear-name,
-.app.cprlab .cprlab-cyber-name {
+.application.cprlab .cprlab-gear-name,
+.application.cprlab .cprlab-cyber-name {
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -223,8 +223,8 @@
   color: var(--sk-fg);
   cursor: pointer;
 }
-.app.cprlab .cprlab-gear-name img,
-.app.cprlab .cprlab-cyber-name img {
+.application.cprlab .cprlab-gear-name img,
+.application.cprlab .cprlab-cyber-name img {
   width: 1.6rem;
   height: 1.6rem;
   flex: none;
@@ -232,24 +232,24 @@
   border-radius: var(--sk-radius);
   object-fit: cover;
 }
-.app.cprlab .cprlab-gear-name .nm,
-.app.cprlab .cprlab-cyber-name .nm {
+.application.cprlab .cprlab-gear-name .nm,
+.application.cprlab .cprlab-cyber-name .nm {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: 600;
 }
-.app.cprlab .cprlab-gear-name:hover .nm,
-.app.cprlab .cprlab-cyber-name:hover .nm {
+.application.cprlab .cprlab-gear-name:hover .nm,
+.application.cprlab .cprlab-cyber-name:hover .nm {
   color: var(--sk-accent);
 }
-.app.cprlab .cprlab-gear-name .up,
-.app.cprlab .cprlab-cyber-name .up,
-.app.cprlab .cprlab-gear-name .pin {
+.application.cprlab .cprlab-gear-name .up,
+.application.cprlab .cprlab-cyber-name .up,
+.application.cprlab .cprlab-gear-name .pin {
   color: var(--sk-accent);
   font-size: 0.7rem;
 }
-.app.cprlab .cprlab-gear-stats {
+.application.cprlab .cprlab-gear-stats {
   align-items: center;
   display: flex;
   flex-wrap: nowrap;
@@ -259,14 +259,14 @@
 }
 /* One line: the name keeps its room, and value-only chips (ammo variety and type, cyberware type, ...) give way with
    an ellipsis; labelled values, the amount and the magazine keep their width. */
-.app.cprlab .cprlab-gear-stats > * {
+.application.cprlab .cprlab-gear-stats > * {
   flex-shrink: 0;
 }
 /* A weapon's stats are all labelled, so in a narrow window the magazine wraps to a second line instead. */
-.app.cprlab .cprlab-gear-row.type-weapon .cprlab-gear-stats {
+.application.cprlab .cprlab-gear-row.type-weapon .cprlab-gear-stats {
   flex-wrap: wrap;
 }
-.app.cprlab .cprlab-gear-stats > .cprlab-gv:not(:has(small)) {
+.application.cprlab .cprlab-gear-stats > .cprlab-gv:not(:has(small)) {
   display: block;
   flex-shrink: 1;
   min-width: 2rem;
@@ -276,7 +276,7 @@
 
 /* Upkeep column right of the equip selector: status icons (Damaged, Due, ...) at rest, the toolbox while the row is
    hovered or focused; empty for untracked items. */
-.app.cprlab .cprlab-gear-upkeep {
+.application.cprlab .cprlab-gear-upkeep {
   position: relative;
   display: flex;
   align-items: center;
@@ -284,39 +284,39 @@
 }
 
 /* Magazine | reload | change ammo stay together on one line; buttons inside the stats are a bit smaller. */
-.app.cprlab .cprlab-gv-mag {
+.application.cprlab .cprlab-gv-mag {
   display: inline-flex;
   align-items: center;
   gap: 0.1rem;
 }
-.app.cprlab .cprlab-gear-stats .cprlab-act {
+.application.cprlab .cprlab-gear-stats .cprlab-act {
   width: 1.3rem;
   height: 1.3rem;
 }
-.app.cprlab .cprlab-gear-installed .cprlab-act {
+.application.cprlab .cprlab-gear-installed .cprlab-act {
   width: 1.3rem;
   height: 1.3rem;
 }
 
-.app.cprlab .cprlab-gear-amount {
+.application.cprlab .cprlab-gear-amount {
   display: inline-flex;
   margin-right: 0.2rem;
   align-items: center;
   gap: 0.1rem;
 }
 /* "x 1" only while the row is hovered or focused; it keeps its space so the chips stay put. */
-.app.cprlab .cprlab-gear-row .cprlab-gear-amount.single {
+.application.cprlab .cprlab-gear-row .cprlab-gear-amount.single {
   visibility: hidden;
 }
-.app.cprlab .cprlab-gear-row:hover .cprlab-gear-amount.single,
-.app.cprlab .cprlab-gear-row:focus-within .cprlab-gear-amount.single {
+.application.cprlab .cprlab-gear-row:hover .cprlab-gear-amount.single,
+.application.cprlab .cprlab-gear-row:focus-within .cprlab-gear-amount.single {
   visibility: visible;
 }
-.app.cprlab .cprlab-gear-amount .x {
+.application.cprlab .cprlab-gear-amount .x {
   color: var(--sk-muted);
   font-size: 0.75rem;
 }
-.app.cprlab .cprlab-gear-amount input.gear-amount-input {
+.application.cprlab .cprlab-gear-amount input.gear-amount-input {
   width: 2.6rem;
   height: 1.4rem;
   padding: 0 0.2rem;
@@ -327,19 +327,19 @@
 /* Equip state: three icon segments, the active one filled. While the control is hovered, the active segment's label
    slides open and the control grows to the left over the stats (flex-end overflows at the start), never over the
    upkeep column. */
-.app.cprlab .cprlab-equip {
+.application.cprlab .cprlab-equip {
   display: flex;
   justify-content: flex-end;
   height: 1.55rem;
 }
-.app.cprlab .cprlab-equip:hover {
+.application.cprlab .cprlab-equip:hover {
   position: relative;
   z-index: 2;
 }
-.app.cprlab .cprlab-equip:empty {
+.application.cprlab .cprlab-equip:empty {
   visibility: hidden;
 }
-.app.cprlab .cprlab-equip-seg {
+.application.cprlab .cprlab-equip-seg {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -356,55 +356,55 @@
   white-space: nowrap;
   transition: padding 160ms ease, background 120ms;
 }
-.app.cprlab .cprlab-equip-seg:first-child {
+.application.cprlab .cprlab-equip-seg:first-child {
   margin-left: 0;
   border-radius: var(--sk-radius) 0 0 var(--sk-radius);
 }
-.app.cprlab .cprlab-equip-seg:last-child {
+.application.cprlab .cprlab-equip-seg:last-child {
   border-radius: 0 var(--sk-radius) var(--sk-radius) 0;
 }
-.app.cprlab .cprlab-equip-seg span {
+.application.cprlab .cprlab-equip-seg span {
   display: inline-block;
   max-width: 0;
   margin-left: 0;
   overflow: hidden;
   transition: max-width 160ms ease, margin-left 160ms ease;
 }
-.app.cprlab .cprlab-equip:hover .cprlab-equip-seg.active {
+.application.cprlab .cprlab-equip:hover .cprlab-equip-seg.active {
   padding: 0 0.45rem;
 }
-.app.cprlab .cprlab-equip:hover .cprlab-equip-seg.active span {
+.application.cprlab .cprlab-equip:hover .cprlab-equip-seg.active span {
   max-width: 6rem;
   margin-left: 0.3rem;
 }
-.app.cprlab .cprlab-equip-seg:hover {
+.application.cprlab .cprlab-equip-seg:hover {
   color: var(--sk-fg);
   border-color: var(--sk-accent);
   position: relative;
   z-index: 1;
 }
-.app.cprlab .cprlab-equip-seg.active {
+.application.cprlab .cprlab-equip-seg.active {
   cursor: default;
   font-weight: 700;
 }
-.app.cprlab .cprlab-equip-seg.active.seg-equipped {
+.application.cprlab .cprlab-equip-seg.active.seg-equipped {
   background: var(--sk-accent);
   border-color: var(--sk-accent);
   color: var(--sk-accent-fg);
 }
-.app.cprlab .cprlab-equip-seg.active.seg-carried {
+.application.cprlab .cprlab-equip-seg.active.seg-carried {
   background: var(--sk-panel-2);
   border-color: var(--sk-muted);
   color: var(--sk-fg);
 }
-.app.cprlab .cprlab-equip-seg.active.seg-owned {
+.application.cprlab .cprlab-equip-seg.active.seg-owned {
   background: var(--sk-panel-2);
   border-color: var(--sk-muted);
   color: var(--sk-fg);
 }
 
 /* Better Grenades: Throw is an icon button first in a grenade's actions, Fire a labelled one first in a launcher's. */
-.app.cprlab .cprlab-act.cprlab-grenade {
+.application.cprlab .cprlab-act.cprlab-grenade {
   gap: 0.3rem;
   border: 1px solid var(--sk-accent);
   border-radius: var(--sk-radius);
@@ -415,32 +415,32 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-.app.cprlab .cprlab-act.cprlab-grenade:hover {
+.application.cprlab .cprlab-act.cprlab-grenade:hover {
   background: var(--sk-accent);
   color: var(--sk-accent-fg);
 }
-.app.cprlab .cprlab-gear-actions .cprlab-grenade-fire {
+.application.cprlab .cprlab-gear-actions .cprlab-grenade-fire {
   width: auto;
   padding: 0 0.5rem;
   margin-right: 0.2rem;
 }
 
-.app.cprlab .cprlab-gear-actions {
+.application.cprlab .cprlab-gear-actions {
   display: flex;
   justify-content: flex-end;
   flex-wrap: nowrap;
 }
 /* Pin, edit and delete only while the row is hovered (or keyboard-focused); they keep their space so columns stay put. */
-.app.cprlab .cprlab-gear-row .cprlab-hover-act {
+.application.cprlab .cprlab-gear-row .cprlab-hover-act {
   visibility: hidden;
 }
-.app.cprlab .cprlab-gear-row:hover .cprlab-hover-act,
-.app.cprlab .cprlab-gear-row:focus-within .cprlab-hover-act {
+.application.cprlab .cprlab-gear-row:hover .cprlab-hover-act,
+.application.cprlab .cprlab-gear-row:focus-within .cprlab-hover-act {
   visibility: visible;
 }
 
 /* Items installed in this one (ammo, upgrades, programs, options). */
-.app.cprlab .cprlab-gear-installed {
+.application.cprlab .cprlab-gear-installed {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
@@ -448,13 +448,13 @@
   gap: 0.25rem;
   padding: 0 0 0.1rem 2rem;
 }
-.app.cprlab .cprlab-gear-installed .lbl {
+.application.cprlab .cprlab-gear-installed .lbl {
   color: var(--sk-muted);
   font-size: 0.64rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
-.app.cprlab .cprlab-gchip {
+.application.cprlab .cprlab-gchip {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -463,20 +463,20 @@
   border-radius: 999px;
   font-size: 0.74rem;
 }
-.app.cprlab .cprlab-gchip small {
+.application.cprlab .cprlab-gchip small {
   color: var(--sk-muted);
   font-size: 0.62rem;
   text-transform: uppercase;
 }
-.app.cprlab .cprlab-gchip a:hover {
+.application.cprlab .cprlab-gchip a:hover {
   color: var(--sk-accent);
 }
-.app.cprlab .cprlab-gchip .uninstall-single-item {
+.application.cprlab .cprlab-gchip .uninstall-single-item {
   color: var(--sk-muted);
   padding: 0 0.2rem;
 }
 
-.app.cprlab .cprlab-gear-emptycats {
+.application.cprlab .cprlab-gear-emptycats {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -485,34 +485,34 @@
   padding-top: 0.4rem;
   border-top: 1px dashed var(--sk-line);
 }
-.app.cprlab .cprlab-gear-emptycats .cprlab-pill {
+.application.cprlab .cprlab-gear-emptycats .cprlab-pill {
   color: var(--sk-muted);
   border-style: dashed;
 }
 
 /* ------------------------------------------------------------------ Cyber */
 
-.app.cprlab .cprlab-cyber-groups {
+.application.cprlab .cprlab-cyber-groups {
   column-width: 30rem;
   column-gap: 0.9rem;
 }
-.app.cprlab .cprlab-cyber-group {
+.application.cprlab .cprlab-cyber-group {
   break-inside: avoid;
   margin-bottom: 0.7rem;
 }
-.app.cprlab .cprlab-group-title.static {
+.application.cprlab .cprlab-group-title.static {
   cursor: default;
 }
-.app.cprlab .cprlab-cyber-group .cprlab-group-title .cprlab-slots {
+.application.cprlab .cprlab-cyber-group .cprlab-group-title .cprlab-slots {
   margin-left: 0.4rem;
   font-weight: 400;
   letter-spacing: 0;
 }
-.app.cprlab .cprlab-cyber-loose .cprlab-group-title {
+.application.cprlab .cprlab-cyber-loose .cprlab-group-title {
   color: var(--sk-accent);
 }
 
-.app.cprlab .cprlab-cyber-row {
+.application.cprlab .cprlab-cyber-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 9.5rem 5.6rem 4.8rem;
   align-items: center;
@@ -521,35 +521,35 @@
   border-left: 3px solid transparent;
   border-radius: var(--sk-radius);
 }
-.app.cprlab .cyberware-tab li.cprlab-cyber-row {
+.application.cprlab .cyberware-tab li.cprlab-cyber-row {
   background: transparent;
 }
-.app.cprlab .cprlab-cyber-row:hover {
+.application.cprlab .cprlab-cyber-row:hover {
   background: var(--sk-panel-2);
 }
-.app.cprlab .cprlab-cyber-row.depth-0.foundation {
+.application.cprlab .cprlab-cyber-row.depth-0.foundation {
   border-left-color: var(--sk-accent);
   background: var(--sk-row-alt);
 }
-.app.cprlab .cprlab-cyber-row.uninstalled {
+.application.cprlab .cprlab-cyber-row.uninstalled {
   border-left: 3px dashed var(--sk-line);
   background: transparent;
 }
-.app.cprlab .cprlab-cyber-row.uninstalled .cprlab-cyber-name {
+.application.cprlab .cprlab-cyber-row.uninstalled .cprlab-cyber-name {
   opacity: 0.8;
 }
-.app.cprlab .cprlab-cyber-row:not(.depth-0) .cprlab-cyber-name .nm {
+.application.cprlab .cprlab-cyber-row:not(.depth-0) .cprlab-cyber-name .nm {
   font-weight: 400;
 }
-.app.cprlab .cprlab-cyber-name .branch {
+.application.cprlab .cprlab-cyber-name .branch {
   color: var(--sk-line);
   font-size: 0.7rem;
 }
-.app.cprlab .cprlab-cyber-name img {
+.application.cprlab .cprlab-cyber-name img {
   width: 1.35rem;
   height: 1.35rem;
 }
-.app.cprlab .cprlab-cyber-type {
+.application.cprlab .cprlab-cyber-type {
   text-align: right;
   overflow: hidden;
   color: var(--sk-muted);
@@ -558,22 +558,22 @@
 }
 
 /* Option slots as pips. */
-.app.cprlab .cprlab-slots {
+.application.cprlab .cprlab-slots {
   display: inline-flex;
   align-items: center;
   gap: 2px;
 }
-.app.cprlab .cprlab-slots > i {
+.application.cprlab .cprlab-slots > i {
   width: 0.45rem;
   height: 0.45rem;
   border: 1px solid var(--sk-muted);
   border-radius: 1px;
 }
-.app.cprlab .cprlab-slots > i.full {
+.application.cprlab .cprlab-slots > i.full {
   background: var(--sk-accent);
   border-color: var(--sk-accent);
 }
-.app.cprlab .cprlab-slots small {
+.application.cprlab .cprlab-slots small {
   margin-left: 0.25rem;
   color: var(--sk-muted);
   font-size: 0.68rem;
@@ -582,29 +582,29 @@
 
 /* ----------------------------------------------- Upkeep (cpr-hq maintenance) */
 
-.app.cprlab .cprlab-gtag.uk {
+.application.cprlab .cprlab-gtag.uk {
   cursor: pointer;
 }
-.app.cprlab .cprlab-gtag.uk-warn { color: var(--sk-warn); border-color: var(--sk-warn); }
-.app.cprlab .cprlab-gtag.uk-alert { color: var(--sk-alert); border-color: var(--sk-alert); }
-.app.cprlab .cprlab-gtag.uk-info { color: var(--sk-accent); border-color: var(--sk-accent); }
-.app.cprlab .cprlab-gtag.uk-bad {
+.application.cprlab .cprlab-gtag.uk-warn { color: var(--sk-warn); border-color: var(--sk-warn); }
+.application.cprlab .cprlab-gtag.uk-alert { color: var(--sk-alert); border-color: var(--sk-alert); }
+.application.cprlab .cprlab-gtag.uk-info { color: var(--sk-accent); border-color: var(--sk-accent); }
+.application.cprlab .cprlab-gtag.uk-bad {
   color: var(--sk-danger);
   border-color: var(--sk-danger);
   background: color-mix(in srgb, var(--sk-danger) 14%, transparent);
 }
-.app.cprlab .cprlab-gtag.uk-dead {
+.application.cprlab .cprlab-gtag.uk-dead {
   color: #fff;
   border-color: var(--sk-danger);
   background: color-mix(in srgb, var(--sk-danger) 70%, transparent);
 }
 /* GM only: a condition hidden from players. */
-.app.cprlab .cprlab-gtag.uk-hidden { border-style: dashed; opacity: 0.75; }
-.app.cprlab .cprlab-gtag.uk:hover { filter: brightness(1.25); }
-.app.cprlab .cprlab-act.cprlab-upkeep-act { opacity: 0.45; }
-.app.cprlab .cprlab-act.cprlab-upkeep-act.uk-on { opacity: 1; color: var(--sk-warn); }
-.app.cprlab .cprlab-pill.uk-pill i { color: var(--sk-warn); }
-.app.cprlab .cprlab-cyber-type .cprlab-gtag.uk { margin-left: 0.2rem; }
+.application.cprlab .cprlab-gtag.uk-hidden { border-style: dashed; opacity: 0.75; }
+.application.cprlab .cprlab-gtag.uk:hover { filter: brightness(1.25); }
+.application.cprlab .cprlab-act.cprlab-upkeep-act { opacity: 0.45; }
+.application.cprlab .cprlab-act.cprlab-upkeep-act.uk-on { opacity: 1; color: var(--sk-warn); }
+.application.cprlab .cprlab-pill.uk-pill i { color: var(--sk-warn); }
+.application.cprlab .cprlab-cyber-type .cprlab-gtag.uk { margin-left: 0.2rem; }
 
 .cprlab-upkeep-dialog .cprlab-uk-head {
   display: flex;
@@ -669,14 +669,14 @@
 .cprlab-upkeep-dialog .cprlab-uk-cond button.active { border-color: #e0303f; box-shadow: 0 0 0 1px #e0303f inset; font-weight: bold; }
 .cprlab-upkeep-dialog .cprlab-uk-hide { flex: 1 0 100%; display: flex; align-items: center; gap: 0.3rem; }
 .cprlab-upkeep-dialog .st-broken { color: #e0303f; }
-.app.cprlab .cprlab-uk-strip {
+.application.cprlab .cprlab-uk-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem;
   margin: 0.2rem 0 0.15rem;
 }
-.app.cprlab .cprlab-uk-malftext {
+.application.cprlab .cprlab-uk-malftext {
   flex-basis: 100%;
   font-size: 0.72rem;
   line-height: 1.25;
@@ -684,22 +684,22 @@
 }
 
 /* Upkeep status column (see .cprlab-gear-upkeep): one coloured icon per state, each opens the upkeep dialog. */
-.app.cprlab .cprlab-uk-col {
+.application.cprlab .cprlab-uk-col {
   display: flex;
   gap: 0.3rem;
   align-items: center;
   font-size: 0.85rem;
 }
-.app.cprlab .cprlab-uk-col > i { cursor: pointer; color: var(--sk-warn); }
-.app.cprlab .cprlab-uk-col > i.uk-alert { color: var(--sk-alert); }
-.app.cprlab .cprlab-uk-col > i.uk-info { color: var(--sk-accent); }
-.app.cprlab .cprlab-uk-col > i.uk-bad,
-.app.cprlab .cprlab-uk-col > i.uk-dead { color: var(--sk-danger); }
-.app.cprlab .cprlab-uk-col > i.uk-hidden { opacity: 0.6; }
-.app.cprlab .cprlab-uk-col > i:hover { filter: brightness(1.25); }
-.app.cprlab .cprlab-gear-row .cprlab-gear-upkeep .cprlab-upkeep-act { visibility: hidden; }
-.app.cprlab .cprlab-gear-row.has-uk .cprlab-gear-upkeep .cprlab-upkeep-act { position: absolute; }
-.app.cprlab .cprlab-gear-row:hover .cprlab-gear-upkeep .cprlab-upkeep-act,
-.app.cprlab .cprlab-gear-row:focus-within .cprlab-gear-upkeep .cprlab-upkeep-act { visibility: visible; }
-.app.cprlab .cprlab-gear-row.has-uk:hover .cprlab-uk-col,
-.app.cprlab .cprlab-gear-row.has-uk:focus-within .cprlab-uk-col { visibility: hidden; }
+.application.cprlab .cprlab-uk-col > i { cursor: pointer; color: var(--sk-warn); }
+.application.cprlab .cprlab-uk-col > i.uk-alert { color: var(--sk-alert); }
+.application.cprlab .cprlab-uk-col > i.uk-info { color: var(--sk-accent); }
+.application.cprlab .cprlab-uk-col > i.uk-bad,
+.application.cprlab .cprlab-uk-col > i.uk-dead { color: var(--sk-danger); }
+.application.cprlab .cprlab-uk-col > i.uk-hidden { opacity: 0.6; }
+.application.cprlab .cprlab-uk-col > i:hover { filter: brightness(1.25); }
+.application.cprlab .cprlab-gear-row .cprlab-gear-upkeep .cprlab-upkeep-act { visibility: hidden; }
+.application.cprlab .cprlab-gear-row.has-uk .cprlab-gear-upkeep .cprlab-upkeep-act { position: absolute; }
+.application.cprlab .cprlab-gear-row:hover .cprlab-gear-upkeep .cprlab-upkeep-act,
+.application.cprlab .cprlab-gear-row:focus-within .cprlab-gear-upkeep .cprlab-upkeep-act { visibility: visible; }
+.application.cprlab .cprlab-gear-row.has-uk:hover .cprlab-uk-col,
+.application.cprlab .cprlab-gear-row.has-uk:focus-within .cprlab-uk-col { visibility: hidden; }

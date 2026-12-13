@@ -9,22 +9,22 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const savedPrefs = game.settings.get(MODULE_ID, "prefs");
 const setPref = (key, value) => game.modules.get(MODULE_ID).api.setPref(key, value);
 
-const rollDialogs = () => Object.values(ui.windows).filter((w) => w.constructor.name.endsWith("RollDialog"));
+const rollDialogs = () => [...foundry.applications.instances.values()].filter((w) => w.constructor.name.endsWith("RollDialog"));
 async function closeDialogs() {
   for (const w of rollDialogs()) await w.close();
   await wait(300);
 }
 async function waitDialog() {
-  for (let i = 0; i < 30 && !rollDialogs()[0]?.element?.[0]?.querySelector(".dialog-footer"); i++) await wait(100);
+  for (let i = 0; i < 30 && !rollDialogs()[0]?.element?.querySelector(".dialog-footer"); i++) await wait(100);
   return rollDialogs()[0];
 }
 function describe(app) {
-  const el = app.element[0];
+  const el = app.element;
   return {
     themed: el.classList.contains("cprskin-roll"),
     title: el.querySelector(".dialog-header .text-normal b")?.textContent ?? "",
     math: el.querySelector(".cprskin-roll-math")?.textContent.replace(/\s+/g, " ").trim() ?? "",
-    button: el.querySelector('button[name="confirm"]')?.textContent.trim() ?? "",
+    button: el.querySelector('button[data-action="confirm"]')?.textContent.trim() ?? "",
   };
 }
 
@@ -41,7 +41,7 @@ try {
   await setPref("rollDialog", "themed");
   await actor.sheet.render(true);
   await wait(1500);
-  const sheet = actor.sheet.element[0];
+  const sheet = actor.sheet.element;
 
   // Each kind of roll button on the sheet opens its dialog themed, with a sum and a Roll button.
   const TYPES = { stat: "d10", skill: "d10", attack: "d10", facedown: "d10", roleAbility: "d10", deathsave: "d10", damage: "d6" };
@@ -58,7 +58,7 @@ try {
     check(`${type}: sum line`, d.math.includes(die) && d.math.includes("mods"), d.math);
     check(`${type}: Roll button`, /^Roll /.test(d.button), d.button);
     // Still themed after the system re-renders (here: add a +2 mod through the system's own input).
-    const mods = app.element[0].querySelector('[name="additionalMods"]');
+    const mods = app.element.querySelector('[name="additionalMods"]');
     if (mods) {
       mods.value = "2";
       mods.dispatchEvent(new Event("change", { bubbles: true }));

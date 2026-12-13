@@ -98,7 +98,7 @@ const ACTIONS = {
       rejectClose: false
     });
     if (!go) return;
-    const roll = new CPRHumanityLossRoll(item.name, "2d6");
+    const roll = CPRHumanityLossRoll.create(item.name, "2d6");
     await roll.roll();
     roll.entityData = { actor: actor.id, static: false };
     await CPRChat.RenderRollCard(roll);
@@ -153,8 +153,8 @@ const onTime = foundry.utils.debounce(async () => {
       }
     }
   }
-  for (const app of Object.values(ui.windows)) {
-    if (!app.element?.[0]?.querySelector(".cprlab-chrome")) continue;
+  for (const app of foundry.applications.instances.values()) {
+    if (!app.element?.querySelector(".cprlab-chrome")) continue;
     if (app.actor.itemTypes.cyberware.some((i) => chromeKind(i.name) === "berserk" && stateOf(i))) app.render(false);
   }
 }, 200);

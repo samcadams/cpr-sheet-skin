@@ -219,9 +219,9 @@ export function activateNeuroport(sheet, root) {
 
 /** Countdowns move with the clock and combat rounds: redraw open sheets; the active GM drops what ran out. */
 const onTime = foundry.utils.debounce(async () => {
-  for (const app of Object.values(ui.windows)) {
+  for (const app of foundry.applications.instances.values()) {
     const actor = app.actor;
-    if (!actor || !app.element?.[0]?.querySelector(".cprlab-sheet")) continue;
+    if (!actor || !app.element?.querySelector(".cprlab-sheet")) continue;
     const offline = actor.getFlag(MODULE_ID, "offline"), lock = actor.getFlag(MODULE_ID, "netLock");
     if (!offline && !lock) continue;
     if (game.users.activeGM?.isSelf) {

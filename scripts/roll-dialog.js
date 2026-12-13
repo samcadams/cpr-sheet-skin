@@ -58,7 +58,7 @@ function rollTerms(chain, rollData) {
 }
 
 export function themeRollDialog(app, data, theme) {
-  const root = app.element?.[0];
+  const root = app.element;
   if (!root) return;
   for (const cls of [...root.classList]) {
     if (cls.startsWith("cprskin-theme-")) root.classList.remove(cls);
@@ -131,7 +131,7 @@ export function themeRollDialog(app, data, theme) {
     math.append(sum, result);
     footer.prepend(math);
 
-    const confirm = footer.querySelector('button[name="confirm"]');
+    const confirm = footer.querySelector('button[data-action="confirm"]');
     if (confirm) {
       const icon = document.createElement("i");
       icon.className = /d6\b/.test(formula) ? "fa-solid fa-dice-d6" : "fa-solid fa-dice-d10";

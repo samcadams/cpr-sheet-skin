@@ -34,15 +34,15 @@ try {
   ]);
   await api.setUI("ranges", {});
   sheet = actor.sheet;
-  await sheet._render(true);
+  await sheet.render({ force: true });
   sheet.activateTab?.("fight");
 
-  const card = (item) => sheet.element[0].querySelector(`.cprlab-fweapon[data-item-id="${item.id}"]`);
+  const card = (item) => sheet.element.querySelector(`.cprlab-fweapon[data-item-id="${item.id}"]`);
   const bands = (item) => [...card(item).querySelectorAll(".cprlab-frange button")];
   const dvs = (item) => bands(item).map((b) => b.querySelector("b").textContent).join();
   const shots = (item) => [...card(item).querySelectorAll(".cprlab-fmag-shot")];
   const full = (item) => shots(item).map((s) => s.querySelectorAll("i.full").length).join();
-  const rerender = async () => { await sheet._render(true); await wait(200); };
+  const rerender = async () => { await sheet.render({ force: true }); await wait(200); };
 
   const rulesets = game.world.id === "77" ? [savedRuleset] : ["2045", "2077"];
   for (const ruleset of rulesets) {

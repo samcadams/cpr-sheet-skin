@@ -232,7 +232,7 @@ class BodyView {
     };
     document.addEventListener("keydown", this._onKey, true);
     // Parallax: the camera follows the mouse anywhere over the sheet window.
-    this.win = this.sheet.element?.[0] ?? this.root;
+    this.win = this.sheet.element ?? this.root;
     this._onMouse = e => {
       const r = this.stage.getBoundingClientRect(), w = this.win.getBoundingClientRect();
       const clamp = v => Math.max(-1, Math.min(1, v));

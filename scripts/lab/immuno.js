@@ -72,8 +72,8 @@ export function activateImmuno(sheet, root) {
 const onTime = foundry.utils.debounce(() => {
   const immuno = api();
   if (!immuno) return;
-  for (const app of Object.values(ui.windows)) {
-    if (app.element?.[0]?.querySelector(".cprlab-immuno") && immuno.state(app.actor)) app.render(false);
+  for (const app of foundry.applications.instances.values()) {
+    if (app.element?.querySelector(".cprlab-immuno") && immuno.state(app.actor)) app.render(false);
   }
 }, 200);
 Hooks.on("updateWorldTime", () => onTime());
