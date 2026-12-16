@@ -588,7 +588,7 @@ export async function upkeepDialog(sheet, item) {
       ${malfunction}${hint}${conditions}
       <div class="cprlab-uk-buttons">${buttons.join("")}</div>`,
     rejectClose: false,
-    render: (event, element) => {
+    render: (event, { element }) => {
       for (const box of element.querySelectorAll(".cprlab-uk-buttons, .cprlab-uk-cond")) {
         box.addEventListener("click", ev => {
           const button = ev.target.closest("[data-uk]");
