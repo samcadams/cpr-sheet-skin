@@ -21,7 +21,7 @@
     <section class="cprlab-notes">
       <h3>{{localize "CPR.characterSheet.bottomPane.lifepath.playerNotes"}}</h3>
       <div class="note-pad">
-        {{editor enrichedHTML.systemInformationNotes target="system.information.notes" button=true owner=owner editable=editable engine="prosemirror"}}
+        {{cprProseMirror actor "system.information.notes" enrichedHTML.systemInformationNotes editable=editable}}
       </div>
     </section>
   </div>

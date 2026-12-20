@@ -193,9 +193,9 @@
 .application.cprlab .cprlab-notes .editor-menu .pm-dropdown li:hover {
   background: var(--sk-panel);
 }
-/* Foundry's edit toggle: a translucent grey chip with the inherited (light)
+/* The prose-mirror edit toggle: a translucent grey chip with the inherited (light)
    text colour. */
-.application.cprlab .cprlab-notes .editor-edit {
+.application.cprlab .cprlab-notes prose-mirror > button.toggle {
   padding: 0.1rem 0.3rem;
   border: 1px solid var(--sk-line);
   border-radius: var(--sk-radius);
@@ -203,7 +203,7 @@
   color: var(--sk-accent);
   box-shadow: none;
 }
-.application.cprlab .cprlab-notes .editor-edit:hover {
+.application.cprlab .cprlab-notes prose-mirror > button.toggle:hover {
   border-color: var(--sk-accent);
   text-shadow: none;
 }
